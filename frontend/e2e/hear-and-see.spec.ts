@@ -110,3 +110,45 @@ test('play the same example in another style: the harmony stays, the groove chan
   await expect.poll(names).toEqual(before);
   await expect(result.getByLabel('リズム')).toContainText('スウィング');
 });
+
+test('hear the same example with other tensions: only the added notes change (#548)', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const { result } = await openExample(page, '雨の日曜の午後', '窓辺の雨'); // A minor: i VI III VII
+  const chords = result.getByRole('listbox', { name: 'コード' }).getByRole('option');
+  const names = () => chords.evaluateAll((os) => os.map((o) => o.getAttribute('aria-label')));
+  const tensions = result.getByLabel('テンション');
+  // The example asked for none: the style's rule decides.
+  await expect(tensions).toHaveValue('style');
+  // Beside the conversation at 1280 px, the controls stay on one row with play.
+  const [play, last] = await Promise.all([
+    result.getByRole('button', { name: /再生|一時停止/ }).boundingBox(),
+    result.getByRole('button', { name: 'MIDI 書き出し' }).boundingBox(),
+  ]);
+  if (!play || !last) throw new Error('no toolbar');
+  expect(last.y).toBeLessThan(play.y + play.height);
+  await expect.poll(names).toEqual(['i Am', 'VI F', 'III C', 'VII G']);
+
+  await tensions.selectOption('9');
+  await expect(tensions).toHaveValue('9');
+  const note = result.locator('.tension-select').getByRole('status');
+  await expect(note).toContainText('9 度を足して');
+  // The numerals stay; the chord names show what sounds (the minor triad takes none).
+  await expect.poll(names).toEqual(['i Am', 'VI F(add9)', 'III C(add9)', 'VII G(add9)']);
+  await expect(result.getByLabel('スタイル')).toHaveValue('pop'); // the groove stays
+
+  await tensions.selectOption('none');
+  await expect(note).toHaveText('テンションを足さずに鳴らしています。');
+  await expect.poll(names).toEqual(['i Am', 'VI F', 'III C', 'VII G']);
+
+  // Another key keeps the choice; another style goes by its own rule again (ADR-0037).
+  await tensions.selectOption('9');
+  await expect(tensions).toHaveValue('9');
+  await result.getByLabel('キー').selectOption({ label: 'C minor' });
+  await expect.poll(names).toEqual(['i Cm', 'VI Ab(add9)', 'III Eb(add9)', 'VII Bb(add9)']);
+  await expect(tensions).toHaveValue('9');
+  await result.getByLabel('スタイル').selectOption('rock');
+  await expect(result.getByLabel('スタイル')).toHaveValue('rock');
+  await expect(tensions).toHaveValue('style');
+});

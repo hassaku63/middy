@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Timeline } from '@/shared/api/client';
-import { grooveFor, rebuildRequest, regrooveRequest } from './rebuildRequest';
+import { grooveFor, rebuildRequest, regrooveRequest, tensionsRequest } from './rebuildRequest';
 
 const base: Timeline = {
   ppq: 480,
@@ -84,6 +84,31 @@ describe('rebuildRequest', () => {
   });
 });
 
+describe('tensionsRequest (#548)', () => {
+  const grooved: Timeline = {
+    ...base,
+    rhythm: {
+      feel: { id: 'swing', name: 'x', explanation: 'x' },
+      style: { id: 'jazz', name: 'ジャズ' },
+      tensions: { id: '9' },
+    },
+  };
+
+  it('changes only the tensions asked for', () => {
+    expect(tensionsRequest(grooved, '9-13')).toEqual({
+      ...rebuildRequest(grooved, 9),
+      tensions: '9-13',
+    });
+    expect(tensionsRequest(base, 'none')).toEqual({ ...rebuildRequest(base, 9), tensions: 'none' });
+  });
+
+  it("leaves the tensions to the style's rule again", () => {
+    const req = tensionsRequest(grooved, null);
+    expect(req).not.toHaveProperty('tensions');
+    expect(req).toMatchObject({ style: 'jazz', feel: 'swing' });
+  });
+});
+
 describe('regrooveRequest (BL-087)', () => {
   const jazz = {
     id: 'jazz',
@@ -127,6 +152,13 @@ describe('regrooveRequest (BL-087)', () => {
       drums: 'jazz-ride',
       feel: 'swing',
     });
+  });
+
+  it("goes back to the style's own tensions (ADR-0037)", () => {
+    const coloured: Timeline = { ...base, rhythm: { tensions: { id: '9-13' } } };
+    const groove = grooveFor(jazz, coloured);
+    if (!groove) throw new Error('no groove');
+    expect(regrooveRequest(coloured, 'jazz', groove)).not.toHaveProperty('tensions');
   });
 
   it('leaves the drums out when the style has none for the meter', () => {

@@ -25,6 +25,24 @@ export function rebuildRequest(timeline: Timeline, tonic: PitchClass): FromProgr
   return req;
 }
 
+/** The colour a request may ask for in place of the style's rule (ADR-0037). */
+export type Tensions = NonNullable<FromProgressionRequest['tensions']>;
+
+/**
+ * The request that plays the same example with other tensions (#548):
+ * everything stays but the colour asked for; null leaves it to the
+ * style's rule again.
+ */
+export function tensionsRequest(
+  timeline: Timeline,
+  tensions: Tensions | null,
+): FromProgressionRequest {
+  const req = rebuildRequest(timeline, timeline.key.tonic);
+  if (tensions) req.tensions = tensions;
+  else delete req.tensions;
+  return req;
+}
+
 type Style = PatternsResponse['styles'][number];
 export type Groove = Style['grooves'][number];
 
@@ -51,6 +69,7 @@ export function regrooveRequest(
   req.accompaniment = groove.accompaniment;
   req.feel = groove.feel;
   if (groove.drums) req.drums = groove.drums;
+  // No tensions: another style goes by its own rule again (ADR-0037).
   return req;
 }
 
