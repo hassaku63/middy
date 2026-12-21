@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/hassaku63/middy/backend/internal/ideas"
+	"github.com/hassaku63/middy/backend/internal/music"
 )
 
 // Step is one turn of a script: what the user says, and optionally what
@@ -42,6 +43,12 @@ type Expect struct {
 	// HasAny are words of which any one will do: an example that carries
 	// one of them takes the request up ("ii7", "iiø7" or "V7" for ii–V–I).
 	HasAny []string `json:"hasAny,omitempty"`
+	// Degrees are scale degrees the progression should go through in this
+	// order, one chord after the other, as a person who asks for "4536"
+	// means (#548): [4, 5, 3, 6]. Only the key's own chords count, whatever
+	// their sevenths; a secondary dominant or a borrowed chord breaks the
+	// run.
+	Degrees []int `json:"degrees,omitempty"`
 }
 
 // Script is a named conversation: a kind of user and the turns they say.
@@ -150,7 +157,47 @@ func tally(e *Expect, cs []ideas.Candidate, prevTempo float64) []Tally {
 			return slices.ContainsFunc(e.HasAny, func(w string) bool { return strings.Contains(fieldsOf(c), w) })
 		})
 	}
+	if len(e.Degrees) > 0 {
+		count("degrees "+digits(e.Degrees), func(c ideas.Candidate) bool {
+			return goesThrough(degreesOf(c), e.Degrees)
+		})
+	}
 	return out
+}
+
+// digits writes degrees as a person asks for them: [4, 5, 3, 6] is "4536".
+func digits(degrees []int) string {
+	var b strings.Builder
+	for _, d := range degrees {
+		b.WriteString(strconv.Itoa(d))
+	}
+	return b.String()
+}
+
+// degreesOf is the scale degree of each chord of an example's progression,
+// or 0 for a chord that is not plainly the key's own (a secondary or
+// substitute dominant, a leading-tone chord, a borrowed chord, one with an
+// accidental, a label that does not read).
+func degreesOf(c ideas.Candidate) []int {
+	out := make([]int, len(c.Progression))
+	for i, label := range c.Progression {
+		step, err := music.StepFromLabel(c.Key, label, 1)
+		if err != nil || step.Applied || step.Substitute || step.LeadingTone || step.Borrowed || step.Accidental != 0 {
+			continue
+		}
+		out[i] = step.Degree
+	}
+	return out
+}
+
+// goesThrough reports whether run appears in degrees, one after the other.
+func goesThrough(degrees, run []int) bool {
+	for i := 0; i+len(run) <= len(degrees); i++ {
+		if slices.Equal(degrees[i:i+len(run)], run) {
+			return true
+		}
+	}
+	return false
 }
 
 // fieldsOf is an example's labels and patterns, for the words of has.

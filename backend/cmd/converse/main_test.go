@@ -137,6 +137,8 @@ func TestTally(t *testing.T) {
 		{"the tempo against the previous answer", &Expect{Tempo: "down"}, 110, []string{"△ tempo down 2/3 [1 3]"}},
 		{"no previous tempo to compare", &Expect{Tempo: "up"}, 0, []string{}},
 		{"bars", &Expect{Bars: 8}, 0, []string{"✓ 8 bars 3/3 []"}},
+		{"degrees in a row, whatever the sevenths", &Expect{Degrees: []int{2, 5, 1}}, 0, []string{"△ degrees 251 1/3 [3]"}},
+		{"degrees out of order do not count", &Expect{Degrees: []int{5, 1}}, 0, []string{"△ degrees 51 1/3 [3]"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -144,6 +146,21 @@ func TestTally(t *testing.T) {
 				t.Errorf("got  %q\nwant %q", got, tt.want)
 			}
 		})
+	}
+}
+
+// TestDegreesOf (#548): only the key's own chords have a degree to ask
+// for by number; a secondary dominant between them breaks the run.
+func TestDegreesOf(t *testing.T) {
+	c := ideas.Candidate{Candidate: intent.Candidate{
+		Key:         music.Key{Tonic: music.C, Mode: music.Major},
+		Progression: []string{"IVmaj7", "V7", "iii7", "vi7", "V7/vi", "bVII", "iv", "nonsense"},
+	}}
+	if got, want := degreesOf(c), []int{4, 5, 3, 6, 0, 0, 0, 0}; !slices.Equal(got, want) {
+		t.Errorf("degreesOf = %v, want %v", got, want)
+	}
+	if !goesThrough(degreesOf(c), []int{4, 5, 3, 6}) || goesThrough(degreesOf(c), []int{6, 4}) {
+		t.Errorf("goesThrough over %v", degreesOf(c))
 	}
 }
 
