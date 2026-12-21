@@ -1,0 +1,29 @@
+/* Laid out as the style select beside it (#548). */
+.tension-select {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tension-select label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.tension-select__error {
+  color: #f87171;
+}
+
+.tension-select__note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9em;
+}
+
+@media (prefers-color-scheme: light) {
+  .tension-select__error {
+    color: #b91c1c; /* 6.5:1 on white (WCAG 1.4.3) */
+  }
+}

@@ -2,10 +2,13 @@ import { useEffect, useRef } from 'react';
 import type { PatternsResponse, PitchClass, Timeline } from '@/shared/api/client';
 import { useKeyChange } from '@/features/key-change/useKeyChange';
 import { useRegroove } from '@/features/regroove/useRegroove';
+import { useTensionChange } from '@/features/tensions/useTensionChange';
+import type { Tensions } from '@/shared/lib/rebuildRequest';
 
 /**
- * The two changes to the open example that the engine makes without the
- * AI: another key (BL-078) and another style (BL-087). A change that
+ * The three changes to the open example that the engine makes without the
+ * AI: another key (BL-078), another style (BL-087) and other tensions
+ * (#548). A change that
  * finishes after another example has opened is dropped, so it cannot put
  * the old example back over the new one, and the note or error it left is
  * cleared, since it was about the old example. Opening counts even when
@@ -18,6 +21,7 @@ export function useExampleChanges(
 ) {
   const keyChange = useKeyChange();
   const regroove = useRegroove();
+  const tension = useTensionChange();
   const current = useRef(timeline);
   const opened = useRef(0); // counts forget(), i.e. examples opened
   useEffect(() => {
@@ -36,6 +40,7 @@ export function useExampleChanges(
   const changeKey = async (tonic: PitchClass) => {
     if (!timeline) return;
     regroove.clear(); // its before → after note was about this timeline
+    tension.clear();
     const at = opened.current;
     settle(timeline, at, await keyChange.change(timeline, tonic), keyChange.clear);
   };
@@ -44,8 +49,18 @@ export function useExampleChanges(
     const style = styles.find((s) => s.id === id);
     if (!timeline || !style) return;
     keyChange.clear(); // an earlier key error is not about this change
+    tension.clear();
     const at = opened.current;
     settle(timeline, at, await regroove.change(timeline, style), regroove.clear);
+  };
+
+  /** null hands the tensions back to the style's rule. */
+  const changeTensions = async (tensions: Tensions | null) => {
+    if (!timeline) return;
+    keyChange.clear();
+    regroove.clear();
+    const at = opened.current;
+    settle(timeline, at, await tension.change(timeline, tensions), tension.clear);
   };
 
   /** Forgets notes and errors about the previous example. */
@@ -53,7 +68,10 @@ export function useExampleChanges(
     opened.current += 1;
     regroove.clear();
     keyChange.clear();
+    tension.clear();
   };
 
-  return { keyChange, regroove, changeKey, changeStyle, forget };
+  /** One change at a time: the selects wait for each other. */
+  const busy = keyChange.busy || regroove.busy || tension.busy;
+  return { keyChange, regroove, tension, busy, changeKey, changeStyle, changeTensions, forget };
 }

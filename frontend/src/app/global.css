@@ -129,9 +129,12 @@ main {
   --explanation-width: calc(22rem + 20px + 40em + 32px + 4px);
 }
 
+/* Play, key, style, tensions and export stay on one row beside the
+   conversation at 1280 px (#548): 12 px between them leaves room for a
+   position of two digits. */
 .app__toolbar {
   display: flex;
-  gap: 16px;
+  gap: 16px 12px;
   align-items: center;
   flex-wrap: wrap;
 }

@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react';
 import { ChatPanel } from '@/features/chat/ChatPanel';
-import { KeySelect } from '@/features/key-change/KeySelect';
-import { StyleSelect } from '@/features/regroove/StyleSelect';
 import { DownloadMidiButton } from '@/features/export/DownloadMidiButton';
 import { PlayerControls } from '@/features/player/PlayerControls';
 import { createWebAudioEngine, usePlayer, type AudioEngine } from '@/features/player/usePlayer';
@@ -19,6 +17,7 @@ import type { IdeaCandidate, PatternsResponse, Timeline } from '@/shared/api/cli
 import type { Project, ProjectSource } from '@/shared/lib/storage/projects';
 import { useIdeas, type ChatTurn } from '@/features/chat/useIdeas';
 import { useBackendHealth } from './useBackendHealth';
+import { ChangeControls } from './ChangeControls';
 import { useExampleChanges } from './useExampleChanges';
 import { imageFor } from './imageFor';
 import { Stage } from './Stage';
@@ -63,11 +62,8 @@ export function App({ createEngine = createWebAudioEngine, projectStore }: AppPr
     setTimeline(tl);
     setSelectedHarmony(null);
   };
-  const { keyChange, regroove, changeKey, changeStyle, forget } = useExampleChanges(
-    timeline,
-    show,
-    patterns.styles,
-  );
+  const changes = useExampleChanges(timeline, show, patterns.styles);
+  const { forget } = changes;
 
   const recallPin = usePinMemory(openExample, selectedHarmony);
   const openCandidate = (c: IdeaCandidate, image: string) => {
@@ -130,21 +126,7 @@ export function App({ createEngine = createWebAudioEngine, projectStore }: AppPr
       )}
       <div className="app__toolbar">
         <PlayerControls timeline={timeline} player={player} />
-        <KeySelect
-          tonic={timeline.key.tonic}
-          mode={timeline.key.mode}
-          busy={keyChange.busy || regroove.busy}
-          error={keyChange.error}
-          onChange={(t) => void changeKey(t)}
-        />
-        <StyleSelect
-          styles={patterns.styles}
-          current={timeline.rhythm?.style?.id}
-          busy={regroove.busy || keyChange.busy}
-          error={regroove.error}
-          note={regroove.note}
-          onChange={(id) => void changeStyle(id)}
-        />
+        <ChangeControls timeline={timeline} styles={patterns.styles} changes={changes} />
         <DownloadMidiButton timeline={timeline} />
         <ChatToggle drawer={drawer} />
       </div>
