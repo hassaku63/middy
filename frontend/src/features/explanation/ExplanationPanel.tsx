@@ -6,6 +6,7 @@ import { ChordNotes, ChordStatus } from './ChordNotes';
 import { CopyButton } from './CopyButton';
 import { explainedIndex } from './explainedIndex';
 import { OverviewNotes } from './OverviewNotes';
+import { LeadNotes } from './LeadNotes';
 import { RhythmNotes } from './RhythmNotes';
 import './ExplanationPanel.css';
 
@@ -63,6 +64,7 @@ export function ExplanationPanel({
           onClearSelection={onClearSelection}
         />
       )}
+      <LeadNotes harmony={harmony} current={index} />
       {timeline?.rhythm && <RhythmNotes rhythm={timeline.rhythm} />}
     </section>
   );

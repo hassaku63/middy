@@ -183,6 +183,10 @@ func FromProgressionIn(ts TimeSignature, key Key, prog Progression, tempoBPM flo
 				Duration: duration,
 			})
 		}
+		lead := ""
+		if i > 0 {
+			lead = LeadText(key, LeadMoves(led[i-1], led[i])) // ADR-0079
+		}
 		tl.Harmony = append(tl.Harmony, HarmonyEvent{
 			Start:        cursor,
 			Duration:     duration,
@@ -191,6 +195,7 @@ func FromProgressionIn(ts TimeSignature, key Key, prog Progression, tempoBPM flo
 			Symbol:       symbol,
 			Bass:         bass,
 			Push:         s.Push,
+			Lead:         lead,
 		})
 		cursor += duration
 	}

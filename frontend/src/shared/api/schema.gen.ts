@@ -412,6 +412,11 @@ export interface components {
       tensions?: ('9' | '13' | 'add9')[];
       /** @description 押し（BL-085）。音は `start` より早く鳴るが、`start` は和音の属する拍のまま */
       push?: components['schemas']['Push'];
+      /**
+       * @description 前の和音から、和音の音がどう続くか（ADR-0079）。エンジンが鳴らす転回形どうしを比べ、そのままの音、半音・全音で動く音、跳ぶ音、加わる音・なくなる音を、調のつづりの音名で述べる。決定論的に生成される。最初の和音では省略
+       * @example D・F はそのまま。A は全音下の G へ、C は半音下の B へ。
+       */
+      lead?: string;
       /** @description 解説データ。分析前のタイムラインでは省略される */
       analysis?: components['schemas']['HarmonyAnalysis'];
     };
