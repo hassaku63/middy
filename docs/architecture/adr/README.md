@@ -82,6 +82,7 @@
 | [0076](0076-say-nothing-over-the-music.md) | 再生を聴く妨げになる読み上げはしない。プレイヤーは、一時停止・停止・鳴り終わり・止まっているときの移動だけを言葉で 1 回読み上げる | Accepted |
 | [0077](0077-player-position-as-a-subscription.md) | 再生位置は購読する値にし、位置を描く部品（`PlayerControls`、`Stage`）だけが読む。再生中に `App` 全体を描き直さない | Accepted |
 | [0078](0078-chord-lane-one-tab-stop.md) | コードの列は Tab の止まり先を 1 つにし、中は ← →・Home／End で和音を固定して、フォーカスもついていく | Accepted |
+| [0079](0079-voice-moves-between-played-voicings.md) | 声部の動きは、エンジンが鳴らす転回形どうしを低い音から対にして数える（そのまま・半音・全音・跳躍・加わる・なくなる）。文はエンジンが書く | Accepted |
 
 ## いつ ADR を書くか
 
