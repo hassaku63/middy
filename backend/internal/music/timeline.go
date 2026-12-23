@@ -121,7 +121,11 @@ type HarmonyEvent struct {
 	Tensions []string `json:"tensions,omitempty"`
 	// Push, when set, strikes the chord before Start (BL-085); Start stays
 	// on the beat the chord belongs to.
-	Push     Push      `json:"push,omitempty"`
+	Push Push `json:"push,omitempty"`
+	// Lead says how the chord's tones follow from the chord before, in the
+	// voicings the engine plays (LeadText, ADR-0079); empty for the first
+	// chord.
+	Lead     string    `json:"lead,omitempty"`
 	Analysis *Analysis `json:"analysis,omitempty"`
 }
 

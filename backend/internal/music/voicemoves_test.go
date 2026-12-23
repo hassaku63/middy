@@ -116,3 +116,20 @@ func TestLeadMovesCoverEveryTone(t *testing.T) {
 		t.Errorf("from %v to %v, want %v and %v", from, to, prev, next)
 	}
 }
+
+// TestProgressionSaysHowEachChordFollows (#548, ADR-0079): every chord but
+// the first carries how its tones follow from the chord before.
+func TestProgressionSaysHowEachChordFollows(t *testing.T) {
+	key := Key{Tonic: A, Mode: Minor}
+	tl, err := FromProgression(key, Progression{{Degree: 1, Beats: 4}, {Degree: 6, Beats: 4}, {Degree: 3, Beats: 4}}, 72)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Am (A C E) to F as A C F, then to C as G C E.
+	want := []string{"", "A・C はそのまま。E は半音上の F へ。", "C はそのまま。A は全音下の G へ、F は半音下の E へ。"}
+	for i, h := range tl.Harmony {
+		if h.Lead != want[i] {
+			t.Errorf("chord %d: lead = %q, want %q", i, h.Lead, want[i])
+		}
+	}
+}

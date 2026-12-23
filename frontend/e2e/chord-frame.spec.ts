@@ -84,3 +84,28 @@ test('the card and the rhythm are folded, each on its own', async ({ page }) => 
   await page.keyboard.press('Enter');
   await expect(explanation.getByText(/^イメージ: /)).toBeVisible();
 });
+
+/**
+ * #548 (ADR-0079): the explanation says how each chord's tones follow from
+ * the chord before, a line per change of chord, in a fold of its own; the
+ * line of the chord being explained is marked.
+ */
+test('the explanation lists how the chords follow each other', async ({ page }) => {
+  await page.goto('/');
+  const { result } = await openExample(page, '雨の日曜の午後', '窓辺の雨'); // A minor: i VI III VII
+  const stop = page.getByRole('button', { name: '停止', exact: true });
+  if (await stop.isEnabled()) await stop.click();
+  const part = result.getByRole('region', { name: '音のつながり' });
+  const lines = part.getByRole('listitem');
+  await expect(lines).toHaveCount(0); // folded at first
+  await part.locator('summary').click();
+  await expect(lines).toHaveText([
+    /Am → F.*A・C はそのまま。E は半音上の F へ。/,
+    /F → C.*C はそのまま。A は全音下の G へ、F は半音下の E へ。/,
+    /C → G.*G はそのまま。C は半音下の B へ、E は全音下の D へ。/,
+  ]);
+  // Pinning a chord marks its line.
+  await result.getByRole('option', { name: 'III C' }).click();
+  await expect(part.locator('[aria-current="true"]')).toHaveText(/^F → C/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+});

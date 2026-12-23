@@ -115,6 +115,7 @@
       },
       "romanNumeral": "V",
       "symbol": "G",
+      "lead": "C は全音上の D へ。E は 3 半音上の G へ跳ぶ、G は 4 半音上の B へ跳ぶ。",
       "analysis": {
         "degree": 5,
         "function": "D",
@@ -130,6 +131,7 @@
       },
       "romanNumeral": "vi",
       "symbol": "Am",
+      "lead": "D は全音上の E へ、G は全音上の A へ、B は半音上の C へ。",
       "analysis": {
         "degree": 6,
         "function": "T",
@@ -145,6 +147,7 @@
       },
       "romanNumeral": "IV",
       "symbol": "F",
+      "lead": "A・C はそのまま。E は半音上の F へ。",
       "analysis": {
         "degree": 4,
         "function": "S",

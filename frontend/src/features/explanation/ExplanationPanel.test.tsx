@@ -218,3 +218,50 @@ describe('RhythmNotes tensions (BL-125)', () => {
     expect(screen.getByText(sentence)).toBeInTheDocument();
   });
 });
+
+describe('how the chords follow each other (#548, ADR-0079)', () => {
+  const second = timeline.harmony[1];
+  if (!second) throw new Error('the fixture has two chords');
+  const led: Timeline = {
+    ...timeline,
+    harmony: [
+      ...timeline.harmony.slice(0, 1),
+      { ...second, lead: 'G はそのまま。C は半音下の B へ。' },
+    ],
+  };
+
+  it('lists a line per change of chord, folded at first, in the words of the engine', async () => {
+    render(
+      <ExplanationPanel timeline={led} positionTick={0} selectedHarmony={null} chord={false} />,
+    );
+    const part = screen.getByRole('region', { name: '音のつながり' });
+    const fold = within(part).getByRole('group');
+    expect(fold).not.toHaveAttribute('open');
+    await userEvent.click(within(part).getByText('音のつながり'));
+    expect(fold).toHaveAttribute('open');
+    const lines = within(part).getAllByRole('listitem');
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toHaveTextContent(/→.*G はそのまま。C は半音下の B へ。/);
+    // The first chord is being explained: the line of the second is not marked.
+    expect(lines[0]).not.toHaveAttribute('aria-current');
+  });
+
+  it('marks the line of the chord being explained', async () => {
+    render(<ExplanationPanel timeline={led} positionTick={0} selectedHarmony={1} chord={false} />);
+    const part = screen.getByRole('region', { name: '音のつながり' });
+    await userEvent.click(within(part).getByText('音のつながり'));
+    expect(within(part).getByRole('listitem')).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('is left out when no chord says how it follows (an older saved example)', () => {
+    render(
+      <ExplanationPanel
+        timeline={timeline}
+        positionTick={0}
+        selectedHarmony={null}
+        chord={false}
+      />,
+    );
+    expect(screen.queryByRole('region', { name: '音のつながり' })).not.toBeInTheDocument();
+  });
+});
