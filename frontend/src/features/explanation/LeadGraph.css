@@ -1,0 +1,63 @@
+/* The picture of how the chords' tones follow each other (ADR-0079). The
+   text takes the panel's colour; the kinds of line differ by weight and
+   dashes, so nothing is told by colour alone. */
+/* A long progression is wider than the panel: the picture scrolls inside
+   its box and does not widen the panel (it asks for no width of its own
+   and takes what the panel has). */
+.lead-graph {
+  width: 0;
+  min-width: 100%;
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.lead-graph:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.lead-graph svg {
+  display: block;
+}
+
+.lead-graph__chord {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.is-current .lead-graph__chord {
+  fill: currentColor;
+  font-weight: 700;
+}
+
+/* The chord being explained, as the strip's frame marks what is in view. */
+.lead-graph__current {
+  fill: rgba(245, 158, 11, 0.15);
+  stroke: #d97706;
+  stroke-width: 1;
+}
+
+.lead-graph__tone {
+  fill: currentColor;
+  font-size: 12px;
+}
+
+.lead-graph__line {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.lead-graph__line.is-kept {
+  stroke-width: 3.5;
+}
+
+.lead-graph__line.is-leap {
+  stroke-dasharray: 4 4;
+}
+
+.lead-graph__legend {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}

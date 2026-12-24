@@ -642,9 +642,32 @@ components:
           type: string
           description: 前の和音から、和音の音がどう続くか（ADR-0079）。エンジンが鳴らす転回形どうしを比べ、そのままの音、半音・全音で動く音、跳ぶ音、加わる音・なくなる音を、調のつづりの音名で述べる。決定論的に生成される。最初の和音では省略
           examples: ['D・F はそのまま。A は全音下の G へ、C は半音下の B へ。']
+        voicing:
+          type: array
+          items:
+            $ref: '#/components/schemas/VoicedTone'
+          description: エンジンが鳴らす転回形の音を、低い順に並べたもの（ADR-0079）。`lead` の文を絵にするためのデータ。以前に保存したタイムラインにはない
         analysis:
           $ref: '#/components/schemas/HarmonyAnalysis'
           description: 解説データ。分析前のタイムラインでは省略される
+    VoicedTone:
+      description: 和音の転回形の 1 音（ADR-0079）。2 つ目以降の和音では、前の和音のどの音から来たかを持つ。前の和音の音のうち、どの `from` にも出てこない音は、なくなった音
+      type: object
+      required: [pitch, name]
+      properties:
+        pitch:
+          $ref: '#/components/schemas/Pitch'
+        name:
+          type: string
+          description: 調のつづりの音名
+          examples: [Bb, 'F#', C]
+        from:
+          $ref: '#/components/schemas/Pitch'
+          description: この声部が来た、前の和音の音。最初の和音と、加わった音では省略
+        move:
+          type: string
+          enum: [kept, semitone, wholeTone, leap, enters]
+          description: 前の和音からの動き。kept はそのまま、semitone は半音、wholeTone は全音、leap は 3 半音以上、enters は加わった音。最初の和音では省略
     HarmonyAnalysis:
       description: 和声機能・ケーデンス・短い日本語の解説。決定論的に生成される
       type: object

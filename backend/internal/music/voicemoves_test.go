@@ -133,3 +133,41 @@ func TestProgressionSaysHowEachChordFollows(t *testing.T) {
 		}
 	}
 }
+
+// TestProgressionCarriesItsVoicings (#548, ADR-0079): every chord carries
+// the voicing the engine plays, and from the second on, where each tone
+// came from.
+func TestProgressionCarriesItsVoicings(t *testing.T) {
+	key := Key{Tonic: F, Mode: Major}
+	// F (F A C), then Bb as F Bb D, then C7 as E G Bb C: a tone enters.
+	prog := Progression{{Degree: 1, Beats: 4}, {Degree: 4, Beats: 4}, {Degree: 5, Seventh: true, Beats: 4}}
+	tl, err := FromProgression(key, prog, 100)
+	if err != nil {
+		t.Fatal(err)
+	}
+	type tone struct {
+		name string
+		from int // the pitch it came from; 0 for none
+		move MoveKind
+	}
+	want := [][]tone{
+		{{"F", 0, ""}, {"A", 0, ""}, {"C", 0, ""}},
+		{{"F", 65, MoveKept}, {"Bb", 69, MoveSemitone}, {"D", 72, MoveWholeTone}},
+		{{"E", 65, MoveSemitone}, {"G", 0, MoveEnters}, {"Bb", 70, MoveKept}, {"C", 74, MoveWholeTone}},
+	}
+	for i, h := range tl.Harmony {
+		got := make([]tone, len(h.Voicing))
+		for k, v := range h.Voicing {
+			got[k] = tone{name: v.Name, move: v.Move}
+			if v.From != nil {
+				got[k].from = int(*v.From)
+			}
+			if k > 0 && v.Pitch <= h.Voicing[k-1].Pitch {
+				t.Errorf("chord %d: the voicing is not low to high: %+v", i, h.Voicing)
+			}
+		}
+		if !slices.Equal(got, want[i]) {
+			t.Errorf("chord %d: %+v\nwant     %+v", i, got, want[i])
+		}
+	}
+}

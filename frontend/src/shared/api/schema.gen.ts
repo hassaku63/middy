@@ -417,8 +417,28 @@ export interface components {
        * @example D・F はそのまま。A は全音下の G へ、C は半音下の B へ。
        */
       lead?: string;
+      /** @description エンジンが鳴らす転回形の音を、低い順に並べたもの（ADR-0079）。`lead` の文を絵にするためのデータ。以前に保存したタイムラインにはない */
+      voicing?: components['schemas']['VoicedTone'][];
       /** @description 解説データ。分析前のタイムラインでは省略される */
       analysis?: components['schemas']['HarmonyAnalysis'];
+    };
+    /** @description 和音の転回形の 1 音（ADR-0079）。2 つ目以降の和音では、前の和音のどの音から来たかを持つ。前の和音の音のうち、どの `from` にも出てこない音は、なくなった音 */
+    VoicedTone: {
+      pitch: components['schemas']['Pitch'];
+      /**
+       * @description 調のつづりの音名
+       * @example Bb
+       * @example F#
+       * @example C
+       */
+      name: string;
+      /** @description この声部が来た、前の和音の音。最初の和音と、加わった音では省略 */
+      from?: components['schemas']['Pitch'];
+      /**
+       * @description 前の和音からの動き。kept はそのまま、semitone は半音、wholeTone は全音、leap は 3 半音以上、enters は加わった音。最初の和音では省略
+       * @enum {string}
+       */
+      move?: 'kept' | 'semitone' | 'wholeTone' | 'leap' | 'enters';
     };
     /** @description 和声機能・ケーデンス・短い日本語の解説。決定論的に生成される */
     HarmonyAnalysis: {

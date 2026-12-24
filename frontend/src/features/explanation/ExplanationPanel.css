@@ -155,8 +155,9 @@
   font-weight: 600;
 }
 
+/* Wide enough for two chords with tensions, "D(add9) → G(add9)". */
 .explanation__lead-chords {
-  flex: 0 0 7.5em;
+  flex: 0 0 11em;
 }
 
 .explanation__part + .explanation__part {

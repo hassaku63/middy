@@ -104,8 +104,16 @@ test('the explanation lists how the chords follow each other', async ({ page }) 
     /F → C.*C はそのまま。A は全音下の G へ、F は半音下の E へ。/,
     /C → G.*G はそのまま。C は半音下の B へ、E は全音下の D へ。/,
   ]);
-  // Pinning a chord marks its line.
+  // The picture above the lines draws the same: a level line for each tone
+  // that stays (A, C; C; G), a slanted one for each that steps.
+  const graph = part.getByRole('img', { name: /音のつながりの図/ });
+  await expect(graph).toBeVisible();
+  await expect(graph.locator('.lead-graph__line.is-kept')).toHaveCount(4);
+  await expect(graph.locator('.lead-graph__line.is-semitone')).toHaveCount(3);
+  await expect(graph.locator('.lead-graph__line.is-wholeTone')).toHaveCount(2);
+  // Pinning a chord marks its line and its column.
   await result.getByRole('option', { name: 'III C' }).click();
   await expect(part.locator('[aria-current="true"]')).toHaveText(/^F → C/);
+  await expect(graph.locator('.is-current .lead-graph__chord')).toHaveText('C');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
 });
