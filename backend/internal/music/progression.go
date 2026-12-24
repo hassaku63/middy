@@ -183,9 +183,11 @@ func FromProgressionIn(ts TimeSignature, key Key, prog Progression, tempoBPM flo
 				Duration: duration,
 			})
 		}
+		var moves []VoiceMove // from the chord before (ADR-0079)
 		lead := ""
 		if i > 0 {
-			lead = LeadText(key, LeadMoves(led[i-1], led[i])) // ADR-0079
+			moves = LeadMoves(led[i-1], led[i])
+			lead = LeadText(key, moves)
 		}
 		tl.Harmony = append(tl.Harmony, HarmonyEvent{
 			Start:        cursor,
@@ -196,6 +198,7 @@ func FromProgressionIn(ts TimeSignature, key Key, prog Progression, tempoBPM flo
 			Bass:         bass,
 			Push:         s.Push,
 			Lead:         lead,
+			Voicing:      voicedTones(key, led[i], moves),
 		})
 		cursor += duration
 	}

@@ -100,6 +100,20 @@
       },
       "romanNumeral": "I",
       "symbol": "C",
+      "voicing": [
+        {
+          "pitch": 60,
+          "name": "C"
+        },
+        {
+          "pitch": 64,
+          "name": "E"
+        },
+        {
+          "pitch": 67,
+          "name": "G"
+        }
+      ],
       "analysis": {
         "degree": 1,
         "function": "T",
@@ -116,6 +130,26 @@
       "romanNumeral": "V",
       "symbol": "G",
       "lead": "C は全音上の D へ。E は 3 半音上の G へ跳ぶ、G は 4 半音上の B へ跳ぶ。",
+      "voicing": [
+        {
+          "pitch": 62,
+          "name": "D",
+          "from": 60,
+          "move": "wholeTone"
+        },
+        {
+          "pitch": 67,
+          "name": "G",
+          "from": 64,
+          "move": "leap"
+        },
+        {
+          "pitch": 71,
+          "name": "B",
+          "from": 67,
+          "move": "leap"
+        }
+      ],
       "analysis": {
         "degree": 5,
         "function": "D",
@@ -132,6 +166,26 @@
       "romanNumeral": "vi",
       "symbol": "Am",
       "lead": "D は全音上の E へ、G は全音上の A へ、B は半音上の C へ。",
+      "voicing": [
+        {
+          "pitch": 64,
+          "name": "E",
+          "from": 62,
+          "move": "wholeTone"
+        },
+        {
+          "pitch": 69,
+          "name": "A",
+          "from": 67,
+          "move": "wholeTone"
+        },
+        {
+          "pitch": 72,
+          "name": "C",
+          "from": 71,
+          "move": "semitone"
+        }
+      ],
       "analysis": {
         "degree": 6,
         "function": "T",
@@ -148,6 +202,26 @@
       "romanNumeral": "IV",
       "symbol": "F",
       "lead": "A・C はそのまま。E は半音上の F へ。",
+      "voicing": [
+        {
+          "pitch": 65,
+          "name": "F",
+          "from": 64,
+          "move": "semitone"
+        },
+        {
+          "pitch": 69,
+          "name": "A",
+          "from": 69,
+          "move": "kept"
+        },
+        {
+          "pitch": 72,
+          "name": "C",
+          "from": 72,
+          "move": "kept"
+        }
+      ],
       "analysis": {
         "degree": 4,
         "function": "S",

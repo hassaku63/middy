@@ -51,3 +51,22 @@ func upOrDown(m VoiceMove) string {
 	}
 	return "下"
 }
+
+// voicedTones is a chord's voicing for the timeline: each tone with its
+// name and, when moves says how the chord follows the one before, where
+// its voice came from.
+func voicedTones(key Key, voicing []Pitch, moves []VoiceMove) []VoicedTone {
+	out := make([]VoicedTone, len(voicing))
+	for i, p := range voicing {
+		out[i] = VoicedTone{Pitch: p, Name: key.PitchClassName(p.Class())}
+	}
+	k := 0
+	for _, m := range moves {
+		if m.To == nil {
+			continue // left with the chord before
+		}
+		out[k].From, out[k].Move = m.From, m.Kind()
+		k++
+	}
+	return out
+}

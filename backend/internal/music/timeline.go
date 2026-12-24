@@ -125,8 +125,24 @@ type HarmonyEvent struct {
 	// Lead says how the chord's tones follow from the chord before, in the
 	// voicings the engine plays (LeadText, ADR-0079); empty for the first
 	// chord.
-	Lead     string    `json:"lead,omitempty"`
-	Analysis *Analysis `json:"analysis,omitempty"`
+	Lead string `json:"lead,omitempty"`
+	// Voicing is the chord's tones as the engine voices them from the chord
+	// before (LeadVoicings), low to high, each with where it came from, for
+	// drawing what Lead says (ADR-0079).
+	Voicing  []VoicedTone `json:"voicing,omitempty"`
+	Analysis *Analysis    `json:"analysis,omitempty"`
+}
+
+// VoicedTone is one tone of a chord's voicing (ADR-0079): its pitch, its
+// name as the key spells it and, after the first chord, the tone of the
+// chord before that its voice came from and how far that is. A tone that
+// enters has a Move and no From. A tone of the chord before that no tone
+// here comes from has left.
+type VoicedTone struct {
+	Pitch Pitch    `json:"pitch"`
+	Name  string   `json:"name"`
+	From  *Pitch   `json:"from,omitempty"`
+	Move  MoveKind `json:"move,omitempty"`
 }
 
 // SoundingSymbol is the chord's name with the tensions that sound, as the
