@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/hassaku63/middy/backend/internal/music"
 	"github.com/hassaku63/middy/backend/internal/music/pattern"
@@ -115,8 +116,8 @@ func (c Candidate) TimeSignature() music.TimeSignature {
 // to the model in one retry.
 func (in Intent) Validate() error {
 	var errs []error
-	if strings.TrimSpace(in.Summary) == "" {
-		errs = append(errs, errors.New("summary is required"))
+	if err := checkText("summary", in.Summary); err != nil {
+		errs = append(errs, err)
 	}
 	if n := len([]rune(in.Summary)); n > MaxSummaryRunes {
 		errs = append(errs, fmt.Errorf("summary is too long (%d > %d characters)", n, MaxSummaryRunes))
@@ -140,15 +141,37 @@ func (in Intent) Validate() error {
 	return errors.Join(errs...)
 }
 
+// checkText turns away a text the user reads that is empty or only a
+// placeholder: fewer than two letters or digits ("x", "…"), as one answer
+// titled a candidate (#567). A single kanji is a word.
+func checkText(field, text string) error {
+	if strings.TrimSpace(text) == "" {
+		return fmt.Errorf("%s is required", field)
+	}
+	n := 0
+	for _, r := range text {
+		if unicode.Is(unicode.Han, r) {
+			return nil
+		}
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			n++
+		}
+	}
+	if n < 2 {
+		return fmt.Errorf("%s %q says nothing; write it in words", field, text)
+	}
+	return nil
+}
+
 func (c Candidate) validate() []error {
 	var errs []error
-	if strings.TrimSpace(c.Title) == "" {
-		errs = append(errs, errors.New("title is required"))
+	if err := checkText("title", c.Title); err != nil {
+		errs = append(errs, err)
 	}
 	errs = append(errs, c.validateKeyAndTempo()...)
 	errs = append(errs, c.validateProgression()...)
-	if strings.TrimSpace(c.Reason) == "" {
-		errs = append(errs, errors.New("reason is required"))
+	if err := checkText("reason", c.Reason); err != nil {
+		errs = append(errs, err)
 	}
 	if n := len([]rune(c.Reason)); n > MaxReasonRunes {
 		errs = append(errs, fmt.Errorf("reason is too long (%d > %d characters)", n, MaxReasonRunes))

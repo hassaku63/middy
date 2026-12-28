@@ -28,7 +28,7 @@ const goodIntent = `{
 }`
 
 const badIntent = `{"summary": "x", "mood": [], "candidates": [
-  {"title": "t", "key": {"tonic": 0, "mode": "major"}, "tempoBpm": 500, "progression": ["bIII"], "beatsPerChord": 4, "reason": "r"}
+  {"title": "見出し", "key": {"tonic": 0, "mode": "major"}, "tempoBpm": 500, "progression": ["bIII"], "beatsPerChord": 4, "reason": "理由"}
 ]}`
 
 func user(text string) Message { return Message{Role: llm.RoleUser, Content: text} }
@@ -395,9 +395,9 @@ func TestPromptSteersCelticAwayFromPopGrooves(t *testing.T) {
 // TestImagineRendersPerChordBeats (BL-109): a candidate's beats give each
 // chord its own length; the prompt says how to write them.
 func TestImagineRendersPerChordBeats(t *testing.T) {
-	const held = `{"summary": "s", "mood": [], "candidates": [
-	  {"title": "t", "key": {"tonic": 2, "mode": "dorian"}, "tempoBpm": 112,
-	   "progression": ["i", "IV", "i", "VII"], "beatsPerChord": 4, "beats": [8, 4, 2, 2], "reason": "r"}]}`
+	const held = `{"summary": "要約", "mood": [], "candidates": [
+	  {"title": "見出し", "key": {"tonic": 2, "mode": "dorian"}, "tempoBpm": 112,
+	   "progression": ["i", "IV", "i", "VII"], "beatsPerChord": 4, "beats": [8, 4, 2, 2], "reason": "理由"}]}`
 	res, err := New(fake.New(llm.Response{Text: held})).Imagine(context.Background(), []Message{user("ケルト")})
 	if err != nil {
 		t.Fatalf("Imagine: %v", err)
@@ -458,7 +458,7 @@ func TestPromptListsTheStyles(t *testing.T) {
 // TestSwingWithoutAPatternIsNotShown (review of BL-076): a swing feel on
 // block chords has nothing to act on, so the candidate does not claim it.
 func TestSwingWithoutAPatternIsNotShown(t *testing.T) {
-	in := `{"summary": "s", "mood": [], "candidates": [{"title": "t", "style": "jazz", "key": {"tonic": 0, "mode": "major"}, "tempoBpm": 120, "progression": ["ii7", "V7", "Imaj7"], "beatsPerChord": 4, "reason": "r", "feel": "swing"}]}`
+	in := `{"summary": "要約", "mood": [], "candidates": [{"title": "見出し", "style": "jazz", "key": {"tonic": 0, "mode": "major"}, "tempoBpm": 120, "progression": ["ii7", "V7", "Imaj7"], "beatsPerChord": 4, "reason": "理由", "feel": "swing"}]}`
 	res, err := New(fake.New(llm.Response{Text: in})).Imagine(context.Background(), []Message{{Role: llm.RoleUser, Content: "jazz"}})
 	if err != nil {
 		t.Fatal(err)
