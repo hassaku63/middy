@@ -47,10 +47,10 @@ func TestBluesDominantsAreNotSecondaryDominants(t *testing.T) {
 		}
 	}
 	first, second := tl.Harmony[0].Analysis.Explanation, tl.Harmony[1].Analysis.Explanation
-	if !strings.Contains(first, "ブルースの属七") || !strings.Contains(first, "トニックのまま") || !strings.Contains(first, "Bb") {
+	if !strings.Contains(first, "ブルースのドミナントセブンス") || !strings.Contains(first, "トニックのまま") || !strings.Contains(first, "Bb") {
 		t.Errorf("I7: %q", first)
 	}
-	if !strings.Contains(second, "ブルースの属七") || !strings.Contains(second, "ブルー・ノート") || !strings.Contains(second, "Eb") {
+	if !strings.Contains(second, "ブルースのドミナントセブンス") || !strings.Contains(second, "ブルー・ノート") || !strings.Contains(second, "Eb") {
 		t.Errorf("IV7: %q", second)
 	}
 	if got := tl.Harmony[5].Analysis.Cadence; got != Plagal {
@@ -75,7 +75,7 @@ func TestBluesI7SaysWhatItDoesBeforeIV(t *testing.T) {
 		notWant []string
 	}{
 		{"into IVmaj7", []string{"IVmaj7", "V7/vi", "vi7", "I7", "IVmaj7"}, 3,
-			[]string{"ブルースの属七", "トニックのまま", "次が IV", "Bb が IV の 3 度の A へ半音で下り"}, []string{"IV へ向かう働きではない"}},
+			[]string{"ブルースのドミナントセブンス", "トニックのまま", "次が IV", "Bb が IV の 3 度の A へ半音で下り"}, []string{"IV へ向かう働きではない"}},
 		{"into the blues IV7", []string{"I7", "IV7", "I7"}, 0,
 			[]string{"次が IV", "IV の 3 度の A"}, []string{"IV へ向かう働きではない"}},
 		{"into V7", []string{"I7", "IV7", "I7", "V7"}, 2,

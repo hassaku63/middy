@@ -70,13 +70,15 @@ test('a swing image swings the example and says so (BL-076)', async ({ page }) =
   await page.getByLabel('イメージ', { exact: true }).fill('夜のジャズバーでスウィングする感じ');
   await page.getByRole('button', { name: '送る' }).click();
   const card = page.getByRole('article', { name: '窓辺の雨' });
-  await expect(card).toContainText('ノリ: スウィング');
+  await expect(card).toContainText('フィール: スウィング');
   await card.getByRole('button').click();
   const result = page.getByRole('region', { name: '結果' });
   // The rhythm is folded at first (#511); its line names the feel.
-  await expect(result.getByLabel('リズム').locator('summary')).toContainText('ノリ: スウィング');
+  await expect(result.getByLabel('リズム').locator('summary')).toContainText(
+    'フィール: スウィング',
+  );
   await expect(
-    result.getByRole('region', { name: 'ノリ: スウィング', includeHidden: true }),
+    result.getByRole('region', { name: 'フィール: スウィング', includeHidden: true }),
   ).toBeAttached();
 });
 

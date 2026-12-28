@@ -24,7 +24,7 @@ export function patternLabels(c: IdeaCandidate, patterns: PatternsResponse | und
   if (c.style) labels.push(`スタイル: ${name(patterns?.styles, c.style)}`);
   if (c.accompaniment) labels.push(`伴奏: ${name(patterns?.accompaniments, c.accompaniment)}`);
   if (c.drums) labels.push(`ドラム: ${name(patterns?.drums, c.drums)}`);
-  if (c.feel && c.feel !== 'straight') labels.push(`ノリ: ${name(patterns?.feels, c.feel)}`);
+  if (c.feel && c.feel !== 'straight') labels.push(`フィール: ${name(patterns?.feels, c.feel)}`);
   if (c.meter && c.meter !== '4/4') labels.push(`拍子: ${c.meter}`);
   return labels;
 }

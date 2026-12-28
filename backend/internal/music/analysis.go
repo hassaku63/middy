@@ -364,13 +364,13 @@ func bluesText(k Key, p placed, following placed) string {
 	}
 	if p.degree == 4 {
 		seventh := k.spellDegree(3, -1) // the seventh of IV is the key's lowered third
-		return fmt.Sprintf(" ブルースの属七（V7 と同じ形の和音）。IV に %s を重ねた属七で、%s は調の ♭3（音階の第 3 音を半音下げた音、ブルー・ノート）にあたる。どこかへ解決する和音ではなく、サブドミナントのまま鳴る。", seventh, seventh)
+		return fmt.Sprintf(" ブルースのドミナントセブンス（V7 と同じ形の和音）。IV に %s を重ねたドミナントセブンスで、%s は調の ♭3（音階の第 3 音を半音下げた音、ブルー・ノート）にあたる。どこかへ解決する和音ではなく、サブドミナントのまま鳴る。", seventh, seventh)
 	}
 	seventh := k.spellDegree(7, -1)
 	if following.degree == 4 && following.applied == 0 && !following.borrowed {
-		return fmt.Sprintf(" ブルースの属七（V7 と同じ形の和音）。主和音に %s（♭7）を重ねた属七で、機能はトニックのまま。次が IV なので、%s が IV の 3 度の %s へ半音で下り、同じ音の V7/IV のように IV を引き寄せて聞こえる。", seventh, seventh, k.spellDegree(6, 0))
+		return fmt.Sprintf(" ブルースのドミナントセブンス（V7 と同じ形の和音）。主和音に %s（♭7）を重ねたドミナントセブンスで、機能はトニックのまま。次が IV なので、%s が IV の 3 度の %s へ半音で下り、同じ音の V7/IV のように IV を引き寄せて聞こえる。", seventh, seventh, k.spellDegree(6, 0))
 	}
-	return fmt.Sprintf(" ブルースの属七（V7 と同じ形の和音）。主和音に %s（♭7）を重ねた属七で、解決を求めずトニックのまま鳴る。V7/IV と同じ音だが、IV へ向かう働きではない。", seventh)
+	return fmt.Sprintf(" ブルースのドミナントセブンス（V7 と同じ形の和音）。主和音に %s（♭7）を重ねたドミナントセブンスで、解決を求めずトニックのまま鳴る。V7/IV と同じ音だが、IV へ向かう働きではない。", seventh)
 }
 
 // hasLeadingTone reports a V that carries the leading tone, the major
@@ -737,7 +737,7 @@ func next(hs []HarmonyEvent, i int) *Chord {
 const (
 	appliedText = "%s（%s）は、%s（%s）へ向かうセカンダリードミナント。%s を一時的な主和音のように聞かせて、そこへ強く引き寄せる。"
 	// %s（%s）: the substitute; %s（%s）: the target; %s（%s）: the dominant it replaces; %s: the target.
-	substituteText  = "%s（%s）は、%s（%s）へ向かう裏コード（トライトーン代理）。%s（%s）の代わりに、根音が三全音（トライトーン。全音 3 つ分の音程）離れた属七を置いている。同じ三全音（3 度と 7 度）を持つので同じように引き寄せ、根音は半音上から %s の根音へ降りる。"
+	substituteText  = "%s（%s）は、%s（%s）へ向かう裏コード（トライトーン代理）。%s（%s）の代わりに、根音が三全音（トライトーン。全音 3 つ分の音程）離れたドミナントセブンスを置いている。同じ三全音（3 度と 7 度）を持つので同じように引き寄せ、根音は半音上から %s の根音へ降りる。"
 	leadingText     = "%s（%s）は、%s（%s）の導音の上に積んだ減七。根音が %s の根音へ半音で上がり、そこへ引き寄せる。"
 	passingSentence = "前の和音から根音が半音ずつ上がる、経過の減七（パッシング・ディミニッシュ）。" //nolint:gosec // G101 reads "passing" as a password; this is explanation text
 	resolvesText    = "次の %s へ解決する。"

@@ -42,18 +42,18 @@ describe('KeepToggle + ProjectList + useProjects', () => {
 
     // No name is asked for; the star says it is not kept yet.
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-    const star = screen.getByRole('button', { name: 'とっておく' });
+    const star = screen.getByRole('button', { name: '保存' });
     expect(star).toHaveAttribute('aria-pressed', 'false');
-    expect(star).toHaveAttribute('title', 'とっておく');
+    expect(star).toHaveAttribute('title', '保存');
     expect(star).toHaveTextContent('☆');
     await user.click(star);
     await waitFor(() => expect(star).toHaveAttribute('aria-pressed', 'true'));
-    expect(star).toHaveAttribute('title', 'とっておいた例から外す');
+    expect(star).toHaveAttribute('title', '保存した例から外す');
     expect(star).toHaveTextContent('★');
 
     // The list stays folded until asked for.
-    await user.click(await screen.findByText('とっておいた例（1）'));
-    const list = screen.getByRole('list', { name: 'とっておいた例の一覧' });
+    await user.click(await screen.findByText('保存した例（1）'));
+    const list = screen.getByRole('list', { name: '保存した例の一覧' });
     const item = within(list).getByRole('listitem');
     expect(item).toHaveTextContent('窓辺の雨');
     expect(item).toHaveTextContent('A minor · 90 BPM');
@@ -63,7 +63,7 @@ describe('KeepToggle + ProjectList + useProjects', () => {
 
     await user.click(within(item).getByRole('button', { name: '窓辺の雨 を削除' }));
     await waitFor(() =>
-      expect(screen.queryByRole('list', { name: 'とっておいた例の一覧' })).not.toBeInTheDocument(),
+      expect(screen.queryByRole('list', { name: '保存した例の一覧' })).not.toBeInTheDocument(),
     );
     expect(await store.list()).toHaveLength(0);
     expect(star).toHaveAttribute('aria-pressed', 'false');
@@ -73,7 +73,7 @@ describe('KeepToggle + ProjectList + useProjects', () => {
     const store = new MemoryProjectStore();
     const user = userEvent.setup();
     render(<Harness store={store} onOpen={vi.fn()} />);
-    const star = screen.getByRole('button', { name: 'とっておく' });
+    const star = screen.getByRole('button', { name: '保存' });
     await user.click(star);
     await waitFor(() => expect(star).toHaveAttribute('aria-pressed', 'true'));
     expect(await store.list()).toHaveLength(1);
@@ -100,9 +100,9 @@ describe('KeepToggle + ProjectList + useProjects', () => {
     const store = new MemoryProjectStore();
     const user = userEvent.setup();
     render(<Harness store={store} onOpen={vi.fn()} />);
-    await user.click(screen.getByRole('button', { name: 'とっておく' }));
-    await user.click(await screen.findByText('とっておいた例（1）'));
-    const list = screen.getByRole('list', { name: 'とっておいた例の一覧' });
+    await user.click(screen.getByRole('button', { name: '保存' }));
+    await user.click(await screen.findByText('保存した例（1）'));
+    const list = screen.getByRole('list', { name: '保存した例の一覧' });
 
     // Enter keeps the new name; focus comes back to the button.
     const rename = within(list).getByRole('button', { name: '窓辺の雨 の名前を変える' });
@@ -179,8 +179,8 @@ describe('KeepToggle + ProjectList + useProjects', () => {
     });
     const user = userEvent.setup();
     render(<Harness store={store} onOpen={vi.fn()} />);
-    await user.click(await screen.findByText('とっておいた例（2）'));
-    const items = within(screen.getByRole('list', { name: 'とっておいた例の一覧' })).getAllByRole(
+    await user.click(await screen.findByText('保存した例（2）'));
+    const items = within(screen.getByRole('list', { name: '保存した例の一覧' })).getAllByRole(
       'listitem',
     );
     expect(items[0]).toHaveTextContent('i - VI');
@@ -194,7 +194,7 @@ describe('KeepToggle + ProjectList + useProjects', () => {
       return <ProjectList projects={projects} onOpen={vi.fn()} />;
     }
     render(<Empty />);
-    expect(screen.queryByRole('region', { name: 'とっておいた例' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: '保存した例' })).not.toBeInTheDocument();
   });
 
   it('says so when the store refuses a save, and can be tried again (review)', async () => {
@@ -202,13 +202,10 @@ describe('KeepToggle + ProjectList + useProjects', () => {
     store.save = () => Promise.reject(new Error('QuotaExceededError'));
     const user = userEvent.setup();
     render(<Harness store={store} onOpen={vi.fn()} />);
-    await user.click(screen.getByRole('button', { name: 'とっておく' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('とっておけませんでした');
-    expect(screen.getByRole('button', { name: 'とっておく' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'とっておく' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    );
+    await user.click(screen.getByRole('button', { name: '保存' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('保存できませんでした');
+    expect(screen.getByRole('button', { name: '保存' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: '保存' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('keeps a save that lands before a slow first load (review)', async () => {
@@ -222,10 +219,10 @@ describe('KeepToggle + ProjectList + useProjects', () => {
     };
     const user = userEvent.setup();
     render(<Harness store={store} onOpen={vi.fn()} />);
-    await user.click(screen.getByRole('button', { name: 'とっておく' }));
-    expect(await screen.findByText('とっておいた例（1）')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '保存' }));
+    expect(await screen.findByText('保存した例（1）')).toBeInTheDocument();
     firstLoad([]); // the first load answers last, with the list from before the save
     await new Promise((r) => setTimeout(r, 0));
-    expect(screen.getByText('とっておいた例（1）')).toBeInTheDocument();
+    expect(screen.getByText('保存した例（1）')).toBeInTheDocument();
   });
 });

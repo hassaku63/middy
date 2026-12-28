@@ -475,11 +475,11 @@ func soundedTensions(tl music.Timeline, t *Tensions) string {
 	}
 	switch {
 	case ninth7 && thirteenth:
-		parts = append(parts, "七の和音に 9 度、属七には 13 度も足し")
+		parts = append(parts, "七の和音に 9 度、ドミナントセブンスには 13 度も足し")
 	case ninth7:
 		parts = append(parts, "七の和音に 9 度を足し")
 	case thirteenth:
-		parts = append(parts, "属七に 13 度を足し")
+		parts = append(parts, "ドミナントセブンスに 13 度を足し")
 	}
 	if len(parts) == 0 {
 		return ""

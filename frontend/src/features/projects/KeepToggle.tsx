@@ -14,7 +14,7 @@ type Props = {
 /**
  * Keeps the open example, or lets it go (#440, BL-296): a star beside the
  * example's title, ☆ until kept and ★ after. The star alone is the visible
- * label; the button is named 「とっておく」 and says whether it is pressed
+ * label; the button is named 「保存」 and says whether it is pressed
  * (WCAG 4.1.2), and its tooltip says what pressing will do.
  */
 export function KeepToggle({ projects, current }: Props) {
@@ -35,9 +35,9 @@ export function KeepToggle({ projects, current }: Props) {
     <button
       type="button"
       className="projects__keep"
-      aria-label="とっておく"
+      aria-label="保存"
       aria-pressed={kept !== undefined}
-      title={kept ? 'とっておいた例から外す' : 'とっておく'}
+      title={kept ? '保存した例から外す' : '保存'}
       onClick={() => void toggle()}
       disabled={busy}
     >

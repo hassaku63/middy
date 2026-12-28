@@ -184,7 +184,7 @@ describe('RhythmNotes inside the panel', () => {
       'シンコペーション',
     );
     expect(within(rhythm).getByText('1 小節にキックとスネアが 4 回。')).toBeInTheDocument();
-    expect(within(rhythm).getByRole('region', { name: 'ノリ: スウィング' })).toHaveTextContent(
+    expect(within(rhythm).getByRole('region', { name: 'フィール: スウィング' })).toHaveTextContent(
       '裏拍を少し遅らせている。',
     );
   });
