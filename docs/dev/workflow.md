@@ -72,7 +72,7 @@ make check
 - `.github/workflows/eval.yml` を変える PR は、所有者が確認してからマージする（評価のジョブが API に入る手段を決めるファイルなので）。
 - 評価のジョブは API キーを持たず、ジョブの身元で API に入る（ADR-0081）。Claude Console のルールが、このリポジトリの `eval` 環境のジョブだけを信頼する。ルールと組織の ID は `eval.yml` に書いてある。入れないとき（401）は、Console の Workload identity の履歴に理由が出る。
 
-会話をまたいだ答え（長さ・sus4・テンションが鳴ったか・文がテンションを主張するか）は、評価とは別に `backend/cmd/converse` で測る（#453）。PR に `needs-eval-converse` を付けると、評価のジョブがその場でサーバーを実 API で起動し、`turns-447.json` を 3 回送って、表を PR にコメントする（`scripts/converse-ci.sh`、BL-313）。鍵を受け取るのはサーバーだけ（`converse-ci.sh converse`）。表は報告だけで、合否には使わない。1 回で 15 回 API を呼ぶので、ラベルを付けたときだけ走る（所有者の判断）。`needs-eval-scenarios` を付けると、同じようにサーバーを起動し、`scenarios` の台本を 1 回ずつ並べて流して、`report` の表と `judge` の査読をコメントする（`scripts/converse-ci.sh scenarios`、BL-316）。鍵を受け取るのはサーバーと `judge` だけ。手元で測るときは次のとおり。
+会話をまたいだ答え（長さ・sus4・テンションが鳴ったか・文がテンションを主張するか）は、評価とは別に `backend/cmd/converse` で測る（#453）。PR に `needs-eval-converse` を付けると、評価のジョブがその場でサーバーを実 API で起動し、`turns-447.json` を 3 回送って、表を PR にコメントする（`scripts/converse-ci.sh`、BL-313）。API に入れるのはサーバーと査読だけで、会話を送るクライアントには渡さない。表は報告だけで、合否には使わない。1 回で 15 回 API を呼ぶので、ラベルを付けたときだけ走る（所有者の判断）。`needs-eval-scenarios` を付けると、同じようにサーバーを起動し、`scenarios` の台本を 1 回ずつ並べて流して、`report` の表と `judge` の査読をコメントする（`scripts/converse-ci.sh scenarios`、BL-316）。鍵を受け取るのはサーバーと `judge` だけ。手元で測るときは次のとおり。
 
 ```bash
 make dev-backend   # 実 API で動かすときは、手元の環境で LLM の設定をしてから

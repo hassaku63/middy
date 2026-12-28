@@ -85,3 +85,7 @@ else
   } > "$report"
 fi
 cat "$report"
+
+# How long the conversations took: past about ten minutes, the server and the
+# reviewer have had to renew their access tokens on the way (ADR-0081).
+printf '\n所要時間: %d 分 %02d 秒\n' $((SECONDS / 60)) $((SECONDS % 60)) >> "$report"
