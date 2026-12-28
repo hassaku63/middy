@@ -141,7 +141,7 @@ func fillText(d Drums, ts music.TimeSignature, length music.Tick) string {
 	// last strokes only, the snare and the low tom: it does not go round
 	// the toms (#404 S9).
 	if (bar-fillFrom(ts))/eighth < 3 {
-		how = "スネアから低いタムへ下りる短いフィルを入れ"
+		how = "スネアからロータムへ下りる短いフィルを入れ"
 	}
 	switch k {
 	case kitHand:

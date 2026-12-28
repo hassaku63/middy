@@ -172,7 +172,7 @@ func TestWaltzFillSaysWhatItPlays(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if e := out.Rhythm.Drums.Explanation; strings.Contains(e, "高い方から低い方へ回す") || !strings.Contains(e, "スネアから低いタムへ") {
+	if e := out.Rhythm.Drums.Explanation; strings.Contains(e, "高い方から低い方へ回す") || !strings.Contains(e, "スネアからロータムへ") {
 		t.Errorf("3/4 fill text does not match its two strokes: %s", e)
 	}
 	rock := soundAuditTimeline(t, 4, "I", "IV", "V", "I")

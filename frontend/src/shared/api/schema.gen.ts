@@ -576,7 +576,7 @@ export interface components {
       id: string;
       name: string;
       description: string;
-      /** @description 1 小節あたりの打点数（ドラムは骨格の打音だけ。キットならキックとスネア、ボーランのような手で叩く太鼓なら低いタムとサイドスティック。どちらもない格子ではすべての打） */
+      /** @description 1 小節あたりの打点数（ドラムは骨格の打音だけ。キットならキックとスネア、ボーランのような手で叩く太鼓ならロータムとサイドスティック。どちらもない格子ではすべての打） */
       hits: number;
       /** @description 拍の頭に乗る打点 */
       onBeat: number;
