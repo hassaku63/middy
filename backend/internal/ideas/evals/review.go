@@ -17,16 +17,20 @@ import (
 // and the model's reasons) and none of the conversation that produced it.
 // It counts the errors of ADR-0034 decision 3 that the deterministic
 // check (ideas/claims.go) cannot read: misused progression names and
-// wrong variant relations above all. It runs only in the evaluation; its
-// findings are reported, never failed on.
+// wrong variant relations above all. It also reads for terms the app
+// should not use: a paraphrase of a named term, or a word of the model's
+// own (ADR-0083). It runs only in the evaluation; its findings are
+// reported, never failed on.
 
-// Error categories of ADR-0034, decision 3, as the reviewer numbers them.
+// The categories as the reviewer numbers them: the errors of ADR-0034,
+// decision 3, and the terms of ADR-0083.
 var reviewCategories = []string{
 	1: "和音名",
 	2: "前後の和音",
 	3: "呼び名",
 	4: "派生関係",
 	5: "食い違い",
+	6: "用語",
 }
 
 // Finding is one error the reviewer reports.
@@ -44,20 +48,21 @@ type Review struct {
 	Err      string
 }
 
-const reviewerSystem = `あなたは音楽理論の査読者です。作曲と音楽理論を学ぶアプリが出した 1 つの答えを読み、学ぶ人を誤らせる理論の誤りだけを数えます。答えを作った会話の文脈は持っていません。渡されたものだけで判断してください。
+const reviewerSystem = `あなたは音楽理論の査読者です。作曲と音楽理論を学ぶアプリが出した 1 つの答えを読み、学ぶ人を誤らせる理論の誤りと、用語の誤りだけを数えます。答えを作った会話の文脈は持っていません。渡されたものだけで判断してください。
 
 渡されるもの: ユーザーの依頼、アプリの返事、候補ごとの調・和音の並び（ローマ数字と実際に鳴る和音名）・アプリの理由の文・エンジンの解説。和音の並びとエンジンの解説は、実際に鳴るものです。
 
-誤りとして数えるのは次の 5 つだけです。
+誤りとして数えるのは次の 6 つだけです。
 1 和音名: 文に書いた和音名・度数が、その調で実際に鳴る和音と違う（C major の subV7/vi を F7 と書く、など）。
 2 前後の和音: 「X へ解決する・進む・戻る」などの主張が、実際の並びと合わない（次にない和音へ進むと書く。最後の和音の次は最初の和音）。
 3 呼び名: 名の知れた進行の呼び名（王道進行、丸サ進行、カノン進行、小室進行、循環など）を、その呼び名を決めている和音の並びを含まない進行に使う。並びを変えた版を「〜をもとに」と断って呼ぶのは誤りではない。呼び名の定義に揺れがある場合は、広く使われる定義のどれかに合えば誤りとしない。
 4 派生関係: 候補どうしの関係（「候補 1 の V7 を V7/vi に替えた版」など）が、実際の差と合わない。
 5 食い違い: 1 つの答えの中で、文どうし、または文とエンジンの解説が矛盾する。
+6 用語: アプリが書いた文（題名を除く返事と理由、エンジンの解説）が、音楽や UI の用語に決まった呼び名があるのに、別の言い方に言い換えている（ウォーキング・ベースを「歩くベース」と書く、など）、または決まった呼び名のない造語を説明なしに使う。語があるかどうかではなく文脈で判断する。違う意味で使うふつうの日本語は誤りではなく、ユーザーの依頼の言葉をそのまま受けた言い方も誤りではない。why には、使うべき呼び名を書く。
 
 誤りとして数えないもの: 同じ依頼から違う調・テンポ・進行が出ること、アレンジ、慣例的ではないが音楽的に成り立つ選択、印象の言葉（「都会的」「切ない」など）、好みの違い。確信が持てないものは数えない。
 
-見つけた誤りごとに、category（1〜5）、candidate（候補の番号。返事なら 0）、quote（問題の文の短い引用）、why（なぜ誤りか、1 文）を返してください。誤りがなければ findings は空の配列です。`
+見つけた誤りごとに、category（1〜6）、candidate（候補の番号。返事なら 0）、quote（問題の文の短い引用）、why（なぜ誤りか、1 文）を返してください。誤りがなければ findings は空の配列です。`
 
 var reviewSchema = json.RawMessage(`{
   "type": "object",
@@ -67,7 +72,7 @@ var reviewSchema = json.RawMessage(`{
       "items": {
         "type": "object",
         "properties": {
-          "category": {"type": "integer", "enum": [1, 2, 3, 4, 5]},
+          "category": {"type": "integer", "enum": [1, 2, 3, 4, 5, 6]},
           "candidate": {"type": "integer"},
           "quote": {"type": "string"},
           "why": {"type": "string"}
@@ -225,7 +230,7 @@ func reviewReport(verdicts []Verdict) string {
 		return ""
 	}
 	var b strings.Builder
-	b.WriteString("\n### 独立したレビュアーの指摘（ADR-0034 の誤りの区分）\n\n")
+	b.WriteString("\n### 独立したレビュアーの指摘（区分は ADR-0034 と ADR-0083）\n\n")
 	var sums []string
 	for c := 1; c < len(reviewCategories); c++ {
 		sums = append(sums, fmt.Sprintf("%s %d", reviewCategories[c], counts[c]))

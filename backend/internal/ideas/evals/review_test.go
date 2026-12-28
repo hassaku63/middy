@@ -56,7 +56,7 @@ func TestReviewCountsFindingsByCategoryAndKeepsFailuresApart(t *testing.T) {
 		{Case: Case{ID: "unanswered"}}, // no answer: not reviewed
 	}
 	client := fake.New(
-		llm.Response{Text: `{"findings":[{"category":3,"candidate":1,"quote":"丸サ進行の骨格","why":"IV–V–iii–vi は王道進行"},{"category":5,"candidate":0,"quote":"丸サ進行ですね","why":"候補は丸サを含まない"},{"category":9,"candidate":1,"quote":"x","why":"no such category"}]}`},
+		llm.Response{Text: `{"findings":[{"category":3,"candidate":1,"quote":"丸サ進行の骨格","why":"IV–V–iii–vi は王道進行"},{"category":5,"candidate":0,"quote":"丸サ進行ですね","why":"候補は丸サを含まない"},{"category":6,"candidate":2,"quote":"歩くベース","why":"ウォーキング・ベース"},{"category":9,"candidate":1,"quote":"x","why":"no such category"}]}`},
 		llm.Response{Text: `{"findings":[]}`},
 		llm.Response{Text: `not json`},
 	)
@@ -67,7 +67,7 @@ func TestReviewCountsFindingsByCategoryAndKeepsFailuresApart(t *testing.T) {
 			t.Errorf("request %d is not a fresh, structured review: %+v", i, req)
 		}
 	}
-	if got := len(verdicts[0].Review.Findings); got != 2 {
+	if got := len(verdicts[0].Review.Findings); got != 3 {
 		t.Errorf("an unknown category must be dropped: %d findings", got)
 	}
 	if verdicts[3].Review != nil {
@@ -77,14 +77,14 @@ func TestReviewCountsFindingsByCategoryAndKeepsFailuresApart(t *testing.T) {
 		t.Errorf("an unreadable review is not an error: %+v", verdicts[2].Review)
 	}
 
-	if got := reviewNote(verdicts[0].Review); got != " · review: 呼び名 1, 食い違い 1" {
+	if got := reviewNote(verdicts[0].Review); got != " · review: 呼び名 1, 食い違い 1, 用語 1" {
 		t.Errorf("note = %q", got)
 	}
 	if got := reviewNote(verdicts[1].Review); got != "" {
 		t.Errorf("a clean review needs no note: %q", got)
 	}
 	report := reviewReport(verdicts)
-	for _, want := range []string{"レビューしたケース: 2（レビューできなかったもの: 1）", "呼び名 1", "食い違い 1", "和音名 0", "| marusa | 候補 1 | 呼び名 | 丸サ進行の骨格 |", "| marusa | 返事 | 食い違い |"} {
+	for _, want := range []string{"レビューしたケース: 2（レビューできなかったもの: 1）", "呼び名 1", "食い違い 1", "用語 1", "和音名 0", "| marusa | 候補 1 | 呼び名 | 丸サ進行の骨格 |", "| marusa | 返事 | 食い違い |"} {
 		if !strings.Contains(report, want) {
 			t.Errorf("report lacks %q:\n%s", want, report)
 		}
