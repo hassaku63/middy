@@ -115,6 +115,14 @@
         "thirteenths": true,
         "text": "七の和音に 9 度、ドミナントセブンスには 13 度も足している"
       }
+    },
+    {
+      "id": "soul",
+      "name": "ソウル",
+      "description": "スネアが 4 拍すべてに入るドラムと歩くベースの上で、コードを 4 分で刻む。明るく弾むソウル。",
+      "accompaniments": ["soul-walk", "pulse"],
+      "drums": ["soul", "eight-beat"],
+      "feels": ["straight", "swing"]
     }
   ]
 }

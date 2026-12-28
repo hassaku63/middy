@@ -115,6 +115,22 @@
       ]
     },
     {
+      "id": "soul-walk",
+      "name": "歩くベースと 4 分の刻み",
+      "description": "ベースが 4 分音符で歩き、コードの最後の拍で次のコードの根音の半音下から入る。上では短いコードを 4 拍すべてで刻み、2・4 拍目を強くする。ベースが次のコードへ引っ張るので、明るく前へ進む。ソウル向け。",
+      "meter": {"numerator": 4, "denominator": 4},
+      "hits": [
+        {"start": 0, "duration": 360, "voice": "walk", "velocity": 88},
+        {"start": 0, "duration": 200, "voice": "chord", "velocity": 58},
+        {"start": 480, "duration": 360, "voice": "walk", "velocity": 76},
+        {"start": 480, "duration": 200, "voice": "chord", "velocity": 78},
+        {"start": 960, "duration": 360, "voice": "walk", "velocity": 82},
+        {"start": 960, "duration": 200, "voice": "chord", "velocity": 58},
+        {"start": 1440, "duration": 360, "voice": "walk", "velocity": 76},
+        {"start": 1440, "duration": 200, "voice": "chord", "velocity": 78}
+      ]
+    },
+    {
       "id": "reel",
       "name": "リールの裏打ち",
       "description": "1・3 拍にベース、各拍の裏に短いコード。ギターがリールの細かな 8 分を後ろから押し、ケルトの舞曲の推進力を作る。",
