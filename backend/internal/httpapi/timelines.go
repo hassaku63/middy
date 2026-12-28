@@ -42,6 +42,9 @@ type fromProgressionRequest struct {
 	// Tensions is the colour asked for in place of the style's (ADR-0037):
 	// "none", "9" or "9-13"; the key change sends it back.
 	Tensions string `json:"tensions,omitempty"`
+	// Stack asks for the chords as "triads" or as "sevenths" instead of as
+	// written (ADR-0080); the key change sends it back.
+	Stack music.Stack `json:"stack,omitempty"`
 	// TimeSignature is 4/4 (default), 3/4, 6/8 or 12/8; beats count in its beats (ADR-0017).
 	TimeSignature *music.TimeSignature `json:"timeSignature,omitempty"`
 }
@@ -83,7 +86,7 @@ func fromProgression(w http.ResponseWriter, r *http.Request, logger *slog.Logger
 		writeError(w, http.StatusBadRequest, "invalid_request", err.Error())
 		return
 	}
-	tl, err := music.FromProgressionIn(ts, req.Key, prog, req.TempoBPM)
+	tl, err := music.FromProgressionStacked(ts, req.Key, prog, req.TempoBPM, req.Stack)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "invalid_request", err.Error())
 		return

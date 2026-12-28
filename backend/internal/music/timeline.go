@@ -122,6 +122,9 @@ type HarmonyEvent struct {
 	// Push, when set, strikes the chord before Start (BL-085); Start stays
 	// on the beat the chord belongs to.
 	Push Push `json:"push,omitempty"`
+	// Written is the chord's label as the progression wrote it, when the
+	// timeline's Stack changed it (ADR-0080); RomanNumeral is what sounds.
+	Written string `json:"written,omitempty"`
 	// Lead says how the chord's tones follow from the chord before, in the
 	// voicings the engine plays (LeadText, ADR-0079); empty for the first
 	// chord.
@@ -172,6 +175,9 @@ type Timeline struct {
 	Key           Key            `json:"key"`
 	Tracks        []Track        `json:"tracks"`
 	Harmony       []HarmonyEvent `json:"harmony"`
+	// Stack is set when the chords were asked for as triads or as seventh
+	// chords instead of as written (FromProgressionStacked, ADR-0080).
+	Stack Stack `json:"stack,omitempty"`
 	// Rhythm is present once patterns have been applied (see pattern.Apply).
 	Rhythm *Rhythm `json:"rhythm,omitempty"`
 	// Overview explains the example as a whole; Analyze fills it.
