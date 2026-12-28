@@ -108,6 +108,7 @@ CodeQL は `.github/workflows/codeql.yml` で動く（ADR-0031）。`docs/**` �
 | 手順 | 目的 | いつ |
 | --- | --- | --- |
 | `docs-sync` 自己点検 | 差分で言及が変わる文書の修正 | PR 前（`docs/dev/docs-hygiene.md`） |
+| 用語の査読（`.github/workflows/wording.yml`、`cmd/wording`。画面に出る文を変える PR で自動で走り、指摘があればコメントする。合否に使わない。fork と Dependabot の PR では走らない。ADR-0083） | 勝手な訳語と独自の用語。指摘は AI の判断で、誤ることがある | CI（自動） |
 | 自己レビュー（`/code-review` 等） | 人間のレビュー負荷の低減 | PR 前 |
 | `ui-review`（画面を撮り、文脈を共有しないサブエージェントがレビューする。`.claude/skills/ui-review`） | 作った文脈を知らない目での画面の見直し。指摘は仮説で、CI には組み込まない（#286） | 画面の構成・配置・状態の見せ方を変える PR の前、配置の案を見比べるとき |
 | `make e2e` を 1 回通す | モックでは見えない失敗 | UI スライスの PR 前（`docs/dev/testing.md`） |
