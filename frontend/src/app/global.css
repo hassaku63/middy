@@ -236,10 +236,6 @@ main {
     flex-basis: 100%;
   }
 
-  .app--desk .chat__form button {
-    white-space: nowrap;
-  }
-
   .app--desk .chat__candidates {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -181,8 +181,16 @@
 
 .chat__form input {
   flex: 1;
+  min-width: 0; /* on a phone the field gives way, not the buttons */
   font: inherit;
   padding: 8px 10px;
+}
+
+/* A button keeps its words on one line: Japanese text may break after any
+   character, so a squeezed button stood one character wide. */
+.chat__form button {
+  flex: none;
+  white-space: nowrap;
 }
 
 .chat__hint {
