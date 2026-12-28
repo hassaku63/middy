@@ -1,6 +1,6 @@
 // Package wording reviews the Japanese text a change adds to the app for
 // terms it should not use: a paraphrase of a named term, or a word of the
-// writer's own (ADR-0083). A second model reads the glossary's policy and
+// writer's own (ADR-0083). A second model reads the policy in AGENTS.md and
 // the added lines, and judges them in context. Its findings are
 // hypotheses: reported, never failed on.
 package wording
@@ -8,6 +8,7 @@ package wording
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"path"
 	"strconv"
@@ -110,11 +111,20 @@ func hunkStart(header string) int {
 	return n
 }
 
-// Policy is the part of the glossary the reviewer reads: everything before
-// the names of the screen's parts, which are loose on purpose (#493).
-func Policy(glossary string) string {
-	policy, _, _ := strings.Cut(glossary, "\n## 画面の部品")
-	return policy
+// heading starts the section of AGENTS.md that holds the wording policy.
+const heading = "\n### 日本語の用語\n"
+
+// Policy is that section, up to the next heading. A guide without it is an
+// error: a review without the policy would look like a clean one.
+func Policy(guide string) (string, error) {
+	_, after, found := strings.Cut(guide, heading)
+	if !found {
+		return "", errors.New("wording: the guide has no 日本語の用語 section")
+	}
+	for _, next := range []string{"\n## ", "\n### "} {
+		after, _, _ = strings.Cut(after, next)
+	}
+	return strings.TrimSpace(after), nil
 }
 
 // Finding is one term the reviewer would write another way. Line counts

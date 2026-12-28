@@ -5,10 +5,18 @@
 ## 共通
 
 - 言語: コード・識別子・コードコメントは英語。ドキュメント・UI 文言・コミットの本文は日本語可。コミットの件名は英語（Conventional Commits）。
-- 命名はドメイン用語（`docs/glossary.md`）に揃える。`Chord` を `Harmony` と呼び替えない。画面の部品の呼び名だけは、同じ文書の「画面の部品」の節を目安にし、揺らぎを認める（#493）。ドメイン用語の厳密さは変えない。
+- 命名はドメインの型の名前（`docs/architecture/domain-model.md`）に揃える。`Chord` を `Harmony` と呼び替えない。画面の部品の呼び名だけは、`docs/product/experience.md` の「画面の部品」を目安にし、揺らぎを認める（#493）。ドメイン用語の厳密さは変えない。
 - コメントは「何を」ではなく「なぜ」。公開 API には doc コメント必須（Go は revive が強制）。
 - マジックナンバーは名前付き定数に（`DefaultPPQ`, `MaxPitch`）。
 - エラーは 1 か所で 1 回だけ扱う。扱うとは、記録する、利用者への答え（API の problem detail、画面の文言）に変える、別の振る舞いに切り替える、のどれか。呼び出し側へ返すなら記録せず、何をしていたかを足して返す。記録は、失敗を吸収する場所か最後の境界でだけ行う。境界は、Go では `httpapi` のハンドラ・ミドルウェアと `cmd/server/main.go`、フロントでは hook、nginx では自分が答える `error_page`。出典: [Uber Go Style Guide「Handle Errors Once」](https://github.com/uber-go/guide/blob/master/style.md#handle-errors-once)、[Google Go Style Guide「Logging errors」](https://google.github.io/styleguide/go/best-practices.html#logging-errors)、[Dave Cheney「Only handle errors once」](https://dave.cheney.net/2016/04/27/dont-just-check-errors-handle-them-gracefully)（#228）。
+
+## 解説の文の言葉
+
+日本語の用語の原則は `AGENTS.md` の「日本語の用語」にある。ここには、解説の文を書くときの使い分けを書く。
+
+- **度数（#390）:** 音階の音は「音階の第 N 音」、その度数の上のコードは「N 度のコード」、コードの中の音は「コードの N 度（の音）」、主音からの音程は「主音から長 6 度」のように音程の名前で言う。
+- **主音・主和音・トニック（#390）:** 主音は調の中心の音（C major の C）、主和音はその上のコード（I・i）、トニック（T）は機能の名前（I と、その仲間の iii・vi）。一時的な中心や、コードの動きの行き先は「主和音」と言う。
+- **初出の注（#390）:** 導音（主音の半音下の音）、三全音（全音 3 つ分の音程。トライトーン）、ドミナントセブンス（V7 と同じ形のコード）、終止の四六（V の前に置く、I の第 2 転回形）。コードの転回形は「第 1 転回形」のように言い、通奏低音の数字（iv6）は使わない。
 
 ## Go
 

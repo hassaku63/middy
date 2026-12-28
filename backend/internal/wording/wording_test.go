@@ -2,6 +2,7 @@ package wording
 
 import (
 	"context"
+	"os"
 	"strings"
 	"testing"
 
@@ -28,9 +29,9 @@ diff --git a/frontend/src/app/App.test.tsx b/frontend/src/app/App.test.tsx
 +++ b/frontend/src/app/App.test.tsx
 @@ -1 +1 @@
 +<p>テスト</p>
-diff --git a/docs/glossary.md b/docs/glossary.md
---- a/docs/glossary.md
-+++ b/docs/glossary.md
+diff --git a/docs/README.md b/docs/README.md
+--- a/docs/README.md
++++ b/docs/README.md
 @@ -1 +1 @@
 +文書は対象外
 `
@@ -52,10 +53,26 @@ func TestAddedLines(t *testing.T) {
 	}
 }
 
-func TestPolicyLeavesOutTheScreensParts(t *testing.T) {
-	got := Policy("# 用語集\n\n## 画面と解説で使う語\n決まり\n\n## 画面の部品\n呼び名\n")
-	if !strings.Contains(got, "決まり") || strings.Contains(got, "呼び名") {
-		t.Errorf("policy = %q", got)
+func TestPolicyIsTheWordingSection(t *testing.T) {
+	got, err := Policy("# 案内\n\n### 日本語の用語\n\n決まり\n\n## 4. 次の節\nほか\n")
+	if err != nil || got != "決まり" {
+		t.Errorf("policy = %q, %v", got, err)
+	}
+	if _, err := Policy("# 案内\n"); err == nil {
+		t.Error("a guide without the section must fail")
+	}
+}
+
+// TestTheGuideHasThePolicy keeps AGENTS.md and the reviewer together: a
+// renamed or removed heading fails here, not silently in CI.
+func TestTheGuideHasThePolicy(t *testing.T) {
+	guide, err := os.ReadFile("../../../AGENTS.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	policy, err := Policy(string(guide))
+	if err != nil || !strings.Contains(policy, "元の用語を主にする") {
+		t.Errorf("policy = %q, %v", policy, err)
 	}
 }
 

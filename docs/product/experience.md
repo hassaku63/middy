@@ -55,3 +55,43 @@
   - 入力方法の切り替え（入口はイメージだけ）
   - 正常なときの接続状態
   - 聴く前に読ませる解説。例の説明文は、聴く操作に従属させる
+
+## 画面の部品
+
+画面の部品の呼び名（#493）。この節の呼び名だけは、決まりではなく、指示のあいまいさを少し和らげる道具として使う。音楽とデータの用語は厳密に使い、呼び替えない（`AGENTS.md` の「日本語の用語」）。ここにない言い方（別の言い回し、日本語と英語、略し方）も通じるものとして扱う。AI は文脈から部品を推し量り、迷ったら聞き返す。文書はこの呼び名を目安にそろえるが、そろっていないことで検査は落とさない。呼び名は DAW の語彙を優先する。
+
+「枠」は単独では使わず、何の枠かを付ける（帯の枠、解説の枠）。単独の「枠」が出たら文脈で判断する。
+
+「タイムライン」は 2 つの意味で使う。広義は、帯を含めたタイムラインの部品全体（`frontend/src/features/timeline/TimelineOverview.tsx`）。狭義は、ノートエリアとトラックヘッダー。本体だけを指すときは「メインのタイムライン」と言う。
+
+| 呼び名 | 別名 | 画面の文言・読み上げ名 | コード |
+| --- | --- | --- | --- |
+| 会話の列 | 左の列、会話、サイドバー | 中の会話は「イメージから」 | `frontend/src/app/App.tsx` の `.app__side`、`frontend/src/features/chat/ChatPanel.tsx` |
+| 結果 | 右の区分、開いている例 | 「結果」 | `frontend/src/app/App.tsx` の `.app__timeline` |
+| ステージ | — | — | `frontend/src/app/Stage.tsx`（結果のうち、タイムラインと解説の部分） |
+| 会話の引き出し | ドロワー | 「会話」「会話を閉じる」 | `frontend/src/app/ChatDrawer.tsx`（横向きで高さの低い画面だけ。ADR-0073） |
+| 入力欄 | — | 「イメージ」 | `frontend/src/features/chat/ChatPanel.tsx` |
+| 例のカード | 候補カード、カード | 例の題名。並びは「例」 | `frontend/src/features/chat/CandidateCard.tsx` |
+| これまでの例 | 前の例の行 | 「これまでの例」 | `frontend/src/features/chat/ExampleList.tsx` |
+| 保存した例の一覧 | — | 「保存した例の一覧」 | `frontend/src/features/projects/ProjectList.tsx`（上の「保存した例」） |
+| ツールバー | 再生のツールバー | — | `frontend/src/app/App.tsx` の `.app__toolbar` |
+| 再生ボタン | ▶、一時停止ボタン、⏸ | 「再生」「一時停止」 | `frontend/src/features/player/PlayerControls.tsx` |
+| 停止ボタン | ■ | 「停止」 | `frontend/src/features/player/PlayerControls.tsx` |
+| 位置の表示 | 再生位置の表示、3.1 | 「再生位置」 | `frontend/src/features/player/PlayerControls.tsx` |
+| キー、スタイル、MIDI 書き出し | — | 「キー」「スタイル」「MIDI 書き出し」 | `frontend/src/features/key-change/KeySelect.tsx`、`frontend/src/features/regroove/StyleSelect.tsx`、`frontend/src/features/export/DownloadMidiButton.tsx` |
+| メインのタイムライン | 本体 | 「タイムライン」 | `frontend/src/features/timeline/TimelineView.tsx`、横にスクロールする箱は `.timeline-overview__scroll` |
+| 帯 | 縮小図、縮小タイムライン、オーバービュー | 支援技術から隠す | `frontend/src/features/timeline/TimelineOverview.tsx` の `.timeline--overview` |
+| 帯の枠 | 表示範囲、ビューの枠 | — | `.timeline__highlight` |
+| ルーラー | 小節番号 | — | `frontend/src/features/timeline/TimelineRuler.tsx` |
+| コードトラック | コード列、コードレーン、上部のコード表示 | 「コード」 | `frontend/src/features/timeline/ChordLane.tsx` |
+| コードのブロック | — | 「V7 B7」の形 | `frontend/src/features/timeline/ChordLane.tsx` の `.timeline__chord` |
+| トラックヘッダー | 行名の列、音名の列、鍵盤 | — | `frontend/src/features/timeline/TimelineLabels.tsx` |
+| ノートエリア | 譜面、音符の画面 | — | ピアノロールとドラムトラック |
+| ピアノロール | — | 支援技術から隠す | `frontend/src/features/timeline/PianoRoll.tsx` |
+| ドラムトラック | 打楽器の段、ドラムレーン | 「ドラム」 | `frontend/src/features/timeline/DrumLane.tsx` |
+| プレイヘッド | 再生位置の線、ヘッド | — | `frontend/src/features/timeline/TimelineView.tsx` の `.timeline__playhead`。指でつかむ帯は `frontend/src/features/timeline/useHeadGrip.ts` |
+| 再生位置 | — | — | 時刻そのもの（`positionTick`）。線はプレイヘッド、「3.1」は位置の表示 |
+| 「再生位置へ戻る」 | — | 「再生位置へ戻る」 | `frontend/src/features/timeline/TimelineOverview.tsx`（ADR-0068） |
+| 解説の枠 | コードの解説、1 コードの解説 | 「コードの解説」 | `frontend/src/features/explanation/ChordFrame.tsx` |
+| 度数の地図 | 地図、ダイアトニックコードの図 | 「ダイアトニックコード」 | `frontend/src/shared/ui/DegreeMap.tsx` |
+| 解説のパネル | 全体の解説 | 「解説」 | `frontend/src/features/explanation/ExplanationPanel.tsx` |

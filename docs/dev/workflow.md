@@ -91,7 +91,7 @@ go run ./cmd/converse judge converse-out/*.json   # 実 API の鍵が要る
 | 変更したもの | 更新するもの |
 | --- | --- |
 | HTTP ハンドラ | `docs/api/openapi.yaml`、`frontend/src/shared/api` |
-| ドメインの語彙・規約 | `docs/architecture/domain-model.md`、`docs/glossary.md` |
+| ドメインの語彙・規約 | `docs/architecture/domain-model.md`。用語の選び方は `AGENTS.md` の「日本語の用語」 |
 | 設計判断・依存 | `docs/architecture/adr/NNNN-*.md` と索引 |
 | 環境変数 | `backend/.env.example`、`internal/config` のテスト |
 | 完了・分割・追加 | `docs/product/backlog.md` |

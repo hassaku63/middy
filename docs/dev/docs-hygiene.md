@@ -41,7 +41,8 @@
 4. ヒットした箇所ごとに判定する: (a) 現状と一致 → 何もしない、(b) 古い → 直す、(c) 経緯の説明になっている → 削除して現在形に。
 5. 変更が次に該当するなら、対応する文書を直したか確認する:
    - ハンドラ → `docs/api/openapi.yaml`（テストが落ちるので忘れにくい）
-   - ドメインの型・規約 → `docs/architecture/domain-model.md`, `docs/glossary.md`
+   - ドメインの型・規約 → `docs/architecture/domain-model.md`
+   - 画面の部品 → `docs/product/experience.md` の「画面の部品」
    - ディレクトリ構成 → `docs/architecture/overview.md`, `README.md` のツリー, `AGENTS.md` の表
    - 環境変数 → `backend/.env.example`
    - 依存追加・設計判断 → ADR
