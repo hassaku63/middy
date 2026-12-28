@@ -39,7 +39,7 @@ var Schema = json.RawMessage(fmt.Sprintf(`{
         "additionalProperties": false,
         "required": ["title", "style", "key", "tempoBpm", "progression", "meter", "beatsPerChord", "reason"],
         "properties": {
-          "title": { "type": "string", "description": "候補の短い見出し（日本語）" },
+          "title": { "type": "string", "description": "候補の短い見出し（日本語）。イメージか特徴が伝わる言葉で書く" },
           "style": { "type": "string", "enum": [%s], "description": "候補の音楽のスタイル。最初に選び、伴奏・ドラム・フィールはこのスタイルに合うものから選ぶ" },
           "key": {
             "type": "object",

@@ -122,8 +122,8 @@ func TestClaimsNamingARunAreCheckedNameByName(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			text := answer(t, tt.key, "x。", tt.reason, tt.progression...)
-			right := answer(t, tt.key, "x。", "素直な進行です。", tt.progression...)
+			text := answer(t, tt.key, "要約。", tt.reason, tt.progression...)
+			right := answer(t, tt.key, "要約。", "素直な進行です。", tt.progression...)
 			res, err := New(fake.New(llm.Response{Text: text}, llm.Response{Text: right})).Imagine(context.Background(), []Message{user("x")})
 			if err != nil {
 				t.Fatalf("Imagine: %v", err)

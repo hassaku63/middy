@@ -55,6 +55,9 @@ func TestValidateReportsEveryProblem(t *testing.T) {
 		{"too long progression", func(i *Intent) { i.Candidates[0].Progression = make([]string, MaxChords+1) }, []string{"progression must have 1..16"}},
 		{"bad numeral", func(i *Intent) { i.Candidates[0].Progression = []string{"i", "X", "V"} }, []string{"progression[1]", "not a roman numeral"}},
 		{"bad beats", func(i *Intent) { i.Candidates[0].BeatsPerChord = 3 }, []string{"beatsPerChord must be one of"}},
+		{"placeholder title", func(i *Intent) { i.Candidates[0].Title = "x" }, []string{`candidates[0]: title "x" says nothing`}},
+		{"placeholder reason", func(i *Intent) { i.Candidates[1].Reason = "…" }, []string{`candidates[1]: reason "…" says nothing`}},
+		{"placeholder summary", func(i *Intent) { i.Summary = "a." }, []string{`summary "a." says nothing`}},
 		{"empty reason", func(i *Intent) { i.Candidates[0].Reason = "" }, []string{"reason is required"}},
 		{"two problems at once", func(i *Intent) { i.Summary = ""; i.Candidates[1].Reason = "" }, []string{"summary is required", "candidates[1]: reason is required"}},
 	}
@@ -194,9 +197,9 @@ func TestPatternIdsAreValidated(t *testing.T) {
 
 func TestParseIgnoresTheCaseOfEnumValues(t *testing.T) {
 	// The structured-outputs docs say enum case is not guaranteed.
-	data := []byte(`{"summary":"s","mood":[],"candidates":[{"title":"t",
+	data := []byte(`{"summary":"要約","mood":[],"candidates":[{"title":"見出し",
 	  "key":{"tonic":9,"mode":"Minor"},"tempoBpm":80,"progression":["i","iv"],
-	  "beatsPerChord":4,"reason":"r","accompaniment":"Arpeggio","drums":"EIGHT-BEAT"}]}`)
+	  "beatsPerChord":4,"reason":"理由","accompaniment":"Arpeggio","drums":"EIGHT-BEAT"}]}`)
 	in, err := Parse(data)
 	if err != nil {
 		t.Fatalf("Parse: %v", err)
@@ -223,7 +226,7 @@ func TestFeelIsValidatedAndInTheSchema(t *testing.T) {
 	if !strings.Contains(string(Schema), `"swing"`) {
 		t.Fatal("the schema must offer the feels")
 	}
-	parsed, err := Parse([]byte(`{"summary":"s","mood":[],"candidates":[{"title":"t","key":{"tonic":0,"mode":"major"},"tempoBpm":120,"progression":["I","V"],"beatsPerChord":4,"reason":"r","accompaniment":"pulse","feel":"Swing"}]}`))
+	parsed, err := Parse([]byte(`{"summary":"要約","mood":[],"candidates":[{"title":"見出し","key":{"tonic":0,"mode":"major"},"tempoBpm":120,"progression":["I","V"],"beatsPerChord":4,"reason":"理由","accompaniment":"pulse","feel":"Swing"}]}`))
 	if err != nil || parsed.Candidates[0].Feel != "swing" {
 		t.Fatalf("feel case is normalised: %+v %v", parsed, err)
 	}
@@ -245,7 +248,7 @@ func TestTensionsAreValidatedAndInTheSchema(t *testing.T) {
 	if !strings.Contains(string(Schema), `"tensions": { "type": "string", "enum": ["none", "9", "9-13"]`) {
 		t.Fatal("the schema must offer the tensions")
 	}
-	parsed, err := Parse([]byte(`{"summary":"s","mood":[],"candidates":[{"title":"t","key":{"tonic":0,"mode":"major"},"tempoBpm":120,"progression":["I","V"],"beatsPerChord":4,"reason":"r","tensions":" NONE "}]}`))
+	parsed, err := Parse([]byte(`{"summary":"要約","mood":[],"candidates":[{"title":"見出し","key":{"tonic":0,"mode":"major"},"tempoBpm":120,"progression":["I","V"],"beatsPerChord":4,"reason":"理由","tensions":" NONE "}]}`))
 	if err != nil || parsed.Candidates[0].Tensions != "none" {
 		t.Fatalf("tensions are normalised: %+v %v", parsed, err)
 	}
@@ -295,7 +298,7 @@ func TestLabelsThatTheKeyWouldChangeAreRejectedWithTheFix(t *testing.T) {
 }
 
 func TestParseSpellsLabelsAsTheEngineDoes(t *testing.T) {
-	data := []byte(`{"summary":"s","mood":[],"candidates":[{"title":"t","key":{"tonic":0,"mode":"major"},"tempoBpm":100,"progression":["I","vii","viim7b5","V7"],"beatsPerChord":4,"reason":"r"}]}`)
+	data := []byte(`{"summary":"要約","mood":[],"candidates":[{"title":"見出し","key":{"tonic":0,"mode":"major"},"tempoBpm":100,"progression":["I","vii","viim7b5","V7"],"beatsPerChord":4,"reason":"理由"}]}`)
 	in, err := Parse(data)
 	if err != nil {
 		t.Fatal(err)
@@ -672,9 +675,9 @@ func TestOneErrorPerBadPattern(t *testing.T) {
 // the grid's voices and basedOn are lowercased like the pattern ids, so a
 // re-cased enum is not a retry.
 func TestParseIgnoresTheCaseOfEveryEnum(t *testing.T) {
-	data := []byte(`{"summary":"s","mood":[],"candidates":[{"title":"t","style":"Pop",
+	data := []byte(`{"summary":"要約","mood":[],"candidates":[{"title":"見出し","style":"Pop",
 	  "key":{"tonic":0,"mode":"major"},"tempoBpm":120,"progression":["I","V","vi","IV"],
-	  "beatsPerChord":4,"reason":"r","pushes":["NONE","none","none","Eighth"],
+	  "beatsPerChord":4,"reason":"理由","pushes":["NONE","none","none","Eighth"],
 	  "drumGrid":{"division":2,"basedOn":"Eight-Beat","voices":[{"voice":"Kick","steps":"x... x..."},{"voice":"SNARE","steps":"..x. ..x."}]}}]}`)
 	in, err := Parse(data)
 	if err != nil {
@@ -735,9 +738,9 @@ func TestEachPatternMistakeIsReportedOnce(t *testing.T) {
 
 // TestParseTrimsEnums (review): " arpeggio" or "swing " is the id, not a retry.
 func TestParseTrimsEnums(t *testing.T) {
-	data := []byte(`{"summary":"s","mood":[],"candidates":[{"title":"t",
+	data := []byte(`{"summary":"要約","mood":[],"candidates":[{"title":"見出し",
 	  "key":{"tonic":0,"mode":"major"},"tempoBpm":120,"progression":["I","V","vi","IV"],
-	  "beatsPerChord":4,"reason":"r","accompaniment":" arpeggio","feel":"swing "}]}`)
+	  "beatsPerChord":4,"reason":"理由","accompaniment":" arpeggio","feel":"swing "}]}`)
 	in, err := Parse(data)
 	if err != nil {
 		t.Fatalf("Parse: %v", err)
@@ -835,5 +838,17 @@ func TestRequestedBars(t *testing.T) {
 	c.Bars = 33
 	if err := in.Validate(); err == nil || !strings.Contains(err.Error(), "bars must be 1..32") {
 		t.Fatalf("an out-of-range length is refused: %v", err)
+	}
+}
+
+// TestShortTitlesThatAreWords (BL-384, #567): only a placeholder is turned
+// away, not a short heading.
+func TestShortTitlesThatAreWords(t *testing.T) {
+	for _, title := range []string{"雨", "海へ", "Rain", "6/8", "ゆめ"} {
+		in := valid()
+		in.Candidates[0].Title = title
+		if err := in.Validate(); err != nil {
+			t.Errorf("title %q: %v", title, err)
+		}
 	}
 }
