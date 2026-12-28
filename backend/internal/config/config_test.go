@@ -47,6 +47,36 @@ func TestLoad(t *testing.T) {
 			want: Config{Port: 8080, LLMProvider: "anthropic", AnthropicAPIKey: "k", AnthropicModel: "m"},
 		},
 		{
+			name: "anthropic with a federation rule (ADR-0081)",
+			env: map[string]string{
+				"LLM_PROVIDER": "anthropic", "ANTHROPIC_FEDERATION_RULE_ID": "r", "ANTHROPIC_ORGANIZATION_ID": "o",
+				"ANTHROPIC_SERVICE_ACCOUNT_ID": "s", "ANTHROPIC_WORKSPACE_ID": "w",
+				"ACTIONS_ID_TOKEN_REQUEST_URL": "u", "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "t",
+			},
+			want: Config{
+				Port: 8080, LLMProvider: "anthropic", AnthropicModel: "claude-opus-5-5",
+				AnthropicFederation: Federation{
+					RuleID: "r", OrganizationID: "o", ServiceAccountID: "s", WorkspaceID: "w",
+					IdentityURL: "u", IdentityRequestToken: "t",
+				},
+			},
+		},
+		{
+			name: "a key wins over a rule",
+			env:  map[string]string{"LLM_PROVIDER": "anthropic", "ANTHROPIC_API_KEY": "k", "ANTHROPIC_FEDERATION_RULE_ID": "r"},
+			want: Config{Port: 8080, LLMProvider: "anthropic", AnthropicAPIKey: "k", AnthropicModel: "claude-opus-5-5"},
+		},
+		{
+			name:    "a rule without its organization",
+			env:     map[string]string{"LLM_PROVIDER": "anthropic", "ANTHROPIC_FEDERATION_RULE_ID": "r"},
+			wantErr: "ANTHROPIC_ORGANIZATION_ID is required",
+		},
+		{
+			name:    "a rule outside a job that may ask for an identity",
+			env:     map[string]string{"LLM_PROVIDER": "anthropic", "ANTHROPIC_FEDERATION_RULE_ID": "r", "ANTHROPIC_ORGANIZATION_ID": "o"},
+			wantErr: "id-token: write",
+		},
+		{
 			name:    "unknown provider",
 			env:     map[string]string{"LLM_PROVIDER": "nope"},
 			wantErr: "unknown LLM_PROVIDER",

@@ -148,7 +148,7 @@ func newLLMClient(cfg config.Config, logger *slog.Logger) (llm.Client, error) {
 	case config.LLMProviderFake:
 		return fake.New(), nil
 	case config.LLMProviderAnthropic:
-		return anthropic.New(anthropic.Config{APIKey: cfg.AnthropicAPIKey, Model: cfg.AnthropicModel, Logger: logger})
+		return anthropic.New(anthropic.Config{APIKey: cfg.AnthropicAPIKey, Federation: cfg.AnthropicFederation, Model: cfg.AnthropicModel, Logger: logger})
 	default:
 		return nil, errors.New("unsupported LLM_PROVIDER: " + cfg.LLMProvider)
 	}

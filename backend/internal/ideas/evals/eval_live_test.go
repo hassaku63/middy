@@ -10,21 +10,29 @@ import (
 	"testing"
 	"time"
 
+	"github.com/hassaku63/middy/backend/internal/config"
 	"github.com/hassaku63/middy/backend/internal/ideas"
 	"github.com/hassaku63/middy/backend/internal/llm"
 	"github.com/hassaku63/middy/backend/internal/llm/anthropic"
 )
 
 // TestLiveEval runs the evaluation set against the real API. It is behind
-// the "eval" build tag and needs ANTHROPIC_API_KEY. Locally run `make eval`;
+// the "eval" build tag and needs ANTHROPIC_API_KEY, or in CI a federation
+// rule (ADR-0081). Locally run `make eval`;
 // in CI it runs when a pull request gets the `needs-eval-cases` label (eval.yml,
 // ADR-0018), which posts the printed table as a comment.
 func TestLiveEval(t *testing.T) {
-	key := os.Getenv("ANTHROPIC_API_KEY")
-	if key == "" {
-		t.Skip("ANTHROPIC_API_KEY not set")
+	if os.Getenv("ANTHROPIC_API_KEY") == "" && os.Getenv("ANTHROPIC_FEDERATION_RULE_ID") == "" {
+		t.Skip("neither ANTHROPIC_API_KEY nor ANTHROPIC_FEDERATION_RULE_ID is set")
 	}
-	client, err := anthropic.New(anthropic.Config{APIKey: key, Model: os.Getenv("ANTHROPIC_MODEL"), Timeout: 60 * time.Second})
+	t.Setenv("LLM_PROVIDER", config.LLMProviderAnthropic)
+	cfg, err := config.Load(os.Getenv)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client, err := anthropic.New(anthropic.Config{
+		APIKey: cfg.AnthropicAPIKey, Federation: cfg.AnthropicFederation, Model: cfg.AnthropicModel, Timeout: 60 * time.Second,
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
