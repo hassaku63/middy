@@ -97,7 +97,7 @@ func TestDroneHoldsTheTonicUnderChangingChords(t *testing.T) {
 	if want := []music.Pitch{music.NewPitch(music.D, 3), music.NewPitch(music.A, 3)}; !slices.Equal(drone, want) { // D3 and A3
 		t.Errorf("drone = %v, want %v", drone, want)
 	}
-	if !strings.Contains(got.Rhythm.Accompaniment.Description, "和音が動いても主音が鳴り続ける") {
+	if !strings.Contains(got.Rhythm.Accompaniment.Description, "コードが動いても主音が鳴り続ける") {
 		t.Errorf("the description should say the tonic keeps sounding: %s", got.Rhythm.Accompaniment.Description)
 	}
 	if _, err := Apply(sixEightTimeline(t, 1, 5), mustAcc(t, "drone"), nil); err != nil {

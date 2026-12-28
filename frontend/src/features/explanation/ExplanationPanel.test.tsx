@@ -211,7 +211,7 @@ describe('RhythmNotes style (BL-110)', () => {
 describe('RhythmNotes tensions (BL-125)', () => {
   it('says which tensions the style added to the chords', () => {
     const sentence =
-      'ジャズのスタイルなので、七の和音に 9 度、属七には 13 度も足している（調の音階にある音だけ）。ローマ数字と分析は 7 度までのまま。';
+      'ジャズのスタイルなので、七の和音に 9 度、ドミナントセブンスには 13 度も足している（調の音階にある音だけ）。ローマ数字と分析は 7 度までのまま。';
     const styled: Timeline = {
       ...timeline,
       rhythm: { style: { id: 'jazz', name: 'ジャズ', tensions: sentence } },

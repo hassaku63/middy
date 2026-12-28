@@ -11,7 +11,7 @@
     {
       "id": "ballad",
       "name": "バラード",
-      "description": "ゆっくり歌う曲。間を広く取り、和音を伸ばしたり分散したりする。",
+      "description": "ゆっくり歌う曲。間を広く取り、コードを伸ばしたり分散したりする。",
       "accompaniments": ["ballad", "arpeggio", "waltz", "arpeggio-3", "rocking-6", "arpeggio-6", "triplets-12", "drone"],
       "drums": ["ballad", "waltz", "six-eight", "twelve-eight"],
       "feels": ["straight"],
@@ -40,13 +40,13 @@
       "tensions": {
         "ninths": true,
         "thirteenths": true,
-        "text": "七の和音に 9 度、属七には 13 度も足している"
+        "text": "七の和音に 9 度、ドミナントセブンスには 13 度も足している"
       }
     },
     {
       "id": "bossa",
       "name": "ボサノバ",
-      "description": "ブラジルの穏やかなリズム。表と裏が交互に来るキックの上で、和音を軽く流す。",
+      "description": "ブラジルの穏やかなリズム。表と裏が交互に来るキックの上で、コードを軽く流す。",
       "accompaniments": ["arpeggio", "comp", "ballad"],
       "drums": ["bossa"],
       "feels": ["straight"],
@@ -70,7 +70,7 @@
     {
       "id": "lofi",
       "name": "ローファイ",
-      "description": "軽く跳ねるハーフタイムのビートの上で、エレクトリック・ピアノが 9 度を足した和音をゆったり鳴らす、ローファイ・ヒップホップ。",
+      "description": "軽く跳ねるハーフタイムのビートの上で、エレクトリック・ピアノが 9 度を足したコードをゆったり鳴らす、ローファイ・ヒップホップ。",
       "accompaniments": ["ballad", "arpeggio"],
       "drums": ["lofi", "ballad"],
       "feels": ["swing", "straight", "swing-16"],
@@ -84,7 +84,7 @@
     {
       "id": "blues",
       "name": "ブルース",
-      "description": "3 連符で跳ねるシャッフルの上で、属七の和音（I7・IV7・V7）を回す。ウォーキング・ベースやコンピングで、粘りのあるノリを出す。",
+      "description": "3 連符で跳ねるシャッフルの上で、ドミナントセブンス（I7・IV7・V7）を回す。ウォーキング・ベースやコンピングで、粘りのあるノリを出す。",
       "accompaniments": ["walking", "comp", "pulse", "strum", "triplets-12"],
       "drums": ["shuffle", "eight-beat", "twelve-eight"],
       "feels": ["shuffle", "straight"]
