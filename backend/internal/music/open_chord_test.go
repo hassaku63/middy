@@ -13,7 +13,7 @@ func TestOpenChordsInTheAnalysis(t *testing.T) {
 	dorian := analysed(t, Key{D, Dorian}, 4, "i5", "IV5", "IVsus4", "i5")
 	for _, i := range []int{1, 2} {
 		a := dorian.Harmony[i].Analysis
-		if a.Role != RoleOther || strings.Contains(a.Explanation, "特徴和音") {
+		if a.Role != RoleOther || strings.Contains(a.Explanation, "特性音を含み") {
 			t.Errorf("%s has no B: %+v", dorian.Harmony[i].RomanNumeral, a)
 		}
 	}
@@ -33,13 +33,13 @@ func TestOpenChordsInTheAnalysis(t *testing.T) {
 	// with C minor's i: no count of shared notes for them.
 	major := analysed(t, Key{C, Major}, 4, "I5", "vi5", "bIII5", "I5")
 	vi, iii := major.Harmony[1].Analysis.Explanation, major.Harmony[2].Analysis.Explanation
-	if !strings.Contains(vi, "トニック（T）の仲間の度数。三和音なら I と 2 つの音を共有する") {
+	if !strings.Contains(vi, "トニック（T）の代理コードの度数。三和音なら I と 2 つの音を共有する") {
 		t.Errorf("vi5:\n%s", vi)
 	}
-	if !strings.Contains(iii, "同主短調ではトニック（T）の仲間の度数（三和音なら短調の i と 2 つの音を共有する）") {
+	if !strings.Contains(iii, "同主短調ではトニック（T）の代理コードの度数（三和音なら短調の i と 2 つの音を共有する）") {
 		t.Errorf("♭III5:\n%s", iii)
 	}
-	if a := analysed(t, Key{C, Major}, 4, "I", "vi", "I").Harmony[1].Analysis; !strings.Contains(a.Explanation, "トニック（T）の仲間。I と 2 つの音を共有する") {
+	if a := analysed(t, Key{C, Major}, 4, "I", "vi", "I").Harmony[1].Analysis; !strings.Contains(a.Explanation, "トニック（T）の代理コード。I と 2 つの音を共有する") {
 		t.Errorf("the triad vi keeps its sentence:\n%s", a.Explanation)
 	}
 }

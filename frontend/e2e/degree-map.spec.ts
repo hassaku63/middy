@@ -25,16 +25,15 @@ test.describe('degree map on a phone', () => {
       'VIIC',
       'vi°Bdim',
     ]);
-    await expect(map.getByRole('list', { name: '特徴和音' }).getByRole('listitem')).toHaveText([
-      'iiEm',
-      'IVG',
-    ]);
+    await expect(
+      map.getByRole('list', { name: '特性音を含む和音' }).getByRole('listitem'),
+    ).toHaveText(['iiEm', 'IVG']);
     await result
       .getByRole('listbox', { name: 'コード' })
       .getByRole('option', { name: 'IV G' })
       .click();
     await expect(map.locator('[aria-current="true"]')).toHaveText('IVG');
-    await expect(result.getByText('IV G 特徴和音')).toHaveAttribute('aria-live', 'polite');
+    await expect(result.getByText('IV G 特性音を含む和音')).toHaveAttribute('aria-live', 'polite');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       390,
     );

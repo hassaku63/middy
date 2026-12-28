@@ -15,7 +15,7 @@ func TestMinorKeysBorrowPicardyIVAndNeapolitan(t *testing.T) {
 		fn                     Function
 		says                   string
 	}{
-		{"I", "I", "C", Chord{Root: C, Quality: MajorTriad}, Tonic, "同主長調（C major）から借りた和音"},
+		{"I", "I", "C", Chord{Root: C, Quality: MajorTriad}, Tonic, "同主長調（C major）からの借用和音"},
 		{"IV", "IV", "F", Chord{Root: F, Quality: MajorTriad}, Subdominant, "短調の中に一瞬明るさを差す"},
 		{"bII", "♭II", "Db", Chord{Root: Cs, Quality: MajorTriad}, Subdominant, "ナポリの和音（♭II）"},
 		{"♭II", "♭II", "Db", Chord{Root: Cs, Quality: MajorTriad}, Subdominant, "V へ向かう前によく置かれる"},

@@ -54,9 +54,9 @@ func nearestText(d Drums, ts music.TimeSignature) string {
 	case bestDist < 0:
 		return ""
 	case bestDist == 0:
-		return fmt.Sprintf("いちばん近いカタログの型は「%s」と同じ打ち方。", best.Name)
+		return fmt.Sprintf("いちばん近いカタログのパターンは「%s」と同じ打ち方。", best.Name)
 	case bestDist > maxListed:
-		return fmt.Sprintf("いちばん近いカタログの型は「%s」だが、%d 打の打ち方が違う、独自のグルーヴ。", best.Name, bestDist)
+		return fmt.Sprintf("いちばん近いカタログのパターンは「%s」だが、%d 打の打ち方が違う、独自のグルーヴ。", best.Name, bestDist)
 	}
 	clauses := append(changes(added, "に足", ts), changes(dropped, "から抜", ts)...)
 	for k, c := range clauses { // 足し・抜き joining, 足した・抜いた at the end
@@ -72,7 +72,7 @@ func nearestText(d Drums, ts music.TimeSignature) string {
 			clauses[k] += "き"
 		}
 	}
-	return fmt.Sprintf("いちばん近いカタログの型は「%s」で、それに対して%sもの。", best.Name, strings.Join(clauses, "、"))
+	return fmt.Sprintf("いちばん近いカタログのパターンは「%s」で、それに対して%sもの。", best.Name, strings.Join(clauses, "、"))
 }
 
 // difference lists the strokes in a and not in b, by voice then time.

@@ -88,7 +88,7 @@ func TestBorrowedChordsAreAnalysedAsBorrowed(t *testing.T) {
 	if iv.Degree != 4 || iv.Function != Subdominant || !iv.Borrowed {
 		t.Errorf("iv: %+v", iv)
 	}
-	if !strings.Contains(iv.Explanation, "iv（Fm）") || !strings.Contains(iv.Explanation, "同主短調（C minor）から借りた") {
+	if !strings.Contains(iv.Explanation, "iv（Fm）") || !strings.Contains(iv.Explanation, "同主短調（C minor）からの借用和音") {
 		t.Errorf("iv explanation: %s", iv.Explanation)
 	}
 	if tl.Harmony[3].Analysis.Cadence != Plagal {

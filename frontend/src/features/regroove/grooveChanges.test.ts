@@ -50,7 +50,7 @@ describe('grooveChanges (BL-087)', () => {
       style: { id: 'folk', name: 'フォーク', instrument: 'ギター' },
     };
     expect(grooveChanges('フォーク', celtic, guitar)).toBe(
-      'フォークで鳴らし直しました。和声はそのままです。楽器: 型の楽器 → ギター。',
+      'フォークで鳴らし直しました。和声はそのままです。楽器: パターンの楽器 → ギター。',
     );
   });
 });

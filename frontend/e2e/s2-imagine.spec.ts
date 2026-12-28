@@ -101,7 +101,7 @@ test('a Celtic image gets a modal example with its characteristic tone explained
     .getByRole('option', { name: 'IV G' })
     .click();
   await expect(result.locator('.explanation__text').first()).toContainText(
-    'ドリアンの特徴音（主音から長 6 度の B）',
+    'ドリアンの特性音（モードの響きを決める音。主音から長 6 度の B）',
   );
   // The whole example is explained above the chord: the mode and the chord that makes it (BL-098).
   const overview = result.getByLabel('概要');
@@ -131,7 +131,7 @@ test('a borrowed iv in a major example is spelled for the key and explained (BL-
     .getByRole('option', { name: 'iv Cm' })
     .click();
   await expect(result.locator('.explanation__text').first()).toContainText(
-    '同主短調（G minor）から借りた和音',
+    '同主短調（G minor）からの借用和音',
   );
 });
 
@@ -240,7 +240,7 @@ test('a driving image pushes a chord early and explains the push (BL-085)', asyn
     .getByRole('option', { name: 'IV F' })
     .click();
   await expect(result.locator('.explanation__text').first()).toContainText(
-    '8 分音符ひとつ早く（4 拍目の裏で）入る（押し）',
+    '8 分音符ひとつ早く（4 拍目の裏で）入る（アンティシペーション。バンドでは「食う」とも言う）',
   );
   // A key change keeps the push.
   await result.getByLabel('キー').selectOption('2');
@@ -248,7 +248,9 @@ test('a driving image pushes a chord early and explains the push (BL-085)', asyn
     .getByRole('listbox', { name: 'コード' })
     .getByRole('option', { name: 'IV G' })
     .click();
-  await expect(result.locator('.explanation__text').first()).toContainText('（押し）');
+  await expect(result.locator('.explanation__text').first()).toContainText(
+    '（アンティシペーション',
+  );
 });
 
 test('a half-time image writes its drums as a grid and explains it (BL-077)', async ({ page }) => {

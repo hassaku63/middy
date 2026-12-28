@@ -138,8 +138,12 @@ describe('ChordFrame and the degree map (#360, ADR-0044)', () => {
     const frame = screen.getByRole('region', { name: 'コードの解説' });
     const map = within(frame).getByRole('group', { name: 'ダイアトニックコード（機能の流れ）' });
     // The flow is the basic one, not a rule (#371): said in view and read out.
-    expect(map).toHaveAccessibleDescription('基本の流れ（いつもこの順とは限らない）');
-    expect(within(map).getByText('基本の流れ（いつもこの順とは限らない）')).toBeVisible();
+    expect(map).toHaveAccessibleDescription(
+      'カデンツ（機能の基本の進み方。いつもこの順とは限らない）',
+    );
+    expect(
+      within(map).getByText('カデンツ（機能の基本の進み方。いつもこの順とは限らない）'),
+    ).toBeVisible();
     const column = (name: string) =>
       within(within(map).getByRole('list', { name }))
         .getAllByRole('listitem')
@@ -240,18 +244,20 @@ describe('ChordFrame in a mode (#366, ADR-0048)', () => {
       within(map)
         .getAllByRole('list')
         .map((l) => l.getAttribute('aria-label')),
-    ).toEqual(['主和音', '特徴和音', 'そのほかの和音', '三全音の和音']);
+    ).toEqual(['主和音', '特性音を含む和音', 'そのほかの和音', '三全音の和音']);
     expect(group('主和音')).toEqual(['iDm']);
-    expect(group('特徴和音')).toEqual(['iiEm', 'IVG']);
+    expect(group('特性音を含む和音')).toEqual(['iiEm', 'IVG']);
     expect(group('そのほかの和音')).toEqual(['IIIF', 'vAm', 'VIIC']);
     expect(group('三全音の和音')).toEqual(['vi°Bdim']);
-    expect(within(map).getByLabelText('IV（G）、特徴和音、この例で使う')).toHaveAttribute(
+    expect(within(map).getByLabelText('IV（G）、特性音を含む和音、この例で使う')).toHaveAttribute(
       'aria-current',
       'true',
     );
     // The badge and the live line say the role, not a function.
-    expect(within(frame).getByText('特徴和音', { selector: '.explanation__role' })).toBeVisible();
-    expect(within(frame).getByText('IV G 特徴和音')).toHaveAttribute('aria-live', 'polite');
+    expect(
+      within(frame).getByText('特性音を含む和音', { selector: '.explanation__role' }),
+    ).toBeVisible();
+    expect(within(frame).getByText('IV G 特性音を含む和音')).toHaveAttribute('aria-live', 'polite');
     expect(within(frame).queryByText(/サブドミナント/)).toBeNull();
   });
 

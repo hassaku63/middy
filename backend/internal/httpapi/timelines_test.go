@@ -301,7 +301,7 @@ func TestFromProgressionPushes(t *testing.T) {
 		t.Fatal(err)
 	}
 	h := body.Timeline.Harmony[1]
-	if h.Push != music.PushEighth || h.Start != 960 || !strings.Contains(h.Analysis.Explanation, "押し") {
+	if h.Push != music.PushEighth || h.Start != 960 || !strings.Contains(h.Analysis.Explanation, "アンティシペーション") {
 		t.Errorf("V7 should keep its beat and its push and be explained: %+v", h)
 	}
 }

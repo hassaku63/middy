@@ -222,7 +222,7 @@ func apply(tl music.Timeline, acc Accompaniment, dr *Drums, tensions *Tensions) 
 
 // shortChordText says that a chord shorter than the pattern was struck
 // whole (strikeIfShort).
-const shortChordText = "型より短い和音は、頭でまとめて鳴らして、和音の音がすべて聞こえるようにしている。"
+const shortChordText = "パターンより短い和音は、頭でまとめて鳴らして、和音の音がすべて聞こえるようにしている。"
 
 // chordTrack realises the accompaniment over every harmony event.
 func chordTrack(tl music.Timeline, acc Accompaniment, tensions *Tensions) (track music.Track, short bool) {

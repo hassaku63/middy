@@ -42,7 +42,7 @@ const FLOW: HarmonicFunction[] = ['T', 'S', 'D'];
  */
 const ROLE_GROUPS: { role: ModalRole; heading: string; name: string }[] = [
   { role: 'tonic', heading: '主和音', name: ROLE_NAME.tonic },
-  { role: 'characteristic', heading: '特徴和音', name: ROLE_NAME.characteristic },
+  { role: 'characteristic', heading: '特性音を含む和音', name: ROLE_NAME.characteristic },
   { role: 'other', heading: 'そのほか', name: 'そのほかの和音' },
   { role: 'tritone', heading: '三全音', name: ROLE_NAME.tritone },
 ];
@@ -135,7 +135,7 @@ export function DegreeMap({
         </span>
       </div>
       <p id={captionId} className="degree-map__caption">
-        基本の流れ（いつもこの順とは限らない）
+        カデンツ（機能の基本の進み方。いつもこの順とは限らない）
       </p>
     </div>
   );
