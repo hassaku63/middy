@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ChatPanel } from '@/features/chat/ChatPanel';
 import { DownloadMidiButton } from '@/features/export/DownloadMidiButton';
-import { BassToggle } from '@/features/player/BassToggle';
+import { BassSelect } from '@/features/player/BassSelect';
 import { PlayerControls } from '@/features/player/PlayerControls';
 import { createWebAudioEngine, usePlayer, type AudioEngine } from '@/features/player/usePlayer';
 import { usePatterns } from '@/features/chat/usePatterns';
@@ -128,7 +128,7 @@ export function App({ createEngine = createWebAudioEngine, projectStore }: AppPr
       <div className="app__toolbar">
         <PlayerControls timeline={timeline} player={player} />
         <ChangeControls timeline={timeline} styles={patterns.styles} changes={changes} />
-        <BassToggle timeline={timeline} />
+        <BassSelect timeline={timeline} />
         <DownloadMidiButton timeline={timeline} />
         <ChatToggle drawer={drawer} />
       </div>

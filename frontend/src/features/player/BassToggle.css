@@ -1,7 +1,0 @@
-/* A target at least 24 px high (WCAG 2.5.8), in line with the toolbar. */
-.bass-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 36px;
-}
