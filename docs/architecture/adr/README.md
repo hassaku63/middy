@@ -84,6 +84,7 @@
 | [0078](0078-chord-lane-one-tab-stop.md) | コードの列は Tab の止まり先を 1 つにし、中は ← →・Home／End で和音を固定して、フォーカスもついていく | Accepted |
 | [0079](0079-voice-moves-between-played-voicings.md) | 声部の動きは、エンジンが鳴らす転回形どうしを低い音から対にして数える（そのまま・半音・全音・跳躍・加わる・なくなる）。文はエンジンが書く | Accepted |
 | [0080](0080-same-progression-as-triads-or-sevenths.md) | 同じ進行を三和音でも七の和音でも鳴らせる。入れ替えはエンジンがし（`Restack`）、タイムラインは頼まれた形（`stack`）ともとのラベル（`written`）を覚える。画面ではテンションと 1 つの選択にまとめる | Accepted |
+| [0081](0081-eval-signs-in-with-job-identity.md) | CI の評価は API キーを持たず、GitHub Actions のジョブの身元で Claude API に入る（Workload Identity Federation）。Console のルールは、このリポジトリの `eval` 環境のジョブだけを信頼する | Accepted |
 
 ## いつ ADR を書くか
 

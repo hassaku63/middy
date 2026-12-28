@@ -10,8 +10,9 @@
 #              side by side, then the conversation reviewer (#473,
 #              needs-eval-scenarios, BL-316, ADR-0064)
 #
-# The key reaches the server and the reviewer (converse judge) only: the
-# client that sends the conversations and the report run without it.
+# Only the server and the reviewer (converse judge) can sign in to the API,
+# with a key or with the job's identity (ADR-0081): the client that sends the
+# conversations and the report run without either.
 #
 # Usage: ANTHROPIC_API_KEY=... scripts/converse-ci.sh converse|scenarios <report.md>
 #        LLM_PROVIDER=fake scripts/converse-ci.sh scenarios <report.md>   # a dry run without a key
@@ -30,6 +31,7 @@ work="$(mktemp -d)"
 port=18080
 base="http://localhost:$port"
 provider="${LLM_PROVIDER:-anthropic}"
+without_credentials=(env -u ANTHROPIC_API_KEY -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_URL)
 
 cd "$(dirname "$0")/../backend"
 go build -o "$work/server" ./cmd/server
@@ -55,12 +57,12 @@ fi
 
 mkdir -p "$(dirname "$report")"
 if [ "$mode" = converse ]; then
-  env -u ANTHROPIC_API_KEY "$work/converse" collect -base "$base" \
+  "${without_credentials[@]}" "$work/converse" collect -base "$base" \
     -turns cmd/converse/turns-447.json -runs 3 -out "$work/out"
   {
     echo "会話をまたいだ計測（cmd/converse、turns-447 を 3 回。報告だけで、合否には使わない）"
     echo
-    env -u ANTHROPIC_API_KEY "$work/converse" report "$work"/out/*.json
+    "${without_credentials[@]}" "$work/converse" report "$work"/out/*.json
   } > "$report"
 else
   # One run of each script, all at once: a conversation is sent turn by
@@ -68,7 +70,7 @@ else
   pids=()
   for script in cmd/converse/scenarios/*.json; do
     name="$(basename "$script" .json)"
-    env -u ANTHROPIC_API_KEY "$work/converse" collect -base "$base" \
+    "${without_credentials[@]}" "$work/converse" collect -base "$base" \
       -turns "$script" -runs 1 -out "$work/out/$name" &
     pids+=("$!")
   done
@@ -78,7 +80,7 @@ else
   {
     echo "会話のシナリオ（cmd/converse、scenarios の台本を 1 回ずつ。報告だけで、合否には使わない）"
     echo
-    env -u ANTHROPIC_API_KEY "$work/converse" report "$work"/out/*/run-1.json
+    "${without_credentials[@]}" "$work/converse" report "$work"/out/*/run-1.json
     LLM_PROVIDER="$provider" "$work/converse" judge "$work"/out/*/run-1.json
   } > "$report"
 fi

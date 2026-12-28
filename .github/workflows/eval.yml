@@ -19,10 +19,12 @@
 #
 # Guards (all required, ADR-0018):
 # - Only `pull_request`, never `pull_request_target`, and only for branches
-#   of this repository: a fork's pull request never runs this job and never
-#   gets the key.
-# - The key lives in the `eval` environment and is passed to one step only,
-#   the one that runs the evaluation.
+#   of this repository: a fork's pull request never runs this job, and GitHub
+#   gives it no identity token.
+# - There is no API key (ADR-0081). The job signs in with its GitHub identity,
+#   and the Claude Console's federation rule trusts only a job of this
+#   repository in the `eval` environment. The access tokens last minutes. The
+#   IDs below name the rule; they are not secrets.
 # - The job that can write to the pull request runs none of its code.
 name: eval
 
@@ -50,6 +52,9 @@ jobs:
     # A full run waits for Message Batches (EVAL_TIMEOUT below, ADR-0039).
     timeout-minutes: 90
     environment: eval
+    permissions:
+      contents: read
+      id-token: write # to ask GitHub for this job's identity token
     outputs:
       ran: ${{ steps.changes.outputs.eval }}
       outcome: ${{ steps.run.outcome }}
@@ -76,26 +81,24 @@ jobs:
         with:
           go-version-file: .tool-versions
           cache-dependency-path: backend/go.sum
-      # The only step that sees the key. The label is written by someone
-      # with write access, but it is still read as data: only a lowercase
-      # word passes on, and the eval rejects a tag it does not know.
+      # The label is written by someone with write access, but it is still
+      # read as data: only a lowercase word passes on, and the eval rejects a
+      # tag it does not know.
       - name: make eval
         id: run
         if: steps.changes.outputs.eval == 'true'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: fdrl_01Y5JUvAzaGBSsWHaPwt6Rya
+          ANTHROPIC_ORGANIZATION_ID: 8008abde-e832-48b4-8050-d2932f5b7638
+          ANTHROPIC_SERVICE_ACCOUNT_ID: svac_017TwNeiY2D5qgU2jcoGAfA6
           LABEL: ${{ github.event.label.name }}
         run: |
           set -o pipefail
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::error::the eval environment has no ANTHROPIC_API_KEY"
-            exit 1
-          fi
           case "$LABEL" in
             needs-eval-converse | needs-eval-scenarios)
               # Conversations instead of the cases (#453, #473): the
-              # server and the conversation reviewer get the key, the
-              # client that sends the conversations does not.
+              # server and the conversation reviewer sign in, the
+              # client that sends the conversations cannot.
               bash scripts/converse-ci.sh "${LABEL#needs-eval-}" report/report.md
               exit 0
               ;;

@@ -17,6 +17,7 @@ import (
 	sdk "github.com/anthropics/anthropic-sdk-go/v2"
 	"github.com/anthropics/anthropic-sdk-go/v2/option"
 
+	"github.com/hassaku63/middy/backend/internal/config"
 	"github.com/hassaku63/middy/backend/internal/llm"
 )
 
@@ -37,9 +38,12 @@ var (
 	ErrTruncated = errors.New("anthropic: answer truncated at max tokens")
 )
 
-// Config configures the adapter. Only APIKey is required.
+// Config configures the adapter. Only APIKey or Federation is required.
 type Config struct {
 	APIKey string
+	// Federation signs in with a GitHub Actions job's identity when there
+	// is no APIKey (ADR-0081).
+	Federation config.Federation
 	// Model is the model id, e.g. "claude-opus-5-5".
 	Model string
 	// Effort steers thinking depth; "low" is plenty for intent extraction.
@@ -69,8 +73,12 @@ var _ llm.Client = (*Client)(nil)
 
 // New builds a Client from Config.
 func New(cfg Config) (*Client, error) {
+	credential := option.WithAPIKey(cfg.APIKey)
 	if strings.TrimSpace(cfg.APIKey) == "" {
-		return nil, errors.New("anthropic: API key is required")
+		if cfg.Federation == (config.Federation{}) {
+			return nil, errors.New("anthropic: an API key or a federation rule is required")
+		}
+		credential = withFederation(cfg.Federation)
 	}
 	if cfg.Model == "" {
 		cfg.Model = DefaultModel
@@ -79,7 +87,7 @@ func New(cfg Config) (*Client, error) {
 		cfg.Timeout = DefaultTimeout
 	}
 	opts := []option.RequestOption{
-		option.WithAPIKey(cfg.APIKey),
+		credential,
 		option.WithRequestTimeout(cfg.Timeout),
 	}
 	if cfg.BaseURL != "" {

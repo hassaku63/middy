@@ -286,7 +286,7 @@ func oneLine(s string) string {
 
 // judgeCmd reads collected runs, reviews each conversation, and writes the
 // findings and the API usage. It reads the same settings as the server
-// (LLM_PROVIDER, ANTHROPIC_API_KEY, ANTHROPIC_MODEL); with the fake
+// (internal/config: LLM_PROVIDER and what goes with it); with the fake
 // provider every review finds nothing, which is enough to try the path
 // without a key.
 func judgeCmd(w io.Writer, paths []string) error {
@@ -304,7 +304,7 @@ func judgeCmd(w io.Writer, paths []string) error {
 	var client llm.Client
 	switch cfg.LLMProvider {
 	case config.LLMProviderAnthropic:
-		client, err = anthropic.New(anthropic.Config{APIKey: cfg.AnthropicAPIKey, Model: cfg.AnthropicModel, Logger: slog.New(slog.DiscardHandler)})
+		client, err = anthropic.New(anthropic.Config{APIKey: cfg.AnthropicAPIKey, Federation: cfg.AnthropicFederation, Model: cfg.AnthropicModel, Logger: slog.New(slog.DiscardHandler)})
 		if err != nil {
 			return err
 		}
