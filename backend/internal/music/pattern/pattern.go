@@ -270,6 +270,7 @@ func chordNotes(tl music.Timeline, acc Accompaniment, i int, led, chord []music.
 				dur = bar - hit.Start // to the end of the bar
 			}
 			n := music.NoteEvent{Velocity: hit.Velocity, Start: start, Duration: min(dur, end-start)}
+			n.Bass = hit.Voice == VoiceBass || hit.Voice == VoiceWalk
 			if hit.Voice == VoiceWalk {
 				walks = append(walks, n)
 				continue

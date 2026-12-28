@@ -89,6 +89,7 @@
 | [0083](0083-no-invented-terms.md) | 勝手な訳語・独自の用語は、`AGENTS.md` の原則と、文脈を読む別のモデルの査読で防ぐ。語の一覧との照合で検査を落とすことはしない | Accepted |
 | [0084](0084-no-glossary-file.md) | 用語集の文書は置かない。用語の原則は `AGENTS.md`、解説の文の使い分けは `conventions.md`、画面の部品の呼び名は `experience.md` | Accepted |
 | [0085](0085-words-follow-the-screen.md) | AI の返事と理由の文の表記（パターンの id、♭、調とコードの綴り）は、サーバーが画面の表記に書き直す | Accepted |
+| [0086](0086-deep-bass-option.md) | ベースの線の音はタイムラインに印を付け、「太いベース」で音色を選ばせる。初期値は今の音 | Accepted |
 
 ## いつ ADR を書くか
 

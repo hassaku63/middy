@@ -84,6 +84,9 @@ type NoteEvent struct {
 	Velocity int   `json:"velocity"` // 1..127
 	Start    Tick  `json:"start"`
 	Duration Tick  `json:"duration"` // > 0
+	// Bass marks a note of the bass line, which the player may voice apart
+	// (ADR-0086). It does not change what is written to MIDI.
+	Bass bool `json:"bass,omitempty"`
 }
 
 // End returns the tick at which the note stops sounding.

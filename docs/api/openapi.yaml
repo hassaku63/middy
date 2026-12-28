@@ -592,6 +592,9 @@ components:
           type: integer
           minimum: 1
           description: tick
+        bass:
+          type: boolean
+          description: ベースの線の音に付く。再生で音色を分けるため（ADR-0086）。MIDI の書き出しは変えない
     Track:
       type: object
       required: [name, channel, program, notes]

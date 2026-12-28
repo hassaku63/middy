@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { drumVoice, envelope, instrumentVoice, midiToHz, WebAudioSynth } from './WebAudioSynth';
+import {
+  DEEP_BASS,
+  drumVoice,
+  envelope,
+  instrumentVoice,
+  midiToHz,
+  WebAudioSynth,
+} from './WebAudioSynth';
 
 describe('midiToHz', () => {
   it('maps A4 to 440 Hz and C4 to 261.63 Hz', () => {
@@ -157,5 +164,21 @@ describe('WebAudioSynth.allOff (review)', () => {
     synth.allOff();
     expect(before).toBeGreaterThan(0);
     for (const osc of oscs) expect(osc.stops.at(-1)).toBe(10); // never starts
+  });
+});
+
+describe('the deep bass (ADR-0086)', () => {
+  const note = { pitch: 40, velocity: 100, time: 10, startSec: 0, durationSec: 0.5 };
+  const oscillators = (bass: boolean, deep: boolean) => {
+    const { ctx, oscs } = fakeContext();
+    new WebAudioSynth(ctx, () => deep).play({ ...note, channel: 0, program: 0, bass });
+    return oscs.length;
+  };
+
+  it('voices only the bass line, and only when chosen', () => {
+    const keys = instrumentVoice(0).waves.length;
+    expect(oscillators(true, true)).toBe(DEEP_BASS.waves.length);
+    expect(oscillators(true, false)).toBe(keys);
+    expect(oscillators(false, true)).toBe(keys);
   });
 });

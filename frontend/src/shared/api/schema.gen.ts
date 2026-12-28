@@ -393,6 +393,8 @@ export interface components {
       start: number;
       /** @description tick */
       duration: number;
+      /** @description ベースの線の音に付く。再生で音色を分けるため（ADR-0086）。MIDI の書き出しは変えない */
+      bass?: boolean;
     };
     Track: {
       name: string;
