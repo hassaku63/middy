@@ -26,7 +26,10 @@ export function explanationLines(timeline: Timeline): string[] {
     lines.push(`コード: ${timeline.harmony.map(harmonySymbol).join(' - ')}`);
   }
   if (timeline.overview) {
-    lines.push(`全体: ${timeline.overview.whole}`, `流れ: ${timeline.overview.flow}`);
+    lines.push(
+      `キーとスケール: ${timeline.overview.whole}`,
+      `進行の流れ: ${timeline.overview.flow}`,
+    );
   }
   const rhythm = timeline.rhythm;
   if (rhythm) {

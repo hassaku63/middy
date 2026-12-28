@@ -28,8 +28,8 @@ describe('explanationLines (BL-300)', () => {
   it('writes the chords, the whole, the flow and the rhythm as lines', () => {
     expect(explanationLines(timeline)).toEqual([
       'コード: C - G7',
-      '全体: 長調の明るさ。',
-      '流れ: I から V へ。',
+      'キーとスケール: 長調の明るさ。',
+      '進行の流れ: I から V へ。',
       '伴奏: アルペジオ。分散和音。流れる。',
       'ノリ: スウィング。跳ねる。',
     ]);

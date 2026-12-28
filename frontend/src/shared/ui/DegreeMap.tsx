@@ -75,7 +75,7 @@ export function DegreeMap({
       <div
         className={`degree-map degree-map--flow degree-map--roles${pin}`}
         role="group"
-        aria-label="度数の地図（和音の役割）"
+        aria-label="ダイアトニックコード（和音の役割）"
       >
         {ROLE_GROUPS.map(({ role, heading, name }) => {
           const chords = degrees.filter((d) => d.role === role);
@@ -96,7 +96,7 @@ export function DegreeMap({
   }
   if (!flow) {
     return (
-      <ol className={`degree-map${pin}`} aria-label="度数の地図">
+      <ol className={`degree-map${pin}`} aria-label="ダイアトニックコード">
         {degrees.map(cell)}
       </ol>
     );
@@ -109,7 +109,7 @@ export function DegreeMap({
     <div
       className={`degree-map degree-map--flow degree-map--captioned${pin}`}
       role="group"
-      aria-label="度数の地図（機能の流れ）"
+      aria-label="ダイアトニックコード（機能の流れ）"
       aria-describedby={captionId}
     >
       <div className="degree-map__row">

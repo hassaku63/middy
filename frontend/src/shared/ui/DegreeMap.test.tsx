@@ -52,9 +52,9 @@ describe('DegreeMap', () => {
       const { rerender, unmount } = render(
         <DegreeMap degrees={dorian} event={event} {...layout} />,
       );
-      expect(screen.getByLabelText(/^度数の地図/)).not.toHaveClass('degree-map--pinned');
+      expect(screen.getByLabelText(/^ダイアトニックコード/)).not.toHaveClass('degree-map--pinned');
       rerender(<DegreeMap degrees={dorian} event={event} {...layout} pinned />);
-      expect(screen.getByLabelText(/^度数の地図/)).toHaveClass('degree-map--pinned');
+      expect(screen.getByLabelText(/^ダイアトニックコード/)).toHaveClass('degree-map--pinned');
       unmount();
     }
   });

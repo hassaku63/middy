@@ -15,7 +15,7 @@ test.describe('degree map on a phone', () => {
   }) => {
     await page.goto('/');
     const { result } = await openExample(page, 'アイルランドのパブのケルト音楽', '緑の丘のリール');
-    const map = result.getByRole('group', { name: '度数の地図（和音の役割）' });
+    const map = result.getByRole('group', { name: 'ダイアトニックコード（和音の役割）' });
     await expect(map.getByRole('listitem')).toHaveText([
       'iDm',
       'iiEm',

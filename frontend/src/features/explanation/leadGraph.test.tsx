@@ -82,7 +82,7 @@ describe('layoutLeadGraph (#548, ADR-0079)', () => {
 describe('LeadGraph (#548, ADR-0079)', () => {
   it('is a picture with a name, marks the chord being explained, and tells the kinds apart', () => {
     render(<LeadGraph harmony={harmony} current={1} />);
-    expect(screen.getByRole('img', { name: /音のつながりの図/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /ボイスリーディングの図/ })).toBeInTheDocument();
     const kinds = screen.getAllByTestId('lead-line').map((l) => l.getAttribute('data-kind'));
     expect(kinds.sort()).toEqual(['kept', 'semitone', 'wholeTone']);
     expect(screen.getAllByTestId('lead-current')).toHaveLength(1);

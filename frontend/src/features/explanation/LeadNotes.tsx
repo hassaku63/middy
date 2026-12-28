@@ -19,15 +19,16 @@ type Props = {
 export function LeadNotes({ harmony, current }: Props) {
   if (!harmony.some((h) => h.lead)) return null;
   return (
-    <section className="explanation__leads" aria-label="音のつながり">
-      <Fold title={<h3>音のつながり</h3>} gist="前の和音から残る音と、動く音">
+    <section className="explanation__leads" aria-label="ボイスリーディング">
+      <Fold title={<h3>ボイスリーディング</h3>} gist="前の和音から残る音と、動く音">
         <p className="explanation__text">
-          和音の音を、前の和音からいちばん動きの少ない並びにしたときのつながり。アルペジオのように 1
-          音ずつ弾く型では、鳴る高さが違うことがある。
+          ボイスリーディング（声部進行）は、和音が替わるときの、それぞれの音の動き。ここでは、和音の音を前の和音からいちばん動きの少ない並びにして見る。アルペジオのように
+          1 音ずつ弾くパターンでは、鳴る高さが違うことがある。
         </p>
         <LeadGraph harmony={harmony} current={current} />
         <p className="lead-graph__legend">
-          太い横線はそのままの音、斜めの線は半音か全音で動く音、破線は跳ぶ音。
+          太い横線は共通音（そのままの音）、斜めの線は順次進行（半音か全音の動き）、破線は跳躍（3
+          半音以上の動き）。
         </p>
         <ol className="explanation__lead-list">
           {harmony.map((h, i) => {

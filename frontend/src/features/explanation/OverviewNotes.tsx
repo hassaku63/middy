@@ -6,13 +6,13 @@ import type { Overview } from '@/shared/api/client';
  */
 export function OverviewNotes({ overview }: { overview: Overview }) {
   return (
-    <div className="explanation__overview" aria-label="全体と流れ">
+    <div className="explanation__overview" aria-label="概要">
       <p className="explanation__overview-line">
-        <span className="explanation__overview-label">全体</span>
+        <span className="explanation__overview-label">キーとスケール</span>
         {overview.whole}
       </p>
       <p className="explanation__overview-line">
-        <span className="explanation__overview-label">流れ</span>
+        <span className="explanation__overview-label">進行の流れ</span>
         {overview.flow}
       </p>
     </div>

@@ -104,7 +104,7 @@ test('a Celtic image gets a modal example with its characteristic tone explained
     'ドリアンの特徴音（主音から長 6 度の B）',
   );
   // The whole example is explained above the chord: the mode and the chord that makes it (BL-098).
-  const overview = result.getByLabel('全体と流れ');
+  const overview = result.getByLabel('概要');
   await expect(overview).toContainText('D dorian（ドリアン）');
   await expect(overview).toContainText('短調なら、ここは iv（Gm）になる');
   await expect(overview).toContainText('繰り返すと、最後の VII から頭の i へ、導音を使わずに戻る');
@@ -154,7 +154,7 @@ test('a waltz image gets a 3/4 example that stays in 3/4 when the key changes (B
   const { card, result } = await openExample(page, 'ウィーンの舞踏会のワルツ', 'ウィーンの円舞曲');
   await expect(card).toContainText('拍子: 3/4');
   await expect(card).toContainText('伴奏: ワルツ');
-  const overview = result.getByLabel('全体と流れ');
+  const overview = result.getByLabel('概要');
   await expect(overview).toContainText('3 拍子（3/4）で、1 拍目が強く 2・3 拍目が弱い');
   await expect(overview).toContainText('4 個の和音で 4 小節');
   // The waltz accompaniment names three beats.
@@ -174,7 +174,7 @@ test('a rocking lullaby gets a 6/8 example counted in two beats, kept when the k
   await expect(card).toContainText('拍子: 6/8');
   await expect(card).toContainText('伴奏: 6/8 の揺れ');
   await expect(card).toContainText('56 BPM');
-  const overview = result.getByLabel('全体と流れ');
+  const overview = result.getByLabel('概要');
   await expect(overview).toContainText('6/8 拍子で、付点 4 分の 2 拍に数え');
   await expect(overview).toContainText('4 個の和音で 4 小節');
   // The rocking accompaniment names two beats, each divided in three.
@@ -198,7 +198,7 @@ test('a Celtic reel holds its tonic chord for two bars, kept when the key change
   );
   await expect(card).toContainText('長さ: 8・4・2・2 拍');
   await expect(card).toContainText('スタイル: ケルト'); // BL-119
-  const overview = result.getByLabel('全体と流れ');
+  const overview = result.getByLabel('概要');
   await expect(overview).toContainText('4 個の和音で 4 小節');
   // D dorian to E dorian: the numerals and each chord's length stay.
   await result.getByLabel('キー').selectOption('4');
@@ -213,7 +213,7 @@ test('a graduation song walks its bass down with slash chords, kept when the key
   await page.goto('/');
   const { card, result } = await openExample(page, '卒業式の合唱曲', '一歩ずつ下がるベース');
   await expect(card).toContainText('I - I/7 - vi - vi/5 - IV - I/3 - ii7 - V7');
-  const overview = result.getByLabel('全体と流れ');
+  const overview = result.getByLabel('概要');
   await expect(overview).toContainText('ベースが C → B → A → G → F → E → D と順に下がる');
   // The slash chord names its bass (and the ballad's add9, BL-307), and the
   // explanation says what the bass does.
@@ -290,7 +290,7 @@ test("the explanation opens with the example's card, from the latest card or an 
   );
   // The whole and the flow first; the card, read once per example, folded
   // below it (#511).
-  expect(order.indexOf('全体と流れ')).toBeLessThan(order.indexOf('この例（AI の提案）'));
+  expect(order.indexOf('概要')).toBeLessThan(order.indexOf('この例（AI の提案）'));
 
   // Another key: the card is the original example's.
   await expect(notes).not.toContainText('元の例');
@@ -318,8 +318,8 @@ test('the explanation copies as text: the card, the chords, the whole and the rh
   expect(copied).toContain('イメージ: アイルランドのパブのケルト音楽');
   expect(copied).toContain('i - IV - i - VII');
   expect(copied).toContain('コード: Dm - G - Dm - C');
-  expect(copied).toContain('全体: ');
-  expect(copied).toContain('流れ: ');
+  expect(copied).toContain('キーとスケール: ');
+  expect(copied).toContain('進行の流れ: ');
   expect(copied).toContain('伴奏: ');
   // The words "copied" go away again.
   await expect(explanation.getByText('コピーしました')).toBeHidden({ timeout: 5000 });
