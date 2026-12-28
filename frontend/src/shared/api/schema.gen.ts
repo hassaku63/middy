@@ -152,6 +152,7 @@ export interface components {
        * @enum {string}
        */
       tensions?: 'none' | '9' | '9-13';
+      stack?: components['schemas']['Stack'];
       /** @description 拍子。4/4、3/4、6/8、12/8 のどれか。省略時は 4/4。progression の beats はこの拍子の拍で数える（6/8 と 12/8 は付点 4 分。ADR-0017） */
       timeSignature?: components['schemas']['TimeSignature'];
     };
@@ -263,6 +264,11 @@ export interface components {
       beats?: number;
       push?: components['schemas']['Push'];
     };
+    /**
+     * @description 書いてあるコードの代わりに、同じ進行を三和音（triads）か七の和音（sevenths）で鳴らす（ADR-0080）。度数、ベース、長さ、アンティシペーションはそのままで、7 度の音だけが増減する。もう一方の形がないコード（パワーコード、sus2、裏コード、経過の減七）は書いたまま。省略時は書いたとおり
+     * @enum {string}
+     */
+    Stack: 'triads' | 'sevenths';
     /**
      * @description 押し（BL-085）。コードを拍の頭より 8 分（eighth）か 16 分（sixteenth）早く弾き、そのままつなぐ。最初のコードには付けられない。省略時は押さない
      * @enum {string}
@@ -413,6 +419,11 @@ export interface components {
       /** @description 押し（BL-085）。音は `start` より早く鳴るが、`start` はコードの属する拍のまま */
       push?: components['schemas']['Push'];
       /**
+       * @description タイムラインの `stack` がこのコードを変えたときの、もとの進行のラベル（ADR-0080）。`romanNumeral` は鳴っているコード。同じ例を別の `stack` で、または書いたとおりに作り直すときは、こちらを送る。変えていなければ省略
+       * @example V7
+       */
+      written?: string;
+      /**
        * @description 前のコードから、コードの音がどう続くか（ADR-0079）。エンジンが鳴らす転回形どうしを比べ、そのままの音、半音・全音で動く音、跳ぶ音、加わる音・なくなる音を、調のつづりの音名で述べる。決定論的に生成される。最初のコードでは省略
        * @example D・F はそのまま。A は全音下の G へ、C は半音下の B へ。
        */
@@ -473,6 +484,8 @@ export interface components {
       tempoBpm: number;
       timeSignature: components['schemas']['TimeSignature'];
       key: components['schemas']['Key'];
+      /** @description コードを三和音か七の和音で鳴らしたときに付く（ADR-0080）。変えたコードには `harmony[].written` が付く。書いたとおりなら省略 */
+      stack?: components['schemas']['Stack'];
       tracks: components['schemas']['Track'][];
       harmony: components['schemas']['HarmonyEvent'][];
       /** @description パターン適用後に付く解説データ。ブロックコードのみのタイムラインでは省略 */

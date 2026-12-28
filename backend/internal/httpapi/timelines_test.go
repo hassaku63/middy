@@ -373,6 +373,44 @@ func TestFromProgressionTakesATritoneSubstitute(t *testing.T) {
 // TestFromProgressionWithTensions (ADR-0037, BL-201): the request may ask
 // for a colour in place of the style's; the timeline records it for the
 // key change, and an unknown colour is a bad request.
+// TestFromProgressionStacked (ADR-0080): the same progression as triads,
+// with what was written kept on the chords that changed.
+func TestFromProgressionStacked(t *testing.T) {
+	srv := newTestServer(t)
+	resp := postJSON(t, srv.URL+"/api/v1/timelines/from-progression", `{
+		"key": {"tonic": 0, "mode": "major"}, "tempoBpm": 100,
+		"progression": [{"numeral": "Imaj7"}, {"numeral": "vi"}, {"numeral": "V7"}],
+		"stack": "triads"
+	}`)
+	if resp.StatusCode != http.StatusOK {
+		body, _ := io.ReadAll(resp.Body)
+		t.Fatalf("status = %d: %s", resp.StatusCode, body)
+	}
+	var body timelineResponse
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if body.Timeline.Stack != music.StackTriads {
+		t.Errorf("stack = %q", body.Timeline.Stack)
+	}
+	for i, want := range []struct{ sounds, written string }{{"I", "Imaj7"}, {"vi", ""}, {"V", "V7"}} {
+		h := body.Timeline.Harmony[i]
+		if h.RomanNumeral != want.sounds || h.Written != want.written {
+			t.Errorf("chord %d: sounds %q, written %q; want %q, %q", i, h.RomanNumeral, h.Written, want.sounds, want.written)
+		}
+		if h.Analysis == nil || !strings.HasPrefix(h.Analysis.Explanation, want.sounds) {
+			t.Errorf("chord %d is not explained as %s: %+v", i, want.sounds, h.Analysis)
+		}
+	}
+	bad := postJSON(t, srv.URL+"/api/v1/timelines/from-progression", `{
+		"key": {"tonic": 0, "mode": "major"}, "tempoBpm": 100,
+		"progression": [{"numeral": "I"}], "stack": "ninths"
+	}`)
+	if bad.StatusCode != http.StatusBadRequest {
+		t.Fatalf("unknown stack: status = %d", bad.StatusCode)
+	}
+}
+
 func TestFromProgressionWithTensions(t *testing.T) {
 	srv := newTestServer(t)
 	resp := postJSON(t, srv.URL+"/api/v1/timelines/from-progression", `{

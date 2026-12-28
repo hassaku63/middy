@@ -83,6 +83,7 @@
 | [0077](0077-player-position-as-a-subscription.md) | 再生位置は購読する値にし、位置を描く部品（`PlayerControls`、`Stage`）だけが読む。再生中に `App` 全体を描き直さない | Accepted |
 | [0078](0078-chord-lane-one-tab-stop.md) | コードの列は Tab の止まり先を 1 つにし、中は ← →・Home／End で和音を固定して、フォーカスもついていく | Accepted |
 | [0079](0079-voice-moves-between-played-voicings.md) | 声部の動きは、エンジンが鳴らす転回形どうしを低い音から対にして数える（そのまま・半音・全音・跳躍・加わる・なくなる）。文はエンジンが書く | Accepted |
+| [0080](0080-same-progression-as-triads-or-sevenths.md) | 同じ進行を三和音でも七の和音でも鳴らせる。入れ替えはエンジンがし（`Restack`）、タイムラインは頼まれた形（`stack`）ともとのラベル（`written`）を覚える。画面ではテンションと 1 つの選択にまとめる | Accepted |
 
 ## いつ ADR を書くか
 
