@@ -534,7 +534,7 @@ export interface components {
       drumGrid?: components['schemas']['DrumGrid'];
       tensions?: components['schemas']['RhythmTensions'];
     };
-    /** @description 候補が頼んだテンション（ADR-0037）。調を変えて作り直すときに送り返す */
+    /** @description 候補が頼んだテンション（ADR-0037）。調やスタイルを変えて作り直すときに送り返す */
     RhythmTensions: {
       /** @enum {string} */
       id: 'none' | '9' | '9-13';

@@ -150,7 +150,7 @@ test('hear the same example as triads, sevenths and with tensions (#548, ADR-008
   await expect(note).toHaveText('この例には、7 度の音を外せるコードがありません。');
   await expect.poll(names).toEqual(proposed);
 
-  // Another key keeps the rung; another style goes back to the proposal (ADR-0037).
+  // Another key keeps the rung, and so does another style (ADR-0082).
   await tones.selectOption('sevenths');
   await expect.poll(names).toEqual(sevenths);
   await result.getByLabel('キー').selectOption({ label: 'C minor' });
@@ -158,8 +158,8 @@ test('hear the same example as triads, sevenths and with tensions (#548, ADR-008
   await expect(tones).toHaveValue('sevenths');
   await result.getByLabel('スタイル').selectOption('rock');
   await expect(result.getByLabel('スタイル')).toHaveValue('rock');
-  await expect(tones).toHaveValue('style');
-  await expect.poll(names).toEqual(['i Cm', 'VI Ab', 'III Eb', 'VII Bb']);
+  await expect(tones).toHaveValue('sevenths');
+  await expect.poll(names).toEqual(['i7 Cm7', 'VImaj7 Abmaj7', 'IIImaj7 Ebmaj7', 'VII7 Bb7']);
 
   // おまかせ gives the proposal back from any rung.
   await tones.selectOption('9-13');

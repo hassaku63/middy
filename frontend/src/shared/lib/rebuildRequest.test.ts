@@ -131,11 +131,11 @@ describe('tonesRequest and tonesOf (#548, ADR-0080)', () => {
     expect(tonesRequest(grooved, null)).toMatchObject({ style: 'jazz', feel: 'swing' });
   });
 
-  it('keeps the stack across a key change, and drops it for another style', () => {
+  it('keeps the stack across a key change and another style (ADR-0082)', () => {
     expect(rebuildRequest(triads, 0)).toMatchObject({ stack: 'triads', tensions: 'none' });
     const groove = { meter: base.timeSignature, accompaniment: 'comping', feel: 'swing' as const };
     const req = regrooveRequest(triads, 'jazz', groove);
-    expect(req).not.toHaveProperty('stack');
+    expect(req).toMatchObject({ stack: 'triads', tensions: 'none', style: 'jazz' });
     expect(req.progression[1]).toEqual({ numeral: 'V7', beats: 2 });
   });
 
@@ -197,11 +197,14 @@ describe('regrooveRequest (BL-087)', () => {
     });
   });
 
-  it("goes back to the style's own tensions (ADR-0037)", () => {
+  it("keeps the chosen tensions, and goes by the style's own rule without a choice (ADR-0082)", () => {
     const coloured: Timeline = { ...base, rhythm: { tensions: { id: '9-13' } } };
     const groove = grooveFor(jazz, coloured);
     if (!groove) throw new Error('no groove');
-    expect(regrooveRequest(coloured, 'jazz', groove)).not.toHaveProperty('tensions');
+    expect(regrooveRequest(coloured, 'jazz', groove)).toMatchObject({ tensions: '9-13' });
+    const proposed = regrooveRequest(base, 'jazz', groove);
+    expect(proposed).not.toHaveProperty('tensions');
+    expect(proposed).not.toHaveProperty('stack');
   });
 
   it('leaves the drums out when the style has none for the meter', () => {

@@ -75,7 +75,8 @@ export function grooveFor(style: Style, timeline: Timeline): Groove | undefined 
 /**
  * The request that plays the same harmony in another style (BL-087): the
  * numerals, lengths, key, tempo and meter stay, and the groove is the one
- * the engine lists for the style in this meter.
+ * the engine lists for the style in this meter. The chord tones stay on the
+ * rung the select shows (ADR-0082); without one, the style's own rule goes.
  */
 export function regrooveRequest(
   timeline: Timeline,
@@ -87,7 +88,8 @@ export function regrooveRequest(
   req.accompaniment = groove.accompaniment;
   req.feel = groove.feel;
   if (groove.drums) req.drums = groove.drums;
-  // No tensions: another style goes by its own rule again (ADR-0037).
+  if (timeline.stack) req.stack = timeline.stack;
+  if (timeline.rhythm?.tensions) req.tensions = timeline.rhythm.tensions.id;
   return req;
 }
 
