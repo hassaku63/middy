@@ -88,6 +88,18 @@
       "accompaniments": ["walking", "comp", "pulse", "strum", "triplets-12"],
       "drums": ["shuffle", "eight-beat", "twelve-eight"],
       "feels": ["shuffle", "straight"]
+    },
+    {
+      "id": "funk",
+      "name": "ファンク",
+      "description": "16 分で刻むドラムと、1 拍目を強く踏んで拍の間を突くベース。コードは 1〜2 個の繰り返しでも、グルーヴで曲が進む。",
+      "accompaniments": ["funk-16", "strum-16"],
+      "drums": ["funk", "sixteen-beat"],
+      "feels": ["straight", "swing-16"],
+      "tensions": {
+        "ninths": true,
+        "text": "七の和音に 9 度を足している"
+      }
     }
   ]
 }

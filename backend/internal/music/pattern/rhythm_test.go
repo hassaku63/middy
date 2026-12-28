@@ -149,6 +149,44 @@ func TestSixteenthStrum(t *testing.T) {
 	}
 }
 
+// TestFunkStyle (BL-387, #572): the funk groove is its own bass-and-stabs
+// figure and drums, ghost notes included; only the first beat of the
+// accompaniment falls on a beat, so it reads as syncopated.
+func TestFunkStyle(t *testing.T) {
+	st, err := FindStyle("funk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := st.Groove(music.FourFour)
+	if g.Accompaniment != "funk-16" || g.Drums != "funk" || g.Feel != FeelStraight {
+		t.Errorf("groove %+v", g)
+	}
+	dr, err := FindDrums("funk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ghosts := 0
+	for _, h := range dr.Hits {
+		if h.Note == 38 && h.Velocity < 50 {
+			ghosts++
+		}
+	}
+	if ghosts != 4 {
+		t.Errorf("ghost notes = %d", ghosts)
+	}
+	tl := progression(t, music.Key{Tonic: music.D, Mode: music.Dorian}, 4, 1, 4)
+	out, err := Render(tl, Choice{Accompaniment: g.Accompaniment, Drums: g.Drums, Style: "funk"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ex := out.Rhythm.Accompaniment.Explanation
+	for _, want := range []string{"拍の頭が 1 回", "シンコペーション"} {
+		if !strings.Contains(ex, want) {
+			t.Errorf("explanation lacks %q: %s", want, ex)
+		}
+	}
+}
+
 // TestOffBeatMeansTheEighthOffBeat (#390 T3): 裏拍 is the eighth off-beat,
 // so a figure with no hit there does not credit 裏拍 with its push.
 func TestOffBeatMeansTheEighthOffBeat(t *testing.T) {

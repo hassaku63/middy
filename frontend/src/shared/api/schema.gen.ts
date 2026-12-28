@@ -318,7 +318,7 @@ export interface components {
        * @description 候補の音楽のスタイル（BL-082、ADR-0012）。伴奏・ドラム・フィールはこのスタイルに合うものに限られる。以前の候補にはない
        * @enum {string}
        */
-      style?: 'pop' | 'ballad' | 'rock' | 'jazz' | 'bossa' | 'celtic' | 'lofi' | 'blues';
+      style?: 'pop' | 'ballad' | 'rock' | 'jazz' | 'bossa' | 'celtic' | 'lofi' | 'blues' | 'funk';
       /**
        * @description 候補がスタイルの規則の代わりに頼んだテンション（ADR-0037）。`timeline.rhythm.tensions` に記録される。省略時はスタイルの規則
        * @enum {string}
