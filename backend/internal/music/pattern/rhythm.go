@@ -97,7 +97,7 @@ func kitPart(d Drums, ts music.TimeSignature) *music.RhythmPart {
 		return rp
 	}
 	if len(kit) == 0 && len(hand) > 0 {
-		rp := part(d.ID, d.Name, d.Description, hand, "低いタムとサイドスティック", ts)
+		rp := part(d.ID, d.Name, d.Description, hand, "ロータムとサイドスティック", ts)
 		rp.Explanation += densityText(d, ts) + nearestText(d, ts)
 		return rp
 	}
@@ -157,7 +157,7 @@ func ridePart(d Drums, ts music.TimeSignature) *music.RhythmPart {
 		}
 	}
 	if len(beats) > 0 {
-		rp.Explanation += fmt.Sprintf("足のハイハットが %s 拍目で閉じて、拍を刻む。", strings.Join(beats, "・"))
+		rp.Explanation += fmt.Sprintf("ペダルハイハット（足で踏むハイハット）が %s 拍目で閉じて、拍を刻む。", strings.Join(beats, "・"))
 	}
 	rp.Explanation += "キックはごく弱く支えるだけで、重さはライドとハイハットにある。"
 	return rp

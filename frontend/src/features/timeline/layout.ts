@@ -28,14 +28,14 @@ export const DRUM_NAMES: Record<number, string> = {
   38: 'スネア',
   40: 'スネア',
   42: 'ハイハット',
-  44: '足のハイハット', // the pedal hi-hat, told from the hands' closed hat (GM 42, #385)
-  45: '低いタム',
-  46: 'オープンのハイハット',
-  47: '中くらいのタム',
+  44: 'ペダルハイハット', // the pedal hi-hat, told from the hands' closed hat (GM 42, #385)
+  45: 'ロータム',
+  46: 'オープンハイハット',
+  47: 'ミッドタム',
   49: 'クラッシュ',
-  50: '高いタム',
+  50: 'ハイタム',
   51: 'ライド',
-  53: 'ライドのベル',
+  53: 'ライドベル',
 };
 
 /** A drum row's label. */

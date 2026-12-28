@@ -198,7 +198,7 @@ func TestRideHatBeatsInCompoundMeter(t *testing.T) {
 		t.Fatal(err)
 	}
 	e := describeDrums(d, music.SixEight).Explanation
-	if !strings.Contains(e, "1 小節にライドが") || !strings.Contains(e, "足のハイハットが 1・2 拍目で閉じて") {
+	if !strings.Contains(e, "1 小節にライドが") || !strings.Contains(e, "ペダルハイハット（足で踏むハイハット）が 1・2 拍目で閉じて") {
 		t.Errorf("6/8 ride:\n%s", e)
 	}
 }

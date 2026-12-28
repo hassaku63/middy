@@ -191,7 +191,7 @@ describe('TimelineView', () => {
       ],
     };
     render(<TimelineView timeline={bodhran} positionTick={0} />);
-    for (const name of ['低いタム', '中くらいのタム', '高いタム', 'サイドスティック']) {
+    for (const name of ['ロータム', 'ミッドタム', 'ハイタム', 'サイドスティック']) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }
   });
@@ -236,7 +236,7 @@ describe('TimelineView', () => {
       ],
     };
     render(<TimelineView timeline={jazz} positionTick={0} />);
-    for (const name of ['ハイハット', '足のハイハット', 'ライド']) {
+    for (const name of ['ハイハット', 'ペダルハイハット', 'ライド']) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }
   });

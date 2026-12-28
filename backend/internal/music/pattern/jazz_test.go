@@ -46,7 +46,7 @@ func TestJazzRideKeepsTimeOnTheRide(t *testing.T) {
 	// The time is in the ride and the pedal hi-hat; the kick only feathers
 	// the beat, so it is not credited with the weight (#378).
 	if e := got.Rhythm.Drums.Explanation; !strings.Contains(e, "1 小節にライドが 6 回") ||
-		!strings.Contains(e, "足のハイハットが 2・4 拍目で閉じて") || !strings.Contains(e, "キックはごく弱く支えるだけ") ||
+		!strings.Contains(e, "ペダルハイハット（足で踏むハイハット）が 2・4 拍目で閉じて") || !strings.Contains(e, "キックはごく弱く支えるだけ") ||
 		strings.Contains(e, "重心") || strings.Contains(e, "スネア") {
 		t.Errorf("the explanation names the ride and the hi-hat: %s", e)
 	}
@@ -111,7 +111,7 @@ func TestJazzWaltzRide(t *testing.T) {
 		t.Errorf("hi-hat pedal on 2: %v", pedal)
 	}
 	if e := got.Rhythm.Drums.Explanation; !strings.Contains(e, "1 小節にライドが 4 回") ||
-		!strings.Contains(e, "足のハイハットが 2 拍目で閉じて") || strings.Contains(e, "重心") {
+		!strings.Contains(e, "ペダルハイハット（足で踏むハイハット）が 2 拍目で閉じて") || strings.Contains(e, "重心") {
 		t.Errorf("the explanation names the ride and the hi-hat (#378): %s", e)
 	}
 	if _, err := Apply(progression(t, music.Key{Tonic: music.C, Mode: music.Major}, 4, 1), mustAcc(t, "block"), &d); err == nil {

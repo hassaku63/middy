@@ -61,7 +61,7 @@ func TestBodhranKeepsSnareAndHatsOut(t *testing.T) {
 	if part.Hits != 4 || part.OnBeat != 4 {
 		t.Errorf("the groove is the low tom and the side stick, all on the beats: %+v", part)
 	}
-	if !strings.Contains(part.Explanation, "低いタムとサイドスティック") {
+	if !strings.Contains(part.Explanation, "ロータムとサイドスティック") {
 		t.Errorf("explanation should name the bodhrán's strokes: %s", part.Explanation)
 	}
 	kit, _ := FindDrums("eight-beat")
