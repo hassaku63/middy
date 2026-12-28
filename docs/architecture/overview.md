@@ -48,6 +48,8 @@ internal/music/smf  Timeline → Standard MIDI File のエンコーダ（music �
 internal/music/pattern  伴奏・ドラムの 1 小節テンプレートとスタイルのカタログ（data/*.json、ADR-0035）と、Harmony からトラックを作り直す Apply（music にのみ依存）
 internal/llm        ポート（interface）。adapters: fake, anthropic（公式 SDK）
 internal/config     環境変数
+cmd/wording         PR で増えた画面の文の用語の査読（ADR-0083）
+internal/wording    査読の対象の行の取り出し、依頼、報告
 ```
 
 依存の向きは上から下へのみ。`music` は何にも依存しない。`intent` は `music` に依存する（ローマ数字の検証）。`llm` はどちらにも依存しない（プロバイダ境界のみ）。逆方向は禁止。
