@@ -47,6 +47,15 @@
 | 解説 (Explanation) | タイムラインの成り立ちを説明するデータ。度数・機能・終止・文章 | `music.Analysis`（表示は `features/explanation`） |
 | スライス (Slice) | 1 PR で完結する、UI〜API〜ドメインを縦に貫く小さな機能単位 | `docs/product/backlog.md` |
 
+## 画面と解説で使う語（#554）
+
+画面の文言と、エンジンが書く解説の文は、**元の用語を主にする**。学ぶ人が教本や動画、DAW で出会う語と、同じ語を使う。
+
+- 音楽の用語は、言い換えを作らない。「ボイスリーディング」「テンション」「パターン」「共通音」のように、ふつうに使われている呼び名で書く。
+- 入門者が最初に出会う語には、出てくる文の中で短い注を付ける（上の表の「語の注」）。注は用語の後ろに添える: 「共通音（そのままの音）」。
+- 操作の語は、よくある UI の語にする（インストール、新しい会話）。
+- 新しい文言を足すときは、まず元の用語があるかを調べる。一般の語を当てるのは、決まった呼び名がないときだけにし、そのときは中身で言う（「キーとスケール」「進行の流れ」）。
+
 ## 画面の部品
 
 画面の部品の呼び名（#493）。この節の呼び名だけは、決まりではなく、指示のあいまいさを少し和らげる道具として使う。上の表の音楽とデータの用語は、これまでどおり厳密に使い、呼び替えない。ここにない言い方（別の言い回し、日本語と英語、略し方）も通じるものとして扱う。AI は文脈から部品を推し量り、迷ったら聞き返す。文書はこの呼び名を目安にそろえるが、そろっていないことで検査は落とさない。呼び名は DAW の語彙を優先する。
@@ -62,7 +71,7 @@
 | ステージ | — | — | `frontend/src/app/Stage.tsx`（結果のうち、タイムラインと解説の部分） |
 | 会話の引き出し | ドロワー | 「会話」「会話を閉じる」 | `frontend/src/app/ChatDrawer.tsx`（横向きで高さの低い画面だけ。ADR-0073） |
 | 入力欄 | — | 「イメージ」 | `frontend/src/features/chat/ChatPanel.tsx` |
-| 例のカード | 候補カード、カード | 例の題名。並びは「候補」 | `frontend/src/features/chat/CandidateCard.tsx` |
+| 例のカード | 候補カード、カード | 例の題名。並びは「例」 | `frontend/src/features/chat/CandidateCard.tsx` |
 | これまでの例 | 前の例の行 | 「これまでの例」 | `frontend/src/features/chat/ExampleList.tsx` |
 | とっておいた例の一覧 | — | 「とっておいた例の一覧」 | `frontend/src/features/projects/ProjectList.tsx`（上の「とっておいた例」） |
 | ツールバー | 再生のツールバー | — | `frontend/src/app/App.tsx` の `.app__toolbar` |
@@ -84,5 +93,5 @@
 | 再生位置 | — | — | 時刻そのもの（`positionTick`）。線はプレイヘッド、「3.1」は位置の表示 |
 | 「再生位置へ戻る」 | — | 「再生位置へ戻る」 | `frontend/src/features/timeline/TimelineOverview.tsx`（ADR-0068） |
 | 解説の枠 | コードの解説、1 和音の解説 | 「コードの解説」 | `frontend/src/features/explanation/ChordFrame.tsx` |
-| 度数の地図 | 地図 | 「度数の地図」 | `frontend/src/shared/ui/DegreeMap.tsx` |
+| 度数の地図 | 地図、ダイアトニックコードの図 | 「ダイアトニックコード」 | `frontend/src/shared/ui/DegreeMap.tsx` |
 | 解説のパネル | 全体の解説 | 「解説」 | `frontend/src/features/explanation/ExplanationPanel.tsx` |

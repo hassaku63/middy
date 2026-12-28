@@ -46,7 +46,7 @@ export function InstallButton({ pwa }: { pwa: Pwa }) {
       title="middy をアプリとしてインストールする"
       onClick={() => void pwa.promptInstall()}
     >
-      <span aria-hidden="true">⤓ </span>アプリにする
+      <span aria-hidden="true">⤓ </span>インストール
     </button>
   );
 }

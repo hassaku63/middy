@@ -66,7 +66,7 @@ test('the card and the rhythm are folded, each on its own', async ({ page }) => 
   await expect(gists.filter({ hasText: 'A minor · 72 BPM · 16 小節' })).toBeVisible();
   await expect(gists.filter({ hasText: '伴奏: アルペジオ · ドラム: バラード' })).toBeVisible();
   await expect(explanation.getByText('イメージ: 長い雨の日')).toBeHidden();
-  await expect(explanation.getByText('全体', { exact: true })).toBeVisible();
+  await expect(explanation.getByText('キーとスケール', { exact: true })).toBeVisible();
 
   // Opening the rhythm leaves the card closed.
   await rhythm.click();
@@ -95,7 +95,7 @@ test('the explanation lists how the chords follow each other', async ({ page }) 
   const { result } = await openExample(page, '雨の日曜の午後', '窓辺の雨'); // A minor: i VI III VII
   const stop = page.getByRole('button', { name: '停止', exact: true });
   if (await stop.isEnabled()) await stop.click();
-  const part = result.getByRole('region', { name: '音のつながり' });
+  const part = result.getByRole('region', { name: 'ボイスリーディング' });
   const lines = part.getByRole('listitem');
   await expect(lines).toHaveCount(0); // folded at first
   await part.locator('summary').click();
@@ -106,7 +106,7 @@ test('the explanation lists how the chords follow each other', async ({ page }) 
   ]);
   // The picture above the lines draws the same: a level line for each tone
   // that stays (A, C; C; G), a slanted one for each that steps.
-  const graph = part.getByRole('img', { name: /音のつながりの図/ });
+  const graph = part.getByRole('img', { name: /ボイスリーディングの図/ });
   await expect(graph).toBeVisible();
   await expect(graph.locator('.lead-graph__line.is-kept')).toHaveCount(4);
   await expect(graph.locator('.lead-graph__line.is-semitone')).toHaveCount(3);

@@ -57,7 +57,7 @@ export function ChatPanel({
     ) : (
       <li key={i} className="chat__turn chat__turn--assistant">
         <ReplyHead turn={turn} />
-        <ul className="chat__candidates" aria-label="候補">
+        <ul className="chat__candidates" aria-label="例">
           {turn.candidates.map((c, n) => (
             <li key={`${n}-${c.title}`}>
               <CandidateCard
@@ -143,7 +143,7 @@ export function ChatPanel({
           </button>
           {ideas.turns.length > 0 && (
             <button type="button" onClick={ideas.reset} disabled={ideas.busy}>
-              最初から
+              新しい会話
             </button>
           )}
         </form>

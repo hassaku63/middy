@@ -37,7 +37,7 @@ describe('PwaBanner', () => {
 
     const p = pwa({ installable: true });
     rerender(<InstallButton pwa={p} />);
-    await userEvent.setup().click(screen.getByRole('button', { name: 'アプリにする' }));
+    await userEvent.setup().click(screen.getByRole('button', { name: 'インストール' }));
     expect(p.promptInstall).toHaveBeenCalledTimes(1);
   });
 

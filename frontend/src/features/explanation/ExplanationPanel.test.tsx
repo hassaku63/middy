@@ -114,13 +114,13 @@ describe('OverviewNotes inside the panel', () => {
     const { rerender } = render(
       <ExplanationPanel timeline={withOverview} positionTick={0} selectedHarmony={null} />,
     );
-    const overview = screen.getByLabelText('全体と流れ');
-    expect(overview).toHaveTextContent('全体C major（長調）');
-    expect(overview).toHaveTextContent('流れ2 個の和音で 2 小節');
+    const overview = screen.getByLabelText('概要');
+    expect(overview).toHaveTextContent('キーとスケールC major（長調）');
+    expect(overview).toHaveTextContent('進行の流れ2 個の和音で 2 小節');
     rerender(
       <ExplanationPanel timeline={withOverview} positionTick={2000} selectedHarmony={null} />,
     );
-    expect(screen.getByLabelText('全体と流れ')).toHaveTextContent('最後は V7 から I への正格終止');
+    expect(screen.getByLabelText('概要')).toHaveTextContent('最後は V7 から I への正格終止');
   });
 
   it('shows the degree map by default (BL-099)', () => {
@@ -136,12 +136,12 @@ describe('OverviewNotes inside the panel', () => {
       },
     };
     render(<ExplanationPanel timeline={withDegrees} positionTick={0} selectedHarmony={null} />);
-    expect(screen.getByRole('list', { name: '度数の地図' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'ダイアトニックコード' })).toBeInTheDocument();
   });
 
   it('is absent for a timeline without an overview', () => {
     render(<ExplanationPanel timeline={timeline} positionTick={0} selectedHarmony={null} />);
-    expect(screen.queryByLabelText('全体と流れ')).toBeNull();
+    expect(screen.queryByLabelText('概要')).toBeNull();
   });
 });
 
@@ -234,10 +234,10 @@ describe('how the chords follow each other (#548, ADR-0079)', () => {
     render(
       <ExplanationPanel timeline={led} positionTick={0} selectedHarmony={null} chord={false} />,
     );
-    const part = screen.getByRole('region', { name: '音のつながり' });
+    const part = screen.getByRole('region', { name: 'ボイスリーディング' });
     const fold = within(part).getByRole('group');
     expect(fold).not.toHaveAttribute('open');
-    await userEvent.click(within(part).getByText('音のつながり'));
+    await userEvent.click(within(part).getByText('ボイスリーディング'));
     expect(fold).toHaveAttribute('open');
     const lines = within(part).getAllByRole('listitem');
     expect(lines).toHaveLength(1);
@@ -248,8 +248,8 @@ describe('how the chords follow each other (#548, ADR-0079)', () => {
 
   it('marks the line of the chord being explained', async () => {
     render(<ExplanationPanel timeline={led} positionTick={0} selectedHarmony={1} chord={false} />);
-    const part = screen.getByRole('region', { name: '音のつながり' });
-    await userEvent.click(within(part).getByText('音のつながり'));
+    const part = screen.getByRole('region', { name: 'ボイスリーディング' });
+    await userEvent.click(within(part).getByText('ボイスリーディング'));
     expect(within(part).getByRole('listitem')).toHaveAttribute('aria-current', 'true');
   });
 
@@ -262,6 +262,6 @@ describe('how the chords follow each other (#548, ADR-0079)', () => {
         chord={false}
       />,
     );
-    expect(screen.queryByRole('region', { name: '音のつながり' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'ボイスリーディング' })).not.toBeInTheDocument();
   });
 });

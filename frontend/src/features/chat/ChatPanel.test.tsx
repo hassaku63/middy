@@ -72,7 +72,7 @@ describe('ChatPanel', () => {
     expect(within(card).getByText('i - VI - III - VII')).toBeInTheDocument();
     await user.click(within(card).getByRole('button', { name: '窓辺の雨' }));
     expect(onOpen).toHaveBeenCalledWith(candidate);
-    expect(screen.getByRole('button', { name: '最初から' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '新しい会話' })).toBeInTheDocument();
   });
 
   it('notes under the summary what the AI could not express, only when it says so (ADR-0061)', () => {
@@ -290,11 +290,11 @@ describe('ChatPanel options (BL-217)', () => {
       <ChatPanel
         ideas={ideasWith({})}
         onOpenCandidate={vi.fn()}
-        options={<label>候補を選んだら再生</label>}
+        options={<label>例を選んだら再生</label>}
       />,
     );
     const form = screen.getByRole('form', { name: 'イメージの入力' });
-    const option = screen.getByText('候補を選んだら再生');
+    const option = screen.getByText('例を選んだら再生');
     expect(form.compareDocumentPosition(option) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(form).not.toContainElement(option);
   });

@@ -8,7 +8,7 @@ export function HearOnOpenToggle({ hear }: { hear: ReturnType<typeof useHearOnOp
   return (
     <label className="app__lab">
       <input type="checkbox" checked={hear.on} onChange={(e) => hear.choose(e.target.checked)} />
-      候補を選んだら再生
+      例を選んだら再生
     </label>
   );
 }

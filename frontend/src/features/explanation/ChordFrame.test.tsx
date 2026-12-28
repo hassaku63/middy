@@ -136,7 +136,7 @@ describe('ChordFrame and the degree map (#360, ADR-0044)', () => {
       />,
     );
     const frame = screen.getByRole('region', { name: 'コードの解説' });
-    const map = within(frame).getByRole('group', { name: '度数の地図（機能の流れ）' });
+    const map = within(frame).getByRole('group', { name: 'ダイアトニックコード（機能の流れ）' });
     // The flow is the basic one, not a rule (#371): said in view and read out.
     expect(map).toHaveAccessibleDescription('基本の流れ（いつもこの順とは限らない）');
     expect(within(map).getByText('基本の流れ（いつもこの順とは限らない）')).toBeVisible();
@@ -163,7 +163,7 @@ describe('ChordFrame and the degree map (#360, ADR-0044)', () => {
       />,
     );
     const frame = screen.getByRole('region', { name: 'コードの解説' });
-    const map = within(frame).getByRole('list', { name: '度数の地図' });
+    const map = within(frame).getByRole('list', { name: 'ダイアトニックコード' });
     expect(within(frame).queryByRole('group', { name: /機能の流れ/ })).toBeNull();
     // No function badge, no function in the live line, no function colour;
     // the tonic is named and marked instead.
@@ -231,7 +231,7 @@ describe('ChordFrame in a mode (#366, ADR-0048)', () => {
       />,
     );
     const frame = screen.getByRole('region', { name: 'コードの解説' });
-    const map = within(frame).getByRole('group', { name: '度数の地図（和音の役割）' });
+    const map = within(frame).getByRole('group', { name: 'ダイアトニックコード（和音の役割）' });
     const group = (name: string) =>
       within(within(map).getByRole('list', { name }))
         .getAllByRole('listitem')

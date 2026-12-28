@@ -181,7 +181,7 @@ test('the chord frame is a band above the timeline, the map beside the chord (#3
   // A minor key: the map is the flow of functions, on the frame's left,
   // level with the chord's heading.
   const map = await frameRegion
-    .getByRole('group', { name: '度数の地図（機能の流れ）' })
+    .getByRole('group', { name: 'ダイアトニックコード（機能の流れ）' })
     .boundingBox();
   const heading = await frameRegion.getByRole('heading', { level: 2 }).boundingBox();
   expect(map && heading && map.x + map.width <= heading.x && heading.y < map.y + map.height).toBe(
@@ -215,10 +215,10 @@ test('choosing an example on the desk plays it; Space plays and stops (#315)', a
   await page.keyboard.press('Space');
   await expect(page.getByRole('button', { name: '再生' })).toBeEnabled();
 
-  await page.getByLabel('候補を選んだら再生').uncheck();
+  await page.getByLabel('例を選んだら再生').uncheck();
   await page.reload();
   await openExample(page, '雨の日曜の午後', '窓辺の雨');
-  await expect(page.getByLabel('候補を選んだら再生')).not.toBeChecked();
+  await expect(page.getByLabel('例を選んだら再生')).not.toBeChecked();
   await page.getByRole('article', { name: '遠い記憶' }).click();
   await expect(result.getByRole('heading', { name: '遠い記憶' })).toBeVisible();
   await expect(page.getByRole('button', { name: '再生' })).toBeEnabled();
