@@ -3,6 +3,7 @@ package ideas
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/hassaku63/middy/backend/internal/music"
@@ -123,9 +124,7 @@ func (p claimProblem) String() string {
 // contradict, with what the retry should be told.
 func checkClaims(res Result) []claimProblem {
 	var problems []claimProblem
-	keys := make([]music.Key, 0, len(res.Candidates))
 	for i, c := range res.Candidates {
-		keys = append(keys, c.Key)
 		for _, s := range sentences(c.Reason) {
 			for _, m := range namedChordProblems(s, []music.Key{c.Key}) {
 				problems = append(problems, claimProblem{i, s, m})
@@ -136,16 +135,45 @@ func checkClaims(res Result) []claimProblem {
 			for _, m := range bassProblems(s, c) {
 				problems = append(problems, claimProblem{i, s, m})
 			}
+			for _, n := range unplayedNames(s, c.Timeline.Harmony) {
+				problems = append(problems, claimProblem{i, s, unplayedProblem(n, c.Timeline.Harmony)})
+			}
 		}
 	}
-	// The reply speaks of the image, not of one candidate: a named chord
-	// must fit at least one candidate's key.
-	for _, s := range sentences(res.Reply) {
+	return append(problems, replyProblems(res.Reply, res.Candidates)...)
+}
+
+// replyProblems checks the reply, which speaks of the image and not of one
+// candidate: a named chord must fit at least one candidate's key, and sound
+// in at least one candidate.
+func replyProblems(reply string, cs []Candidate) []claimProblem {
+	var keys []music.Key
+	var sounding []music.HarmonyEvent
+	for _, c := range cs {
+		keys = append(keys, c.Key)
+		sounding = append(sounding, c.Timeline.Harmony...)
+	}
+	var problems []claimProblem
+	for _, s := range sentences(reply) {
 		for _, m := range namedChordProblems(s, keys) {
 			problems = append(problems, claimProblem{-1, s, m})
 		}
+		for _, n := range unplayedNames(s, sounding) {
+			problems = append(problems, claimProblem{-1, s, unplayedProblem(n, sounding)})
+		}
 	}
 	return problems
+}
+
+// unplayedProblem tells the retry which name sounds nowhere, and what does.
+func unplayedProblem(name string, harmony []music.HarmonyEvent) string {
+	var played []string
+	for _, h := range harmony {
+		if !slices.Contains(played, h.Symbol) {
+			played = append(played, h.Symbol)
+		}
+	}
+	return fmt.Sprintf("%s と書いているが鳴らない。鳴るコードは %s", name, strings.Join(played, " "))
 }
 
 // withoutContradictions drops the contradicted sentences from the answer:

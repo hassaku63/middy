@@ -119,7 +119,8 @@ func retryReason(err error) string {
 // retry gives the model exactly one more chance after a failure it may get
 // past: an unusable answer, which is shown back with the validation errors,
 // or a safety refusal, which is resent unchanged because classifiers are
-// probabilistic. Any other failure, and any second failure, is final.
+// probabilistic. Any other failure, and any second failure, is final,
+// unless the first answer's only fault was in its words.
 func (s *Service) retry(ctx context.Context, req llm.Request, first error) (Result, error) {
 	var invalid invalidOutputError
 	switch {
@@ -133,13 +134,19 @@ func (s *Service) retry(ctx context.Context, req llm.Request, first error) (Resu
 		return Result{}, first
 	}
 	res, err := s.ask(ctx, req)
-	var contradiction contradictionError
+	var contradiction, earlier contradictionError
 	switch {
 	case err == nil:
 		return res, nil
 	case errors.As(err, &contradiction):
 		kept := withoutContradictions(contradiction.res, contradiction.problems)
 		kept.Retry = "\nthe retried answer still contradicted its chords; dropped: " + contradiction.reason
+		return kept, nil
+	// Only the first answer's words were wrong: a retry that fails in any
+	// way does not take its music away (ADR-0087).
+	case errors.As(first, &earlier):
+		kept := withoutContradictions(earlier.res, earlier.problems)
+		kept.Retry = "\nthe retry failed (" + err.Error() + "); dropped from the first answer: " + earlier.reason
 		return kept, nil
 	case errors.As(err, &invalid):
 		return Result{}, fmt.Errorf("%w: %s", ErrInvalidOutput, invalid.reason)

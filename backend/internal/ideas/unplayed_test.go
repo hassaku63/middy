@@ -1,11 +1,9 @@
-package evals
+package ideas
 
 import (
 	"slices"
-	"strings"
 	"testing"
 
-	"github.com/hassaku63/middy/backend/internal/ideas"
 	"github.com/hassaku63/middy/backend/internal/music"
 )
 
@@ -50,6 +48,10 @@ func TestUnplayedNames(t *testing.T) {
 		{"a sus2 it plays (BL-309)", "Csus2 の開いた響きから C へ。", []music.HarmonyEvent{chord(music.C, music.Sus2, "Csus2"), chord(music.C, music.MajorTriad, "C")}, nil},
 		{"an enharmonic spelling of a chord it plays", "Em7 の前で D#7 が鳴る。", []music.HarmonyEvent{chord(music.Ds, music.Dominant7, "Eb7"), chord(music.E, music.Minor7, "Em7")}, nil},
 		{"a major for a minor in a run", "Am–G–F–E と下りるアンダルシア終止。", andalusian, []string{"E"}},
+		{"a note name with no suffix", "導音の D# が A へ引き込む。", andalusian, nil},
+		{"a key by another word", "Dm キーのような陰りと、Bm スケール。", andalusian, nil},
+		{"the parallel key", "平行調の Cm7 の色。", andalusian, nil},
+		{"a secondary dominant transposed wrong", "後半は E7 から Em7 へ進みます。", bossa, []string{"E7"}},
 		{"a key name", "A minor の切なさと、E♭ メジャーの明るさ。", andalusian, nil},
 		{"a bare letter outside a run", "A の音が高く鳴り、サビの B パートへ。", andalusian, nil},
 		{"a hedged sentence", "Bb7 ではなく Ab7 が入る。", bossa, nil},
@@ -67,24 +69,26 @@ func TestUnplayedNames(t *testing.T) {
 	}
 }
 
-// TestReportListsUnplayedNames (#331): the report lists, per case and
-// candidate, the names a reason claims and the chords that sound, and
-// says how many; it is reported, not judged.
-func TestReportListsUnplayedNames(t *testing.T) {
-	res := result()
-	res.Candidates[0].Reason = "C から A7 を経て F へ。"
-	res.Candidates[0].Timeline.Harmony = []music.HarmonyEvent{
-		chord(music.C, music.MajorTriad, "C"), chord(music.D, music.Dominant7, "D7"), chord(music.F, music.MajorTriad, "F"),
+// TestUnplayedNamesAreClaims (ADR-0087): a name that sounds nowhere in the
+// candidate, or in no candidate for the reply, is a contradiction, and its
+// sentence is dropped if the retry keeps it.
+func TestUnplayedNamesAreClaims(t *testing.T) {
+	c := Candidate{Timeline: music.Timeline{Harmony: []music.HarmonyEvent{
+		chord(music.A, music.Dominant7, "A7"), chord(music.D, music.Minor7, "Dm7"),
+	}}}
+	c.Key = music.Key{Tonic: music.F, Mode: music.Major}
+	c.Reason = "後半は E7 から Dm7 へ進みます。メロウな響きです。"
+	res := Result{Reply: "A7 の艶と、G7 の陰り。", Candidates: []Candidate{c}}
+
+	problems := checkClaims(res)
+	if len(problems) != 2 {
+		t.Fatalf("problems = %v, want the reason's E7 and the reply's G7", problems)
 	}
-	res.Candidates = append(res.Candidates, ideas.Candidate{})
-	v := Judge(Case{ID: "c", Mode: "either"}, res)
-	got := Report([]Verdict{v})
-	for _, want := range []string{"件数: 1（報告だけで", "| c | 1: A7（鳴るのは C D7 F） |"} {
-		if !strings.Contains(got, want) {
-			t.Errorf("report lacks %q:\n%s", want, got)
-		}
+	if want := "E7 と書いているが鳴らない。鳴るコードは A7 Dm7"; problems[0].message != want {
+		t.Errorf("message = %q, want %q", problems[0].message, want)
 	}
-	if strings.Contains(strings.Join(v.Problems, ";"), "A7") {
-		t.Errorf("unplayed names must not fail the case: %v", v.Problems)
+	got := withoutContradictions(res, problems)
+	if got.Candidates[0].Reason != "メロウな響きです。" || got.Reply != "" {
+		t.Errorf("reason = %q, reply = %q", got.Candidates[0].Reason, got.Reply)
 	}
 }

@@ -90,6 +90,7 @@
 | [0084](0084-no-glossary-file.md) | 用語集の文書は置かない。用語の原則は `AGENTS.md`、解説の文の使い分けは `conventions.md`、画面の部品の呼び名は `experience.md` | Accepted |
 | [0085](0085-words-follow-the-screen.md) | AI の返事と理由の文の表記（パターンの id、♭、調とコードの綴り）は、サーバーが画面の表記に書き直す | Accepted |
 | [0086](0086-deep-bass-option.md) | ベースの線の音はタイムラインに印を付け、「ベースの音色」で選ばせる。初期値は今の音 | Accepted |
+| [0087](0087-unplayed-chord-names.md) | 理由の文と返事の、鳴らないコード名は、数字がなくても矛盾として出し直させる | Accepted |
 
 ## いつ ADR を書くか
 
