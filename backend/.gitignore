@@ -1,1 +1,7 @@
+# binaries from `go build ./cmd/<name>` run in this directory
+/converse
+/fixtures
+/server
+/wording
+# the output of scripts/converse-ci.sh
 converse-out/
