@@ -319,7 +319,17 @@ export interface components {
        * @enum {string}
        */
       style?:
-        'pop' | 'ballad' | 'rock' | 'jazz' | 'bossa' | 'celtic' | 'lofi' | 'blues' | 'funk' | 'rnb';
+        | 'pop'
+        | 'ballad'
+        | 'rock'
+        | 'jazz'
+        | 'bossa'
+        | 'celtic'
+        | 'lofi'
+        | 'blues'
+        | 'funk'
+        | 'rnb'
+        | 'soul';
       /**
        * @description 候補がスタイルの規則の代わりに頼んだテンション（ADR-0037）。`timeline.rhythm.tensions` に記録される。省略時はスタイルの規則
        * @enum {string}

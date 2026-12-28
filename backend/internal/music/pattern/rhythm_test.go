@@ -218,6 +218,29 @@ func TestRnBStyle(t *testing.T) {
 	}
 }
 
+// TestSoulStyle (BL-389, #572): the soul groove walks its bass under
+// quarter-note chops, and a snare on all four beats is not called a
+// backbeat on 2 and 4.
+func TestSoulStyle(t *testing.T) {
+	st, err := FindStyle("soul")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := st.Groove(music.FourFour)
+	if g.Accompaniment != "soul-walk" || g.Drums != "soul" || g.Feel != FeelStraight {
+		t.Errorf("groove %+v", g)
+	}
+	tl := progression(t, music.Key{Tonic: music.C, Mode: music.Major}, 4, 1, 4, 5, 1)
+	out, err := Render(tl, Choice{Accompaniment: g.Accompaniment, Drums: g.Drums, Style: "soul"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ex := out.Rhythm.Drums.Explanation
+	if !strings.Contains(ex, "4 拍すべてに入る") || strings.Contains(ex, "バックビート") {
+		t.Errorf("drums explanation: %s", ex)
+	}
+}
+
 // TestOffBeatMeansTheEighthOffBeat (#390 T3): 裏拍 is the eighth off-beat,
 // so a figure with no hit there does not credit 裏拍 with its push.
 func TestOffBeatMeansTheEighthOffBeat(t *testing.T) {

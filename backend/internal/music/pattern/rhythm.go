@@ -164,7 +164,7 @@ func ridePart(d Drums, ts music.TimeSignature) *music.RhythmPart {
 }
 
 // backbeatText names a 4/4 backbeat (the snare or the cross-stick on 2 and
-// 4) or half time (on 3 alone). Ghost and light strokes do not count.
+// 4), a stroke on every beat, or half time (on 3 alone). Ghost and light strokes do not count.
 func backbeatText(d Drums, ts music.TimeSignature) string {
 	if ts != music.FourFour {
 		return ""
@@ -179,13 +179,23 @@ func backbeatText(d Drums, ts music.TimeSignature) string {
 		note music.Pitch
 		name string
 	}{{Snare, "スネア"}, {SideStick, "サイドスティック"}} {
-		b := on[n.note]
-		switch {
-		case b[2] && b[4]:
-			return fmt.Sprintf("2・4 拍目の%sがバックビート。弱拍の 2・4 拍目に重みが来て、体が前後に揺れる。", n.name)
-		case b[3] && !b[1] && !b[2] && !b[4]:
-			return fmt.Sprintf("%sが 3 拍目だけに来るハーフタイム。テンポの半分の速さで、ゆったり揺れて聞こえる。", n.name)
+		if text := beatsText(on[n.note], n.name); text != "" {
+			return text
 		}
+	}
+	return ""
+}
+
+// beatsText names the figure a 4/4 snare (or cross-stick) makes by the
+// beats it strikes; empty when it makes none of them.
+func beatsText(b map[int]bool, name string) string {
+	switch {
+	case b[1] && b[2] && b[3] && b[4]:
+		return fmt.Sprintf("%sが 4 拍すべてに入る。どの拍も同じように押し出すので、まっすぐ前へ進んで聞こえる。", name)
+	case b[2] && b[4]:
+		return fmt.Sprintf("2・4 拍目の%sがバックビート。弱拍の 2・4 拍目に重みが来て、体が前後に揺れる。", name)
+	case b[3] && !b[1] && !b[2] && !b[4]:
+		return fmt.Sprintf("%sが 3 拍目だけに来るハーフタイム。テンポの半分の速さで、ゆったり揺れて聞こえる。", name)
 	}
 	return ""
 }
