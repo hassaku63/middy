@@ -84,6 +84,29 @@
       ]
     },
     {
+      "id": "rnb",
+      "name": "R&B",
+      "description": "ハイハットが 8 分を軽く刻み、ところどころに弱い 16 分を足す。スネアは 2・4 拍、キックは 1 拍目のほか、拍の頭を外した位置に置く。音の間が広く、16 分のスウィングで揺らすとゆったりする。",
+      "meter": {"numerator": 4, "denominator": 4},
+      "hits": [
+        {"start": 0, "duration": 60, "note": 42, "velocity": 56},
+        {"start": 240, "duration": 60, "note": 42, "velocity": 44},
+        {"start": 360, "duration": 60, "note": 42, "velocity": 28},
+        {"start": 480, "duration": 60, "note": 42, "velocity": 56},
+        {"start": 720, "duration": 60, "note": 42, "velocity": 44},
+        {"start": 960, "duration": 60, "note": 42, "velocity": 56},
+        {"start": 1200, "duration": 60, "note": 42, "velocity": 44},
+        {"start": 1320, "duration": 60, "note": 42, "velocity": 28},
+        {"start": 1440, "duration": 60, "note": 42, "velocity": 56},
+        {"start": 1680, "duration": 60, "note": 42, "velocity": 44},
+        {"start": 0, "duration": 120, "note": 36, "velocity": 104},
+        {"start": 840, "duration": 120, "note": 36, "velocity": 74},
+        {"start": 1200, "duration": 120, "note": 36, "velocity": 86},
+        {"start": 480, "duration": 120, "note": 38, "velocity": 86},
+        {"start": 1440, "duration": 120, "note": 38, "velocity": 86}
+      ]
+    },
+    {
       "id": "ballad",
       "name": "バラード",
       "description": "キックが 1 拍、スネアが 3 拍だけ。間が広く、ゆっくり揺れる。",

@@ -100,6 +100,21 @@
         "ninths": true,
         "text": "七の和音に 9 度を足している"
       }
+    },
+    {
+      "id": "rnb",
+      "name": "R&B",
+      "description": "16 分でゆるく揺れるドラムの上で、エレクトリック・ピアノが 9 度や 13 度を足したコードを長く伸ばす。メロウな R&B やネオソウル。",
+      "accompaniments": ["rnb-16", "ballad"],
+      "drums": ["rnb", "ballad"],
+      "feels": ["swing-16", "straight"],
+      "program": 4,
+      "instrument": "エレクトリック・ピアノ",
+      "tensions": {
+        "ninths": true,
+        "thirteenths": true,
+        "text": "七の和音に 9 度、ドミナントセブンスには 13 度も足している"
+      }
     }
   ]
 }

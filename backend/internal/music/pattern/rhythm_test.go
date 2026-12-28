@@ -187,6 +187,37 @@ func TestFunkStyle(t *testing.T) {
 	}
 }
 
+// TestRnBStyle (BL-388, #572): the R&B groove swings the sixteenths on an
+// electric piano and takes ninths and thirteenths.
+func TestRnBStyle(t *testing.T) {
+	st, err := FindStyle("rnb")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := st.Groove(music.FourFour)
+	if g.Accompaniment != "rnb-16" || g.Drums != "rnb" || g.Feel != FeelSwing16 {
+		t.Errorf("groove %+v", g)
+	}
+	tl := progression(t, music.Key{Tonic: music.C, Mode: music.Major}, 4, 2, 5, 1)
+	out, err := Render(tl, Choice{Accompaniment: g.Accompaniment, Drums: g.Drums, Feel: g.Feel, Style: "rnb"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out.Tracks[0].Program != 4 {
+		t.Errorf("program %d, want the electric piano", out.Tracks[0].Program)
+	}
+	// The style supplies the instrument, so the card can name it.
+	if got := out.Rhythm.Style.Instrument; got != "エレクトリック・ピアノ" {
+		t.Errorf("instrument %q", got)
+	}
+	if st.Tensions == nil || !st.Tensions.Ninths || !st.Tensions.Thirteenths {
+		t.Errorf("tensions %+v", st.Tensions)
+	}
+	if !strings.Contains(out.Rhythm.Accompaniment.Explanation, "シンコペーション") {
+		t.Errorf("explanation: %s", out.Rhythm.Accompaniment.Explanation)
+	}
+}
+
 // TestOffBeatMeansTheEighthOffBeat (#390 T3): 裏拍 is the eighth off-beat,
 // so a figure with no hit there does not credit 裏拍 with its push.
 func TestOffBeatMeansTheEighthOffBeat(t *testing.T) {
