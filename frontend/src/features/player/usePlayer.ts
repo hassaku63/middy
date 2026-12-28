@@ -3,6 +3,7 @@ import type { Timeline } from '@/shared/api/client';
 import { positionStore, type PlayerPosition } from './position';
 import { TimelinePlayer, type Clock, type PlayerState, type Synth } from './TimelinePlayer';
 import { WebAudioSynth } from './WebAudioSynth';
+import { deepBass } from './bassSound';
 
 export type AudioEngine = {
   synth: Synth;
@@ -19,7 +20,7 @@ export type AudioEngine = {
 export function createWebAudioEngine(): AudioEngine {
   const ctx = new AudioContext();
   return {
-    synth: new WebAudioSynth(ctx),
+    synth: new WebAudioSynth(ctx, deepBass),
     clock: { now: () => ctx.currentTime },
     resume: () => ctx.resume(),
     close: () => ctx.close(),

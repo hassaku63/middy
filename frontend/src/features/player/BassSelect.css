@@ -1,0 +1,6 @@
+/* As the key's selector beside it. */
+.bass-select {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}

@@ -44,6 +44,7 @@
   - キーの選択: 例を選んでいるとき。再生の隣に置く
   - スタイルと構成音（三和音、セブンス、テンション）の選択: 例を選んでいるとき。キーの選択の隣に並べる。今の状態がいつも見えている
   - 例の題名と保存の星: 例を選んでいるとき。結果の上に題名を置き、その横に ☆（保存していない）／★（保存した）のボタンを置く。キーやスタイルを変えた例は別の例として扱う（BL-296）
+  - ベースの音色の選択: ベースの線がある例を選んでいるとき。キーとスタイルの選択の並びに置き、初期値は「標準」（ADR-0086）
   - 書き出し: 例を選んでいるとき。再生に従属させる
   - 例のカードの中身（イメージの文、キー・BPM・長さ・進行、コード名、札、理由の文）: 候補か、保存した例を開いているとき（保存するときにカードも一緒に残す。BL-299）。解説のパネルの概要（「キーとスケール」「進行の流れ」）の下に、「この例（AI の提案）」として、選んで写せる普通の文字で置き、エンジンの文（全体・流れ）とは分ける（ADR-0003）。最初はたたんでおき、見出しの横にキー・テンポ・小節数を添える。「リズム」も同じく個別にたたみ、伴奏・ドラムの名前を添える（ADR-0075）。キーやスタイルを変えた例では「元の例」と添える（BL-298）
   - ボイスリーディング: 例を開いているとき。解説のパネルに、たたんだ段として置く。開くと、コードの移り変わりごとに、前のコードから残る音と動く音を 1 行ずつ述べる（「Am → F　A・C はそのまま。E は半音上の F へ。」）。その上に、同じ内容の絵を出す（コードを横に並べ、残る音は横線、動く音は斜めの線、跳ぶ音は破線でつなぐ）。解説しているコードの行と列に印が付く（#548、ADR-0079）
@@ -78,6 +79,7 @@
 | 再生ボタン | ▶、一時停止ボタン、⏸ | 「再生」「一時停止」 | `frontend/src/features/player/PlayerControls.tsx` |
 | 停止ボタン | ■ | 「停止」 | `frontend/src/features/player/PlayerControls.tsx` |
 | 位置の表示 | 再生位置の表示、3.1 | 「再生位置」 | `frontend/src/features/player/PlayerControls.tsx` |
+| ベースの音色の選択 | — | 「ベースの音色」（「標準」「太め」） | `frontend/src/features/player/BassSelect.tsx` |
 | キー、スタイル、MIDI 書き出し | — | 「キー」「スタイル」「MIDI 書き出し」 | `frontend/src/features/key-change/KeySelect.tsx`、`frontend/src/features/regroove/StyleSelect.tsx`、`frontend/src/features/export/DownloadMidiButton.tsx` |
 | メインのタイムライン | 本体 | 「タイムライン」 | `frontend/src/features/timeline/TimelineView.tsx`、横にスクロールする箱は `.timeline-overview__scroll` |
 | 帯 | 縮小図、縮小タイムライン、オーバービュー | 支援技術から隠す | `frontend/src/features/timeline/TimelineOverview.tsx` の `.timeline--overview` |

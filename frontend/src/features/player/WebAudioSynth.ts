@@ -80,13 +80,36 @@ type Wave = { type: OscillatorType; detune: number; level: number };
 
 /** How a family sounds: oscillators, attack (s), the level it decays to, and the decay time (s). */
 export type InstrumentVoice = {
-  family: InstrumentFamily;
+  family: InstrumentFamily | 'bass';
   waves: Wave[];
   attack: number;
   sustain: number;
   decay: number;
   /** Low-pass cutoff as a multiple of the note's frequency at the start. */
   brightness: number;
+  /** A low-pass fixed in Hz (start, end) instead of one that follows the note. */
+  cutoff?: [number, number];
+  /** Level against the other voices; 1 when unset. */
+  boost?: number;
+};
+
+/**
+ * The deep bass a listener may choose for the bass line (ADR-0086): the
+ * fundamental, a saw so that small speakers carry it, and the octave.
+ */
+export const DEEP_BASS: InstrumentVoice = {
+  family: 'bass',
+  waves: [
+    { type: 'sine', detune: 0, level: 1 },
+    { type: 'sawtooth', detune: 0, level: 0.45 },
+    { type: 'triangle', detune: 1200, level: 0.3 },
+  ],
+  attack: 0.008,
+  sustain: 0.5,
+  decay: 0.24,
+  brightness: 0,
+  cutoff: [1200, 350],
+  boost: 1.5,
 };
 
 const VOICES: Record<InstrumentFamily, Omit<InstrumentVoice, 'family'>> = {
@@ -192,7 +215,11 @@ export class WebAudioSynth implements Synth {
   private readonly master: GainNode;
   private active = new Set<{ oscs: OscillatorNode[]; gain: GainNode; start: number }>();
 
-  constructor(private readonly ctx: AudioContext) {
+  constructor(
+    private readonly ctx: AudioContext,
+    /** Whether the listener wants the deep bass; read at each note. */
+    private readonly deepBass: () => boolean = () => false,
+  ) {
     this.master = ctx.createGain();
     this.master.gain.value = 0.25;
     this.master.connect(ctx.destination);
@@ -204,16 +231,18 @@ export class WebAudioSynth implements Synth {
       return;
     }
     const { time, durationSec } = note;
-    const inst = instrumentVoice(note.program);
-    const peak = (note.velocity / 127) ** 1.5;
+    const inst = note.bass && this.deepBass() ? DEEP_BASS : instrumentVoice(note.program);
+    const peak = (note.velocity / 127) ** 1.5 * (inst.boost ?? 1);
     const { held, decayEnd, release, atRelease } = envelope(inst, time, durationSec, peak);
     const end = time + durationSec;
 
     const gain = this.ctx.createGain();
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(Math.min(8000, midiToHz(note.pitch) * inst.brightness), time);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(200, midiToHz(note.pitch) * 2), end);
+    const hz = midiToHz(note.pitch);
+    const [from, to] = inst.cutoff ?? [Math.min(8000, hz * inst.brightness), Math.max(200, hz * 2)];
+    filter.frequency.setValueAtTime(from, time);
+    filter.frequency.exponentialRampToValueAtTime(to, end);
 
     gain.gain.setValueAtTime(0, time);
     gain.gain.linearRampToValueAtTime(peak, time + inst.attack);

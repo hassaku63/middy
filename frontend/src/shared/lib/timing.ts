@@ -64,6 +64,8 @@ export type ScheduledNote = {
   channel: number;
   /** GM program of the source track: which instrument family to voice (BL-110). */
   program: number;
+  /** A note of the bass line, which may be voiced apart (ADR-0086). */
+  bass?: boolean;
   /** seconds from the start of the timeline */
   startSec: number;
   durationSec: number;
@@ -80,6 +82,7 @@ export function scheduleNotes(tl: Timeline): ScheduledNote[] {
         velocity: n.velocity,
         channel: track.channel,
         program: track.program,
+        ...(n.bass && { bass: true }),
         startSec: ticksToSeconds(n.start, tl.ppq, bpm),
         durationSec: ticksToSeconds(n.duration, tl.ppq, bpm),
       });
