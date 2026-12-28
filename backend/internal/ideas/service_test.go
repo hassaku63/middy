@@ -327,6 +327,34 @@ func TestPromptAsksForClaimsTheChordsBearOut(t *testing.T) {
 	}
 }
 
+// TestPromptListsTheSeventhsOfMinor (BL-383, #566): most retries were a
+// seventh of the wrong quality in minor. The list the prompt gives is the
+// engine's, and the labels it rules out are ones the engine refuses.
+func TestPromptListsTheSeventhsOfMinor(t *testing.T) {
+	key := music.Key{Tonic: music.A, Mode: music.Minor}
+	labels := []string{"i7", "iiø7", "IIImaj7", "iv7", "v7", "VImaj7", "VII7"}
+	var symbols []string
+	for i, label := range labels {
+		_, symbol, ok := chordOf(key, label)
+		if !ok {
+			t.Fatalf("A minor %s is not a chord", label)
+		}
+		if diatonic, err := key.Diatonic(i+1, true); err != nil || diatonic.String() != symbol {
+			t.Errorf("degree %d is %v (%v), the prompt says %s (%s)", i+1, diatonic, err, label, symbol)
+		}
+		symbols = append(symbols, symbol)
+	}
+	want := strings.Join(labels, "・") + "（A minor なら " + strings.Join(symbols, "・") + "）"
+	if !strings.Contains(SystemPrompt(), want) {
+		t.Errorf("prompt lacks %q", want)
+	}
+	for _, label := range []string{"VIImaj7", "VI7", "III7"} {
+		if _, err := music.CanonicalLabel(key, label); err == nil {
+			t.Errorf("the prompt rules out %s, but the engine takes it", label)
+		}
+	}
+}
+
 // TestPromptTellsTheSlashDegreeFromTheInversion (BL-188, #272): the slash
 // is the key's degree, not the chord's; the prompt's examples are what the
 // engine builds.
