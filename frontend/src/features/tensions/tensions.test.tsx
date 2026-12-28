@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Timeline } from '@/shared/api/client';
 import { TensionSelect } from './TensionSelect';
-import { tensionNote } from './tensionNote';
+import { tonesNote } from './tensionNote';
 import { useTensionChange } from './useTensionChange';
 
 const timeline: Timeline = {
@@ -19,21 +19,37 @@ const timeline: Timeline = {
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
 
-describe('tensionNote (#548)', () => {
+const restacked: Timeline = {
+  ...timeline,
+  stack: 'sevenths',
+  harmony: [{ ...timeline.harmony[0]!, written: 'I' }],
+};
+
+describe('tonesNote (#548, ADR-0080)', () => {
   it("says what was added in the engine's words", () => {
     const rhythm = { tensions: { id: '9' as const, explanation: '七の和音に 9 度を足した。' } };
-    expect(tensionNote('9', rhythm)).toBe('七の和音に 9 度を足した。');
+    expect(tonesNote('9', { ...timeline, rhythm })).toBe('七の和音に 9 度を足した。');
+    expect(tonesNote('9', { ...restacked, rhythm })).toBe(
+      '7 度の音を足して、七の和音（セブンスコード）にした。七の和音に 9 度を足した。',
+    );
   });
 
-  it('says so when no chord takes a tension, rather than look like a failure', () => {
-    expect(tensionNote('9-13', { tensions: { id: '9-13' } })).toMatch(/付くコードがありません/);
+  it('says so when no chord changes, rather than look like a failure', () => {
+    const none = { tensions: { id: '9-13' as const } };
+    expect(tonesNote('9-13', { ...timeline, rhythm: none })).toMatch(/付くコードがありません/);
+    expect(tonesNote('triads', timeline)).toMatch(/外せるコードがありません/);
+    expect(tonesNote('sevenths', timeline)).toMatch(/足せるコードがありません/);
   });
 
-  it("says none were added, or what the style's rule did", () => {
-    expect(tensionNote('none', { tensions: { id: 'none' } })).toMatch(/足さずに/);
+  it('says whether the seventh came or went', () => {
+    expect(tonesNote('triads', { ...restacked, stack: 'triads' })).toMatch(/外して、三和音で/);
+    expect(tonesNote('sevenths', restacked)).toMatch(/足して、七の和音/);
+  });
+
+  it("says what the style's rule did when the proposal is back", () => {
     const jazz = { style: { id: 'jazz', name: 'ジャズ', tensions: 'ジャズは 9 度を足す。' } };
-    expect(tensionNote(null, jazz)).toBe('ジャズは 9 度を足す。');
-    expect(tensionNote(null, undefined)).toMatch(/スタイルの決まり/);
+    expect(tonesNote(null, { ...timeline, rhythm: jazz })).toBe('ジャズは 9 度を足す。');
+    expect(tonesNote(null, timeline)).toMatch(/提案どおり/);
   });
 });
 
@@ -56,7 +72,11 @@ describe('useTensionChange (#548)', () => {
     expect(result.current.note).toBe('足した。');
     expect(result.current.busy).toBe(false);
     const sent = JSON.parse((fetch.mock.calls[0]?.[1] as RequestInit).body as string) as unknown;
-    expect(sent).toMatchObject({ tensions: '9', progression: [{ numeral: 'Imaj7', beats: 4 }] });
+    expect(sent).toMatchObject({
+      stack: 'sevenths',
+      tensions: '9',
+      progression: [{ numeral: 'Imaj7', beats: 4 }],
+    });
   });
 
   it('turns an API failure into the error state, and forgets it on clear', async () => {
@@ -64,10 +84,10 @@ describe('useTensionChange (#548)', () => {
     const { result } = renderHook(() => useTensionChange());
     let got: Timeline | null = timeline;
     await act(async () => {
-      got = await result.current.change(timeline, 'none');
+      got = await result.current.change(timeline, 'triads');
     });
     expect(got).toBeNull();
-    expect(result.current.error).toBe('テンションを変えられませんでした');
+    expect(result.current.error).toBe('構成音を変えられませんでした');
     expect(result.current.note).toBeNull();
     act(() => result.current.clear());
     expect(result.current.error).toBeNull();
@@ -75,7 +95,7 @@ describe('useTensionChange (#548)', () => {
 });
 
 describe('TensionSelect (#548)', () => {
-  it("shows the style's rule when the example asks for nothing, and hands a choice on", async () => {
+  it('shows おまかせ when the example plays what was proposed, and hands a choice on', async () => {
     const onChange = vi.fn();
     render(
       <TensionSelect
@@ -86,18 +106,22 @@ describe('TensionSelect (#548)', () => {
         onChange={onChange}
       />,
     );
-    const select = screen.getByLabelText('テンション');
+    const select = screen.getByLabelText('構成音');
     expect(select).toHaveValue('style');
+    await userEvent.selectOptions(select, '三和音');
+    expect(onChange).toHaveBeenLastCalledWith('triads');
+    await userEvent.selectOptions(select, 'セブンス');
+    expect(onChange).toHaveBeenLastCalledWith('sevenths');
     await userEvent.selectOptions(select, '9・13 度');
     expect(onChange).toHaveBeenLastCalledWith('9-13');
   });
 
-  it("shows what the example asks for, and hands the choice back to the style's rule", async () => {
+  it('shows the rung the example is on, and hands the proposal back', async () => {
     const onChange = vi.fn();
     render(
       <TensionSelect current="9" busy={false} error={null} note="足した。" onChange={onChange} />,
     );
-    const select = screen.getByLabelText('テンション');
+    const select = screen.getByLabelText('構成音');
     expect(select).toHaveValue('9');
     expect(screen.getByRole('status')).toHaveTextContent('足した。');
     await userEvent.selectOptions(select, 'おまかせ');
@@ -107,14 +131,14 @@ describe('TensionSelect (#548)', () => {
   it('waits while a change is on its way, and shows a failure', () => {
     render(
       <TensionSelect
-        current="none"
+        current="triads"
         busy
-        error="テンションを変えられませんでした"
+        error="構成音を変えられませんでした"
         note={null}
         onChange={vi.fn()}
       />,
     );
-    expect(screen.getByLabelText('テンション')).toBeDisabled();
+    expect(screen.getByLabelText('構成音')).toBeDisabled();
     expect(screen.getByRole('alert')).toHaveTextContent('変えられませんでした');
   });
 });

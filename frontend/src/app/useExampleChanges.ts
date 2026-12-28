@@ -3,7 +3,7 @@ import type { PatternsResponse, PitchClass, Timeline } from '@/shared/api/client
 import { useKeyChange } from '@/features/key-change/useKeyChange';
 import { useRegroove } from '@/features/regroove/useRegroove';
 import { useTensionChange } from '@/features/tensions/useTensionChange';
-import type { Tensions } from '@/shared/lib/rebuildRequest';
+import type { ChordTones } from '@/shared/lib/rebuildRequest';
 
 /**
  * The three changes to the open example that the engine makes without the
@@ -54,13 +54,13 @@ export function useExampleChanges(
     settle(timeline, at, await regroove.change(timeline, style), regroove.clear);
   };
 
-  /** null hands the tensions back to the style's rule. */
-  const changeTensions = async (tensions: Tensions | null) => {
+  /** null plays the chords as proposed, with the style's own tensions (ADR-0080). */
+  const changeTensions = async (tones: ChordTones | null) => {
     if (!timeline) return;
     keyChange.clear();
     regroove.clear();
     const at = opened.current;
-    settle(timeline, at, await tension.change(timeline, tensions), tension.clear);
+    settle(timeline, at, await tension.change(timeline, tones), tension.clear);
   };
 
   /** Forgets notes and errors about the previous example. */

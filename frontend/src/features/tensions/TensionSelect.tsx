@@ -1,22 +1,24 @@
-import type { Tensions } from '@/shared/lib/rebuildRequest';
+import type { ChordTones } from '@/shared/lib/rebuildRequest';
 import './TensionSelect.css';
 
 type Props = {
-  /** The tensions the open example asks for; undefined when the style's rule decides. */
-  current: Tensions | undefined;
+  /** The rung the open example is on; undefined when it plays what was proposed. */
+  current: ChordTones | undefined;
   busy: boolean;
   error: string | null;
   note: string | null;
-  /** null hands the choice back to the style's rule. */
-  onChange: (tensions: Tensions | null) => void;
+  /** null goes back to the chords as proposed and the style's own tensions. */
+  onChange: (tones: ChordTones | null) => void;
 };
 
 /** The style's rule, as a value of the select. */
 const BY_STYLE = 'style';
 
-const OPTIONS: { value: Tensions | typeof BY_STYLE; label: string }[] = [
+// One ladder, from few tones to many (ADR-0080).
+const OPTIONS: { value: ChordTones | typeof BY_STYLE; label: string }[] = [
   { value: BY_STYLE, label: 'おまかせ' },
-  { value: 'none', label: 'なし' },
+  { value: 'triads', label: '三和音' },
+  { value: 'sevenths', label: 'セブンス' },
   { value: '9', label: '9 度' },
   { value: '9-13', label: '9・13 度' },
 ];
@@ -30,7 +32,7 @@ export function TensionSelect({ current, busy, error, note, onChange }: Props) {
   return (
     <div className="tension-select">
       <label>
-        テンション
+        構成音
         <select
           value={current ?? BY_STYLE}
           disabled={busy}

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { Timeline } from '@/shared/api/client';
-import { grooveFor, rebuildRequest, regrooveRequest, tensionsRequest } from './rebuildRequest';
+import {
+  grooveFor,
+  rebuildRequest,
+  regrooveRequest,
+  tonesOf,
+  tonesRequest,
+} from './rebuildRequest';
 
 const base: Timeline = {
   ppq: 480,
@@ -84,7 +90,7 @@ describe('rebuildRequest', () => {
   });
 });
 
-describe('tensionsRequest (#548)', () => {
+describe('tonesRequest and tonesOf (#548, ADR-0080)', () => {
   const grooved: Timeline = {
     ...base,
     rhythm: {
@@ -93,19 +99,56 @@ describe('tensionsRequest (#548)', () => {
       tensions: { id: '9' },
     },
   };
+  // As triads: the V7 sounds as V and remembers what was proposed.
+  const triads: Timeline = {
+    ...base,
+    stack: 'triads',
+    harmony: [
+      base.harmony[0]!,
+      { ...base.harmony[1]!, chord: { root: 4, quality: 'maj' }, romanNumeral: 'V', written: 'V7' },
+    ],
+    rhythm: { tensions: { id: 'none' } },
+  };
 
-  it('changes only the tensions asked for', () => {
-    expect(tensionsRequest(grooved, '9-13')).toEqual({
-      ...rebuildRequest(grooved, 9),
-      tensions: '9-13',
+  it('asks for each rung as a stack and its tensions', () => {
+    const same = rebuildRequest(base, 9);
+    expect(tonesRequest(base, 'triads')).toEqual({ ...same, stack: 'triads', tensions: 'none' });
+    expect(tonesRequest(base, 'sevenths')).toEqual({
+      ...same,
+      stack: 'sevenths',
+      tensions: 'none',
     });
-    expect(tensionsRequest(base, 'none')).toEqual({ ...rebuildRequest(base, 9), tensions: 'none' });
+    expect(tonesRequest(base, '9')).toEqual({ ...same, stack: 'sevenths', tensions: '9' });
+    expect(tonesRequest(grooved, '9-13')).toMatchObject({ stack: 'sevenths', tensions: '9-13' });
   });
 
-  it("leaves the tensions to the style's rule again", () => {
-    const req = tensionsRequest(grooved, null);
-    expect(req).not.toHaveProperty('tensions');
-    expect(req).toMatchObject({ style: 'jazz', feel: 'swing' });
+  it('always starts from the progression as proposed', () => {
+    expect(tonesRequest(triads, 'sevenths').progression[1]).toEqual({ numeral: 'V7', beats: 2 });
+    const back = tonesRequest(triads, null);
+    expect(back).not.toHaveProperty('stack');
+    expect(back).not.toHaveProperty('tensions');
+    expect(back.progression[1]).toEqual({ numeral: 'V7', beats: 2 });
+    expect(tonesRequest(grooved, null)).toMatchObject({ style: 'jazz', feel: 'swing' });
+  });
+
+  it('keeps the stack across a key change, and drops it for another style', () => {
+    expect(rebuildRequest(triads, 0)).toMatchObject({ stack: 'triads', tensions: 'none' });
+    const groove = { meter: base.timeSignature, accompaniment: 'comping', feel: 'swing' as const };
+    const req = regrooveRequest(triads, 'jazz', groove);
+    expect(req).not.toHaveProperty('stack');
+    expect(req.progression[1]).toEqual({ numeral: 'V7', beats: 2 });
+  });
+
+  it('reads the rung back from a timeline', () => {
+    expect(tonesOf(base)).toBeUndefined();
+    expect(tonesOf(triads)).toBe('triads');
+    expect(tonesOf({ ...triads, stack: 'sevenths' })).toBe('sevenths');
+    expect(tonesOf({ ...triads, stack: 'sevenths', rhythm: { tensions: { id: '9-13' } } })).toBe(
+      '9-13',
+    );
+    // Kept before chords could be restacked: tensions only.
+    expect(tonesOf(grooved)).toBe('9');
+    expect(tonesOf({ ...base, rhythm: { tensions: { id: 'none' } } })).toBe('sevenths');
   });
 });
 
