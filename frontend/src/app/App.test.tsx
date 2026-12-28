@@ -159,12 +159,12 @@ describe('App docs/product/experience.md', () => {
     render(<App createEngine={fakeEngine} projectStore={store} />);
 
     // Keeping belongs to an open example (BL-060).
-    expect(screen.queryByRole('button', { name: 'とっておく' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '保存' })).not.toBeInTheDocument();
     await sendImage(user);
 
-    await user.click(screen.getByRole('button', { name: 'とっておく' }));
-    await user.click(await screen.findByText('とっておいた例（1）'));
-    const list = screen.getByRole('list', { name: 'とっておいた例の一覧' });
+    await user.click(screen.getByRole('button', { name: '保存' }));
+    await user.click(await screen.findByText('保存した例（1）'));
+    const list = screen.getByRole('list', { name: '保存した例の一覧' });
     const saved = await store.list();
     expect(saved).toHaveLength(1);
     expect(saved[0]?.source).toMatchObject({
@@ -176,10 +176,7 @@ describe('App docs/product/experience.md', () => {
     await user.click(within(list).getByRole('button', { name: '開く' }));
     // Opened from the list, it is the kept example: its star is filled.
     expect(resultHeading('窓辺の雨')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'とっておく' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(screen.getByRole('button', { name: '保存' })).toHaveAttribute('aria-pressed', 'true');
 
     // The card was kept with it, so the explanation opens with it (BL-299).
     expect(screen.getByLabelText('この例（AI の提案）')).toHaveTextContent('テスト用。');
@@ -242,7 +239,7 @@ describe('App docs/product/experience.md', () => {
 
     await user.type(screen.getByLabelText('イメージ'), '雨の日曜');
     await user.click(screen.getByRole('button', { name: '送る' }));
-    await user.click(await screen.findByText('とっておいた例（1）'));
+    await user.click(await screen.findByText('保存した例（1）'));
     await user.click(screen.getByRole('button', { name: '開く' }));
     expect(resultHeading('前の例')).toBeInTheDocument();
     // Kept before cards were stored: it opens, with no card to show.

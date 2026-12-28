@@ -148,7 +148,7 @@ describe('ChatPanel', () => {
     const card = screen.getByRole('article', { name: '窓辺の雨' });
     expect(within(card).getByText('伴奏: アルペジオ')).toBeInTheDocument();
     expect(within(card).getByText('ドラム: mystery')).toBeInTheDocument();
-    expect(within(card).getByText('ノリ: スウィング')).toBeInTheDocument();
+    expect(within(card).getByText('フィール: スウィング')).toBeInTheDocument();
     expect(within(card).getByText('拍子: 3/4')).toBeInTheDocument();
   });
 

@@ -40,8 +40,8 @@ export function RhythmNotes({ rhythm }: { rhythm: Rhythm }) {
           ) : null,
         )}
         {rhythm.feel && (
-          <section aria-label={`ノリ: ${rhythm.feel.name}`} className="explanation__part">
-            <h4 className="explanation__part-title">ノリ: {rhythm.feel.name}</h4>
+          <section aria-label={`フィール: ${rhythm.feel.name}`} className="explanation__part">
+            <h4 className="explanation__part-title">フィール: {rhythm.feel.name}</h4>
             <p className="explanation__text">{rhythm.feel.explanation}</p>
           </section>
         )}
@@ -55,7 +55,7 @@ function gistOf(rhythm: Rhythm): string {
   return [
     rhythm.accompaniment && `伴奏: ${rhythm.accompaniment.name}`,
     rhythm.drums && `ドラム: ${rhythm.drums.name}`,
-    rhythm.feel && `ノリ: ${rhythm.feel.name}`,
+    rhythm.feel && `フィール: ${rhythm.feel.name}`,
   ]
     .filter(Boolean)
     .join(' · ');

@@ -40,7 +40,7 @@ export function explanationLines(timeline: Timeline): string[] {
     ] as const) {
       if (part) lines.push(`${label}: ${part.name}。${part.description}${part.explanation}`);
     }
-    if (rhythm.feel) lines.push(`ノリ: ${rhythm.feel.name}。${rhythm.feel.explanation}`);
+    if (rhythm.feel) lines.push(`フィール: ${rhythm.feel.name}。${rhythm.feel.explanation}`);
   }
   return lines;
 }

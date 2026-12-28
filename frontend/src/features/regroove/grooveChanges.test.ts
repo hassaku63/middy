@@ -28,7 +28,7 @@ describe('grooveChanges (BL-087)', () => {
       feel: { id: 'swing', name: 'スウィング', explanation: '' },
     };
     expect(grooveChanges('ジャズ', celtic, jazz)).toBe(
-      'ジャズで鳴らし直しました。和声はそのままです。伴奏: リールの裏打ち → 4 ビートのコンピング、ノリ: ストレート → スウィング。',
+      'ジャズで鳴らし直しました。和声はそのままです。伴奏: リールの裏打ち → 4 ビートのコンピング、フィール: ストレート → スウィング。',
     );
   });
 
@@ -40,7 +40,7 @@ describe('grooveChanges (BL-087)', () => {
 
   it('says so when the groove is the same', () => {
     expect(grooveChanges('ケルト', celtic, celtic)).toContain(
-      '伴奏・ドラム・ノリ・楽器も前と同じです',
+      '伴奏・ドラム・フィール・楽器も前と同じです',
     );
   });
 

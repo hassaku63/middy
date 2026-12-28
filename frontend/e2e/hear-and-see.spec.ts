@@ -106,7 +106,7 @@ test('play the same example in another style: the harmony stays, the groove chan
   const note = result.getByRole('status').filter({ hasText: '鳴らし直しました' });
   await expect(note).toContainText('ジャズで鳴らし直しました。和声はそのままです。');
   await expect(note).toContainText('伴奏: アルペジオ → 4 ビートのコンピング');
-  await expect(note).toContainText('ノリ: ストレート → スウィング');
+  await expect(note).toContainText('フィール: ストレート → スウィング');
   await expect.poll(names).toEqual(before);
   await expect(result.getByLabel('リズム')).toContainText('スウィング');
 });

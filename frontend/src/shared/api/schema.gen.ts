@@ -148,7 +148,7 @@ export interface components {
       /** @description スタイルの id（`GET /patterns` の styles）。鍵盤を既定とする型の音色をスタイルの楽器にし、タイムラインに記録する（BL-110）。型がスタイルに合うかは検査しない */
       style?: string;
       /**
-       * @description スタイルの規則の代わりに頼む色付け（ADR-0037）。none は足さない、9 は七の和音と長三和音に 9 度、9-13 はさらに属七に 13 度。足す音はエンジンが決める。省略時はスタイルの規則
+       * @description スタイルの規則の代わりに頼む色付け（ADR-0037）。none は足さない、9 は七の和音と長三和音に 9 度、9-13 はさらにドミナントセブンスに 13 度。足す音はエンジンが決める。省略時はスタイルの規則
        * @enum {string}
        */
       tensions?: 'none' | '9' | '9-13';
@@ -156,7 +156,7 @@ export interface components {
       timeSignature?: components['schemas']['TimeSignature'];
     };
     /**
-     * @description ノリ。swing は裏拍を遅らせる（長・短の比はテンポから決まる。BL-084）。shuffle は 3 連符の 1 つ目と 3 つ目で弾く（長・短が 2:1 で、テンポによらない。ADR-0036）。swing-16 は 16 分の裏をわずかに遅らせる（長・短がおよそ 1.3:1、テンポによらない。ADR-0060）。伴奏かドラムがあるときに効く。6/8 と 12/8 では拍がすでに 3 つに分かれるので swing・shuffle・swing-16 は使えない。省略時は straight
+     * @description フィール。swing は裏拍を遅らせる（長・短の比はテンポから決まる。BL-084）。shuffle は 3 連符の 1 つ目と 3 つ目で弾く（長・短が 2:1 で、テンポによらない。ADR-0036）。swing-16 は 16 分の裏をわずかに遅らせる（長・短がおよそ 1.3:1、テンポによらない。ADR-0060）。伴奏かドラムがあるときに効く。6/8 と 12/8 では拍がすでに 3 つに分かれるので swing・shuffle・swing-16 は使えない。省略時は straight
      * @enum {string}
      */
     Feel: 'straight' | 'swing' | 'shuffle' | 'swing-16';
@@ -166,7 +166,7 @@ export interface components {
       feels: components['schemas']['FeelInfo'][];
       styles: components['schemas']['Style'][];
     };
-    /** @description スタイル（BL-082）。合う伴奏・ドラム・ノリの一覧を持つ。ブロックの和音とドラムなしはどのスタイルでも使える */
+    /** @description スタイル（BL-082）。合う伴奏・ドラム・フィールの一覧を持つ。ブロックの和音とドラムなしはどのスタイルでも使える */
     Style: {
       /** @example celtic */
       id: string;
@@ -182,9 +182,9 @@ export interface components {
       instrument?: string;
       /** @description スタイルの和音の色付け（BL-125、ADR-0012 の決定 4）。エンジンが足し、ローマ数字は 7 度まで */
       tensions?: {
-        /** @description 長七・短七・属七に 9 度 */
+        /** @description 長七・短七・ドミナントセブンスに 9 度 */
         ninths?: boolean;
-        /** @description 属七に 13 度 */
+        /** @description ドミナントセブンスに 13 度 */
         thirteenths?: boolean;
         /** @description 長三和音に 9 度 */
         add9?: boolean;
@@ -193,7 +193,7 @@ export interface components {
       /** @description 拍子ごとのこのスタイルのグルーヴ（BL-087）。例のスタイルを選び直すと、和声はそのままでこれで作り直す */
       grooves: components['schemas']['Groove'][];
     };
-    /** @description あるスタイルがある拍子で鳴らす型。そのスタイルの一覧のうち、その拍子で使える最初の伴奏・ドラム・ノリ（拍子のために書かれた伴奏を優先） */
+    /** @description あるスタイルがある拍子で鳴らす型。そのスタイルの一覧のうち、その拍子で使える最初の伴奏・ドラム・フィール（拍子のために書かれた伴奏を優先） */
     Groove: {
       meter: components['schemas']['TimeSignature'];
       /** @description その拍子の伴奏がなければ block */
@@ -309,7 +309,7 @@ export interface components {
        */
       meter?: '4/4' | '3/4' | '6/8' | '12/8';
       /**
-       * @description 候補の音楽のスタイル（BL-082、ADR-0012）。伴奏・ドラム・ノリはこのスタイルに合うものに限られる。以前の候補にはない
+       * @description 候補の音楽のスタイル（BL-082、ADR-0012）。伴奏・ドラム・フィールはこのスタイルに合うものに限られる。以前の候補にはない
        * @enum {string}
        */
       style?: 'pop' | 'ballad' | 'rock' | 'jazz' | 'bossa' | 'celtic' | 'lofi' | 'blues';
@@ -558,7 +558,7 @@ export interface components {
       /** @description スタイルが和音に足したテンションの説明（BL-125）。鳴ったときだけ */
       tensions?: string;
     };
-    /** @description ストレートでないときのノリの説明。決定論的に生成される */
+    /** @description ストレートでないときのフィールの説明。決定論的に生成される */
     RhythmFeel: {
       id: components['schemas']['Feel'];
       name: string;
