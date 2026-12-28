@@ -1,34 +1,31 @@
-package evals
+package ideas
 
 import (
-	"fmt"
 	"regexp"
 	"strings"
 
 	"github.com/hassaku63/middy/backend/internal/music"
 )
 
-// Chord names in a reason that the candidate never plays (#331, B, stage
-// one): the reason says "Eb7" where F7 sounds. Reported, not judged, and
-// only in the evaluation: the app does not use it. Like the claim checks
-// of ADR-0034, it reads only what is plainly a claim about this
-// progression and skips the rest; the independent reviewer covers what it
-// cannot read.
+// Chord names that are never played (ADR-0087): the text says "E7" where
+// A7 sounds. Like the other claim checks (ADR-0034), it reads only what is
+// plainly a claim about this progression and skips the rest; the
+// independent reviewer of the evaluation covers what it cannot read.
 
-// chordName matches a chord symbol: root, accidental, quality suffix and an
+// writtenChord matches a chord symbol: root, accidental, quality suffix and an
 // optional slash bass. The suffixes are tried longest first.
-var chordName = regexp.MustCompile(`([A-G])(♭|♯|b|#)?(maj7|maj9|mM7|M7|m7b5|m7♭5|ø7|ø|m6|m7|m9|m|°7|dim7|°|dim|aug|\+|7sus4|sus4|sus2|add9|69|6|7|9|11|13|5)?(?:/([A-G])(♭|♯|b|#)?)?`)
+var writtenChord = regexp.MustCompile(`([A-G])(♭|♯|b|#)?(maj7|maj9|mM7|M7|m7b5|m7♭5|ø7|ø|m6|m7|m9|m|°7|dim7|°|dim|aug|\+|7sus4|sus4|sus2|add9|69|6|7|9|11|13|5)?(?:/([A-G])(♭|♯|b|#)?)?`)
 
 // keyWord follows a key name ("A minor", "E♭ メジャー"), which is not a chord.
-var keyWord = regexp.MustCompile(`^\s*(major|minor|メジャー|マイナー|調|dorian|ドリアン|mixolydian|ミクソリディアン|phrygian|フリジアン)`)
+var keyWord = regexp.MustCompile(`^\s*(major|minor|メジャー|マイナー|調|キー|スケール|dorian|ドリアン|mixolydian|ミクソリディアン|phrygian|フリジアン)`)
 
 // runSep joins the names of a run, "Am–G–F–E" or "C → G".
 var runSep = regexp.MustCompile(`^\s*(–|—|-|→|⇒|・|、)\s*$`)
 
-// hedges mark a sentence that names a chord without claiming it sounds:
+// nameHedges mark a sentence that names a chord without claiming it sounds:
 // a contrast, a substitution, another song or a supposition; or one that
 // names notes, not chords (a bass line "A→G#→G").
-var hedges = []string{"ではなく", "でなく", "ではない", "代わり", "置き換え", "本来", "原曲", "なら", "例えば", "ベース", "ライン", "音階"}
+var nameHedges = []string{"平行調", "転調", "低音", "バス", "メロディ", "旋律", "ではなく", "でなく", "ではない", "代わり", "置き換え", "本来", "原曲", "なら", "例えば", "ベース", "ライン", "音階"}
 
 type nameMatch struct {
 	text        string
@@ -40,27 +37,25 @@ type nameMatch struct {
 	followedKey bool
 }
 
-// unplayedNames returns the chord names of the reason that no chord of the
+// unplayedNames returns the chord names of a sentence that no chord of the
 // harmony plays, once each, in the order they appear.
-func unplayedNames(reason string, harmony []music.HarmonyEvent) []string {
+func unplayedNames(sentence string, harmony []music.HarmonyEvent) []string {
+	if hedgedName(sentence) {
+		return nil
+	}
 	var out []string
 	seen := map[string]bool{}
-	for _, sentence := range strings.SplitAfter(reason, "。") {
-		if hedged(sentence) {
-			continue
-		}
-		for _, m := range claimedNames(sentence) {
-			if !seen[m.text] && !plays(harmony, m) {
-				seen[m.text] = true
-				out = append(out, m.text)
-			}
+	for _, m := range claimedNames(sentence) {
+		if !seen[m.text] && !plays(harmony, m) && !playsBoth(harmony, m) {
+			seen[m.text] = true
+			out = append(out, m.text)
 		}
 	}
 	return out
 }
 
-func hedged(sentence string) bool {
-	for _, h := range hedges {
+func hedgedName(sentence string) bool {
+	for _, h := range nameHedges {
 		if strings.Contains(sentence, h) {
 			return true
 		}
@@ -69,22 +64,23 @@ func hedged(sentence string) bool {
 }
 
 // claimedNames finds the chord names of a sentence that read as chords:
-// not inside an ASCII word ("BPM"), not a key name, and, for a bare
-// letter, only next to another name in a run.
+// not inside an ASCII word ("BPM"), not a key name, and, for a name with no
+// suffix ("E", or "C#", which is often a note: a leading tone), only next
+// to another name in a run.
 func claimedNames(sentence string) []nameMatch {
 	var all []nameMatch
-	for _, loc := range chordName.FindAllStringSubmatchIndex(sentence, -1) {
+	for _, loc := range writtenChord.FindAllStringSubmatchIndex(sentence, -1) {
 		start, end := loc[0], loc[1]
-		if start > 0 && isWordByte(sentence[start-1]) || end < len(sentence) && isWordByte(sentence[end]) {
+		if start > 0 && isAlnum(sentence[start-1]) || end < len(sentence) && isAlnum(sentence[end]) {
 			continue
 		}
 		m := nameMatch{text: sentence[start:end], start: start, end: end}
-		m.root = pitchOf(sentence[loc[2]:loc[3]], group(sentence, loc, 2))
+		m.root = namedRoot(sentence[loc[2]:loc[3]], group(sentence, loc, 2))
 		suffix := group(sentence, loc, 3)
 		m.class = qualityClass(suffix)
-		m.bare = suffix == "" && group(sentence, loc, 2) == "" && loc[8] < 0
+		m.bare = suffix == "" && loc[8] < 0
 		if loc[8] >= 0 {
-			b := pitchOf(sentence[loc[8]:loc[9]], group(sentence, loc, 5))
+			b := namedRoot(sentence[loc[8]:loc[9]], group(sentence, loc, 5))
 			m.bass = &b
 		}
 		m.followedKey = keyWord.MatchString(sentence[end:])
@@ -117,21 +113,6 @@ func group(s string, loc []int, n int) string {
 		return ""
 	}
 	return s[loc[2*n]:loc[2*n+1]]
-}
-
-func isWordByte(b byte) bool {
-	return b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z' || b >= '0' && b <= '9'
-}
-
-func pitchOf(letter, accidental string) music.PitchClass {
-	pc := map[string]int{"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[letter]
-	switch accidental {
-	case "♭", "b":
-		pc--
-	case "♯", "#":
-		pc++
-	}
-	return music.PitchClass((pc + 12) % 12)
 }
 
 // qualityClass groups a written suffix by the kind of chord it names, so
@@ -209,12 +190,14 @@ func plays(harmony []music.HarmonyEvent, m nameMatch) bool {
 	return false
 }
 
-// unplayedLine names the chords a candidate's reason claims and does not
-// play, with the chords it does play: "2: Eb7（鳴るのは Dmaj7 F7 Em7 A7）".
-func unplayedLine(i int, names []string, harmony []music.HarmonyEvent) string {
-	played := make([]string, 0, len(harmony))
-	for _, h := range harmony {
-		played = append(played, h.Symbol)
+// playsBoth reads "C/G" as two names when each is a chord that plays, as in
+// "V–V/V（C/G）".
+func playsBoth(harmony []music.HarmonyEvent, m nameMatch) bool {
+	if m.bass == nil {
+		return false
 	}
-	return fmt.Sprintf("%d: %s（鳴るのは %s）", i, strings.Join(names, "、"), strings.Join(played, " "))
+	first, second := m, m
+	first.bass, second.bass = nil, nil
+	second.root, second.class = *m.bass, "major"
+	return plays(harmony, first) && plays(harmony, second)
 }
