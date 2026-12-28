@@ -42,8 +42,8 @@ const FLOW: HarmonicFunction[] = ['T', 'S', 'D'];
  */
 const ROLE_GROUPS: { role: ModalRole; heading: string; name: string }[] = [
   { role: 'tonic', heading: '主和音', name: ROLE_NAME.tonic },
-  { role: 'characteristic', heading: '特性音を含む和音', name: ROLE_NAME.characteristic },
-  { role: 'other', heading: 'そのほか', name: 'そのほかの和音' },
+  { role: 'characteristic', heading: '特性音を含むコード', name: ROLE_NAME.characteristic },
+  { role: 'other', heading: 'そのほか', name: 'そのほかのコード' },
   { role: 'tritone', heading: '三全音', name: ROLE_NAME.tritone },
 ];
 
@@ -75,7 +75,7 @@ export function DegreeMap({
       <div
         className={`degree-map degree-map--flow degree-map--roles${pin}`}
         role="group"
-        aria-label="ダイアトニックコード（和音の役割）"
+        aria-label="ダイアトニックコード（コードの役割）"
       >
         {ROLE_GROUPS.map(({ role, heading, name }) => {
           const chords = degrees.filter((d) => d.role === role);

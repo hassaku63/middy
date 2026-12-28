@@ -90,7 +90,7 @@ func TestSlashBassExplanations(t *testing.T) {
 		{Key{C, Major}, []string{"I/5", "V", "I"}, 0, "5 度の G がベース（第 2 転回形）", ""},
 		{Key{C, Major}, []string{"I", "IV/1", "I"}, 1, "5 度の C がベース（第 2 転回形）", ""}, // the pedal six-four
 		{Key{C, Major}, []string{"I", "IV/1", "I"}, 1, "ペダルとしても働き", ""},
-		{Key{C, Major}, []string{"I", "ii/1", "I"}, 1, "この和音にない音で、隣の和音から同じベースが続くペダル", ""},
+		{Key{C, Major}, []string{"I", "ii/1", "I"}, 1, "このコードにない音で、隣のコードから同じベースが続くペダル", ""},
 		{Key{C, Major}, []string{"I", "I/7", "vi", "V"}, 1, "経過", "ベースが C → B → A → G と順に下がる"},
 		{Key{A, Minor}, []string{"i", "i/#7", "i/7", "i/#6"}, 2, "経過", "ライン・クリシェ"},
 	}

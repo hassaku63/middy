@@ -158,7 +158,7 @@ test('a waltz image gets a 3/4 example that stays in 3/4 when the key changes (B
   await expect(card).toContainText('伴奏: ワルツ');
   const overview = result.getByLabel('概要');
   await expect(overview).toContainText('3 拍子（3/4）で、1 拍目が強く 2・3 拍目が弱い');
-  await expect(overview).toContainText('4 個の和音で 4 小節');
+  await expect(overview).toContainText('4 個のコードで 4 小節');
   // The waltz accompaniment names three beats.
   await expect(result.getByLabel('リズム')).toContainText('拍の頭（1・2・3）');
   // F major to D major: the numerals and the meter stay.
@@ -178,14 +178,14 @@ test('a rocking lullaby gets a 6/8 example counted in two beats, kept when the k
   await expect(card).toContainText('56 BPM');
   const overview = result.getByLabel('概要');
   await expect(overview).toContainText('6/8 拍子で、付点 4 分の 2 拍に数え');
-  await expect(overview).toContainText('4 個の和音で 4 小節');
+  await expect(overview).toContainText('4 個のコードで 4 小節');
   // The rocking accompaniment names two beats, each divided in three.
   await expect(result.getByLabel('リズム')).toContainText('拍の頭（1・2）');
   // G major to D major: the meter and the chord lengths stay.
   await result.getByLabel('キー').selectOption('2');
   await expect(result.getByLabel('キー')).toHaveValue('2');
   await expect(overview).toContainText('6/8 拍子');
-  await expect(overview).toContainText('4 個の和音で 4 小節');
+  await expect(overview).toContainText('4 個のコードで 4 小節');
   await expect(overview).toContainText('D major');
 });
 
@@ -201,12 +201,12 @@ test('a Celtic reel holds its tonic chord for two bars, kept when the key change
   await expect(card).toContainText('長さ: 8・4・2・2 拍');
   await expect(card).toContainText('スタイル: ケルト'); // BL-119
   const overview = result.getByLabel('概要');
-  await expect(overview).toContainText('4 個の和音で 4 小節');
+  await expect(overview).toContainText('4 個のコードで 4 小節');
   // D dorian to E dorian: the numerals and each chord's length stay.
   await result.getByLabel('キー').selectOption('4');
   await expect(result.getByLabel('キー')).toHaveValue('4');
   await expect(overview).toContainText('E dorian');
-  await expect(overview).toContainText('4 個の和音で 4 小節');
+  await expect(overview).toContainText('4 個のコードで 4 小節');
 });
 
 test('a graduation song walks its bass down with slash chords, kept when the key changes (BL-116)', async ({

@@ -20,9 +20,9 @@ export function LeadNotes({ harmony, current }: Props) {
   if (!harmony.some((h) => h.lead)) return null;
   return (
     <section className="explanation__leads" aria-label="ボイスリーディング">
-      <Fold title={<h3>ボイスリーディング</h3>} gist="前の和音から残る音と、動く音">
+      <Fold title={<h3>ボイスリーディング</h3>} gist="前のコードから残る音と、動く音">
         <p className="explanation__text">
-          ボイスリーディング（声部進行）は、和音が替わるときの、それぞれの音の動き。ここでは、和音の音を前の和音からいちばん動きの少ない並びにして見る。アルペジオのように
+          ボイスリーディング（声部進行）は、コードが替わるときの、それぞれの音の動き。ここでは、コードの音を前のコードからいちばん動きの少ない並びにして見る。アルペジオのように
           1 音ずつ弾くパターンでは、鳴る高さが違うことがある。
         </p>
         <LeadGraph harmony={harmony} current={current} />

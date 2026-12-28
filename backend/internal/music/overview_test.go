@@ -40,7 +40,7 @@ func TestOverviewExplainsTheModeAndTheFlow(t *testing.T) {
 		{"dorian names the chord with the characteristic tone and its minor twin",
 			Key{D, Dorian}, 4, []string{"i", "IV", "i", "VII"},
 			[]string{"D dorian（ドリアン）", "この例では IV（G）が特性音 B を含む", "短調なら、ここは iv（Gm）になる"},
-			[]string{"4 個の和音で 4 小節", "最後は VII（C）で、主和音に戻らずに終わる", "繰り返すと、最後の VII から頭の i へ、導音を使わずに戻る"}},
+			[]string{"4 個のコードで 4 小節", "最後は VII（C）で、主和音に戻らずに終わる", "繰り返すと、最後の VII から頭の i へ、導音を使わずに戻る"}},
 		{"dorian without the characteristic tone sounds like minor",
 			Key{D, Dorian}, 4, []string{"i", "v", "i"},
 			[]string{"特性音（B）を含まないので、響きは短調とほとんど変わらない"},
@@ -60,7 +60,7 @@ func TestOverviewExplainsTheModeAndTheFlow(t *testing.T) {
 		{"minor names the harmonic-minor dominant",
 			Key{E, Minor}, 2, []string{"i", "iv", "VII", "III", "VI", "iiø7", "V7", "i"},
 			[]string{"E minor（短調）", "V7（B7）は和声的短音階の形"},
-			[]string{"8 個の和音で 4 小節", "最後は V7 から i への正格終止で閉じる"}},
+			[]string{"8 個のコードで 4 小節", "最後は V7 から i への正格終止で閉じる"}},
 		{"a plain major loop says how it turns around",
 			Key{C, Major}, 4, []string{"I", "V", "vi", "IV"},
 			nil, []string{"主和音から始まり", "繰り返すと、最後の IV から頭の I へ柔らかく戻り、ひと回りが閉じる"}},
@@ -94,7 +94,7 @@ func TestOverviewExplainsTheModeAndTheFlow(t *testing.T) {
 
 func TestOverviewOfASingleChordAndOfNothing(t *testing.T) {
 	o := analysed(t, Key{C, Major}, 4, "I").Overview
-	if o.Flow != "1 個の和音で 1 小節。" {
+	if o.Flow != "1 個のコードで 1 小節。" {
 		t.Errorf("flow = %q", o.Flow)
 	}
 	empty, err := Analyze(NewTimeline(Key{C, Major}, 100))
@@ -124,7 +124,7 @@ func TestOverviewNamesTheMeterAndCountsItsBars(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"3 拍子（3/4）で、1 拍目が強く 2・3 拍目が弱い", "4 個の和音で 4 小節"} {
+	for _, want := range []string{"3 拍子（3/4）で、1 拍目が強く 2・3 拍目が弱い", "4 個のコードで 4 小節"} {
 		if !strings.Contains(tl.Overview.Flow, want) {
 			t.Errorf("flow lacks %q: %s", want, tl.Overview.Flow)
 		}
@@ -156,7 +156,7 @@ func TestSixEightCountsTwoDottedQuarterBeats(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"付点 4 分の 2 拍", "4 個の和音で 3 小節"} {
+	for _, want := range []string{"付点 4 分の 2 拍", "4 個のコードで 3 小節"} {
 		if !strings.Contains(tl.Overview.Flow, want) {
 			t.Errorf("flow lacks %q: %s", want, tl.Overview.Flow)
 		}
@@ -188,7 +188,7 @@ func TestTwelveEightCountsFourDottedQuarterBeats(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"付点 4 分の 4 拍", "4 個の和音で 3 小節"} {
+	for _, want := range []string{"付点 4 分の 4 拍", "4 個のコードで 3 小節"} {
 		if !strings.Contains(tl.Overview.Flow, want) {
 			t.Errorf("flow lacks %q: %s", want, tl.Overview.Flow)
 		}

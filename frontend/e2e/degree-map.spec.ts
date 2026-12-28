@@ -15,7 +15,7 @@ test.describe('degree map on a phone', () => {
   }) => {
     await page.goto('/');
     const { result } = await openExample(page, 'アイルランドのパブのケルト音楽', '緑の丘のリール');
-    const map = result.getByRole('group', { name: 'ダイアトニックコード（和音の役割）' });
+    const map = result.getByRole('group', { name: 'ダイアトニックコード（コードの役割）' });
     await expect(map.getByRole('listitem')).toHaveText([
       'iDm',
       'iiEm',
@@ -26,14 +26,17 @@ test.describe('degree map on a phone', () => {
       'vi°Bdim',
     ]);
     await expect(
-      map.getByRole('list', { name: '特性音を含む和音' }).getByRole('listitem'),
+      map.getByRole('list', { name: '特性音を含むコード' }).getByRole('listitem'),
     ).toHaveText(['iiEm', 'IVG']);
     await result
       .getByRole('listbox', { name: 'コード' })
       .getByRole('option', { name: 'IV G' })
       .click();
     await expect(map.locator('[aria-current="true"]')).toHaveText('IVG');
-    await expect(result.getByText('IV G 特性音を含む和音')).toHaveAttribute('aria-live', 'polite');
+    await expect(result.getByText('IV G 特性音を含むコード')).toHaveAttribute(
+      'aria-live',
+      'polite',
+    );
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       390,
     );

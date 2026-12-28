@@ -22,7 +22,7 @@ func TestReviewOfTheNightsTexts(t *testing.T) {
 
 	// A minor i/5 before the harmonic V7: named i and V7.
 	minor := analysed(t, Key{A, Minor}, 4, "iv", "i/5", "V7", "i").Harmony[1].Analysis
-	if minor.Function != Dominant || !strings.Contains(minor.Explanation, "次の V7 を飾る和音（終止の四六。V の前に置く、i の第 2 転回形）") {
+	if minor.Function != Dominant || !strings.Contains(minor.Explanation, "次の V7 を飾るコード（終止の四六。V の前に置く、i の第 2 転回形）") {
 		t.Errorf("A minor i/5 – V7:\n%+v", minor)
 	}
 	// Before minor's v and in a mode: a six-four only, no dominant.
@@ -42,7 +42,7 @@ func TestReviewOfTheNightsTexts(t *testing.T) {
 	// A minor V7/V – i/5 – V7: it goes to V (E), not the scale's v.
 	applied := analysed(t, Key{A, Minor}, 4, "i", "V7/V", "i/5", "V7", "i").Harmony[1].Analysis.Explanation
 	if strings.Contains(applied, "v（Em）") || !strings.Contains(applied, "V（E）へ向かう") ||
-		!strings.Contains(applied, "次の i/5（V を飾る和音）を経て、V へ解決する") {
+		!strings.Contains(applied, "次の i/5（V を飾るコード）を経て、V へ解決する") {
 		t.Errorf("A minor V7/V – i/5 – V7:\n%s", applied)
 	}
 }

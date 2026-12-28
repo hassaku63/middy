@@ -42,7 +42,7 @@ func TestTonicSubstitutesAndWeakDominants(t *testing.T) {
 		{"I is the centre", Key{C, Major}, []string{"I", "vi", "IV", "V", "I"}, 0,
 			[]string{"トニック（T）。調の中心になる主和音で、落ち着いて聞こえる。"}, nil},
 		{"vi stands in for I", Key{C, Major}, []string{"I", "vi", "IV", "V", "I"}, 1,
-			[]string{"トニック（T）の代理コード。I と 2 つの音を共有するので代わりに置ける和音で"}, []string{"調の中心"}},
+			[]string{"トニック（T）の代理コード。I と 2 つの音を共有するので代わりに置けるコードで"}, []string{"調の中心"}},
 		{"iii stands in for I", Key{C, Major}, []string{"I", "iii", "IV", "I"}, 1,
 			[]string{"トニック（T）の代理コード"}, []string{"調の中心"}},
 		{"minor VI stands in for i", Key{A, Minor}, []string{"i", "VI", "iv", "i"}, 1,

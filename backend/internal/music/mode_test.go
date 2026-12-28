@@ -127,18 +127,18 @@ func TestModalExplanationsDoNotSpeakOfFunctions(t *testing.T) {
 	}{
 		{Key{D, Dorian}, []string{"i", "IV", "i", "VII"}, []string{
 			"i（Dm）はドリアンの主和音。調の中心で、落ち着いて聞こえる。",
-			"IV（G）はドリアンの 4 度の和音。 この和音はドリアンの特性音（モードの響きを決める音。主音から長 6 度の B）を含む。",
+			"IV（G）はドリアンの 4 度のコード。 このコードはドリアンの特性音（モードの響きを決める音。主音から長 6 度の B）を含む。",
 			"",
-			"VII（C）はドリアンの 7 度の和音。",
+			"VII（C）はドリアンの 7 度のコード。",
 		}},
 		{Key{E, Phrygian}, []string{"i", "II", "i"}, []string{
 			"",
-			"II（F）はフリジアンの 2 度の和音。",
+			"II（F）はフリジアンの 2 度のコード。",
 			"",
 		}},
 		{Key{G, Mixolydian}, []string{"I", "v", "I"}, []string{
 			"",
-			"v（Dm）はミクソリディアンの 5 度の和音。",
+			"v（Dm）はミクソリディアンの 5 度のコード。",
 			"",
 		}},
 	}

@@ -12,7 +12,7 @@ func TestAppliedAndSubtonicFollowTheNextChord(t *testing.T) {
 	// V/V – I6/4 – V: the six-four delays the V; nothing is dodged.
 	six := analysed(t, Key{C, Major}, 4, "ii", "V7/V", "I/5", "V7")
 	if e := six.Harmony[1].Analysis.Explanation; strings.Contains(e, "かわす") ||
-		!strings.Contains(e, "次の I/5（V を飾る和音）を経て、V へ解決する") {
+		!strings.Contains(e, "次の I/5（V を飾るコード）を経て、V へ解決する") {
 		t.Errorf("V7/V – I/5 – V7:\n%s", e)
 	}
 	if e := analysed(t, Key{C, Major}, 4, "I", "V7/V", "vi", "I").Harmony[1].Analysis.Explanation; !strings.Contains(e, "引き寄せをかわす") {

@@ -9,5 +9,5 @@ import type { Tensions } from '@/shared/lib/rebuildRequest';
 export function tensionNote(asked: Tensions | null, rhythm: Timeline['rhythm']): string {
   if (asked === null) return rhythm?.style?.tensions ?? 'スタイルの決まりどおりに鳴らしています。';
   if (asked === 'none') return 'テンションを足さずに鳴らしています。';
-  return rhythm?.tensions?.explanation ?? 'この例には、テンションが付く和音がありません。';
+  return rhythm?.tensions?.explanation ?? 'この例には、テンションが付くコードがありません。';
 }

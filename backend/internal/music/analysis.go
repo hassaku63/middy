@@ -134,9 +134,9 @@ func isTonicSixFour(hs []HarmonyEvent, ps []placed, i int) bool {
 }
 
 const (
-	cadentialSixFourSentence = "ここでは次の %s を飾る和音（終止の四六。V の前に置く、%s の第 2 転回形）。主和音の音でできていても、働きは %s の側（ドミナント）にあり、区切りにはならない。"
+	cadentialSixFourSentence = "ここでは次の %s を飾るコード（終止の四六。V の前に置く、%s の第 2 転回形）。主和音の音でできていても、働きは %s の側（ドミナント）にあり、区切りにはならない。"
 	// imperfectAuthenticText: V – I with either chord inverted.
-	imperfectAuthenticText = "直前の %s から %s へ解決する正格終止。ただし、どちらかの和音のベースが根音でないので、基本形どうしより区切りは弱い。"
+	imperfectAuthenticText = "直前の %s から %s へ解決する正格終止。ただし、どちらかのコードのベースが根音でないので、基本形どうしより区切りは弱い。"
 )
 
 // cadentialSixFourText says what the cadential six-four does.
@@ -364,13 +364,13 @@ func bluesText(k Key, p placed, following placed) string {
 	}
 	if p.degree == 4 {
 		seventh := k.spellDegree(3, -1) // the seventh of IV is the key's lowered third
-		return fmt.Sprintf(" ブルースのドミナントセブンス（V7 と同じ形の和音）。IV に %s を重ねたドミナントセブンスで、%s は調の ♭3（音階の第 3 音を半音下げた音、ブルー・ノート）にあたる。どこかへ解決する和音ではなく、サブドミナントのまま鳴る。", seventh, seventh)
+		return fmt.Sprintf(" ブルースのドミナントセブンス（V7 と同じ形のコード）。IV に %s を重ねたドミナントセブンスで、%s は調の ♭3（音階の第 3 音を半音下げた音、ブルー・ノート）にあたる。どこかへ解決するコードではなく、サブドミナントのまま鳴る。", seventh, seventh)
 	}
 	seventh := k.spellDegree(7, -1)
 	if following.degree == 4 && following.applied == 0 && !following.borrowed {
-		return fmt.Sprintf(" ブルースのドミナントセブンス（V7 と同じ形の和音）。主和音に %s（♭7）を重ねたドミナントセブンスで、機能はトニックのまま。次が IV なので、%s が IV の 3 度の %s へ半音で下り、同じ音の V7/IV のように IV を引き寄せて聞こえる。", seventh, seventh, k.spellDegree(6, 0))
+		return fmt.Sprintf(" ブルースのドミナントセブンス（V7 と同じ形のコード）。主和音に %s（♭7）を重ねたドミナントセブンスで、機能はトニックのまま。次が IV なので、%s が IV の 3 度の %s へ半音で下り、同じ音の V7/IV のように IV を引き寄せて聞こえる。", seventh, seventh, k.spellDegree(6, 0))
 	}
-	return fmt.Sprintf(" ブルースのドミナントセブンス（V7 と同じ形の和音）。主和音に %s（♭7）を重ねたドミナントセブンスで、解決を求めずトニックのまま鳴る。V7/IV と同じ音だが、IV へ向かう働きではない。", seventh)
+	return fmt.Sprintf(" ブルースのドミナントセブンス（V7 と同じ形のコード）。主和音に %s（♭7）を重ねたドミナントセブンスで、解決を求めずトニックのまま鳴る。V7/IV と同じ音だが、IV へ向かう働きではない。", seventh)
 }
 
 // hasLeadingTone reports a V that carries the leading tone, the major
@@ -554,14 +554,14 @@ var cadenceText = map[Cadence]string{
 // characteristicText explains why a chord carrying the mode's
 // characteristic tone sounds the way it does. %s is the tone's name.
 var characteristicText = map[Mode]string{
-	Dorian:     "この和音はドリアンの特性音（モードの響きを決める音。主音から長 6 度の %s）を含む。短調に似た響きの中で明るく聞こえる理由。",
-	Mixolydian: "この和音はミクソリディアンの特性音（モードの響きを決める音。主音から短 7 度の %s）を含む。導音がないので、長調より開放的に聞こえる理由。",
-	Phrygian:   "この和音はフリジアンの特性音（モードの響きを決める音。主音から短 2 度の %s）を含む。主音のすぐ上に半音があるので、短調よりさらに暗く、張りつめて聞こえる理由。",
+	Dorian:     "このコードはドリアンの特性音（モードの響きを決める音。主音から長 6 度の %s）を含む。短調に似た響きの中で明るく聞こえる理由。",
+	Mixolydian: "このコードはミクソリディアンの特性音（モードの響きを決める音。主音から短 7 度の %s）を含む。導音がないので、長調より開放的に聞こえる理由。",
+	Phrygian:   "このコードはフリジアンの特性音（モードの響きを決める音。主音から短 2 度の %s）を含む。主音のすぐ上に半音があるので、短調よりさらに暗く、張りつめて聞こえる理由。",
 }
 
 // phrygianSecondText is said of phrygian's major chord on the second
 // degree (BL-134), the chord that marks the mode most strongly.
-const phrygianSecondText = "主音の半音上の長三和音（♭II）は、フリジアンをいちばん強く印象づける和音。ここから主和音へ根音が半音で下りる動きは、フリジアンらしい終わり方（フラメンコなどでよく使う）。古典の和声で「フリギア終止」（フリギアはフリジアンの別の読み方）と呼ぶのは短調の iv の第 1 転回形 → V の半終止で、これとは別のもの。"
+const phrygianSecondText = "主音の半音上の長三和音（♭II）は、フリジアンをいちばん強く印象づけるコード。ここから主和音へ根音が半音で下りる動きは、フリジアンらしい終わり方（フラメンコなどでよく使う）。古典の和声で「フリギア終止」（フリギアはフリジアンの別の読み方）と呼ぶのは短調の iv の第 1 転回形 → V の半終止で、これとは別のもの。"
 
 // isPhrygianSecond reports the major triad (or its seventh) on phrygian's
 // second degree.
@@ -609,16 +609,16 @@ func symbolOf(key Key, h HarmonyEvent) string {
 const (
 	modalTonicText = "%sの主和音。調の中心で、落ち着いて聞こえる。"
 	// tonicSubstituteText: iii and vi in major, III and VI in minor.
-	tonicSubstituteText = "トニック（T）の代理コード。%s と 2 つの音を共有するので代わりに置ける和音で、%s ほどは落ち着かず、響きの色を変える。"
+	tonicSubstituteText = "トニック（T）の代理コード。%s と 2 つの音を共有するので代わりに置けるコードで、%s ほどは落ち着かず、響きの色を変える。"
 	// borrowedTonicText: major's ♭III, a tonic of the parallel minor.
 	borrowedTonicText = "同主短調ではトニック（T）の代理コード（短調の i と 2 つの音を共有する）。"
 	// The same for a power or sus chord, which shares fewer notes: the
 	// degree is the tonic's kin, the count is the triad's (#378).
-	openTonicSubstituteText = "トニック（T）の代理コードの度数。三和音なら %s と 2 つの音を共有するので代わりに置ける和音で、%s ほどは落ち着かず、響きの色を変える。"
+	openTonicSubstituteText = "トニック（T）の代理コードの度数。三和音なら %s と 2 つの音を共有するので代わりに置けるコードで、%s ほどは落ち着かず、響きの色を変える。"
 	openBorrowedTonicText   = "同主短調ではトニック（T）の代理コードの度数（三和音なら短調の i と 2 つの音を共有する）。"
 	// naturalMinorDominantText: minor's v has no leading tone (#371).
 	naturalMinorDominantText = "ただし導音（主音の半音下の音）を持たないので、V（長三和音）ほど強くは i へ引き寄せない。"
-	modalDegreeText          = "%sの %d 度の和音。"
+	modalDegreeText          = "%sの %d 度のコード。"
 )
 
 // openingText is the first sentence of a chord's explanation: its
@@ -739,10 +739,10 @@ const (
 	// %s（%s）: the substitute; %s（%s）: the target; %s（%s）: the dominant it replaces; %s: the target.
 	substituteText  = "%s（%s）は、%s（%s）へ向かう裏コード（トライトーン代理）。%s（%s）の代わりに、根音が三全音（トライトーン。全音 3 つ分の音程）離れたドミナントセブンスを置いている。同じ三全音（3 度と 7 度）を持つので同じように引き寄せ、根音は半音上から %s の根音へ降りる。"
 	leadingText     = "%s（%s）は、%s（%s）の導音の上に積んだ減七。根音が %s の根音へ半音で上がり、そこへ引き寄せる。"
-	passingSentence = "前の和音から根音が半音ずつ上がる、経過の減七（パッシング・ディミニッシュ）。" //nolint:gosec // G101 reads "passing" as a password; this is explanation text
+	passingSentence = "前のコードから根音が半音ずつ上がる、経過の減七（パッシング・ディミニッシュ）。" //nolint:gosec // G101 reads "passing" as a password; this is explanation text
 	resolvesText    = "次の %s へ解決する。"
 	deflectedText   = "ここでは %s へは進まず、引き寄せをかわす。"
-	viaSixFourText  = "次の %s（V を飾る和音）を経て、%s へ解決する。"
+	viaSixFourText  = "次の %s（V を飾るコード）を経て、%s へ解決する。"
 )
 
 func explainApplied(k Key, hs []HarmonyEvent, ps []placed, i int) string {
@@ -814,9 +814,9 @@ func passingText(hs []HarmonyEvent, i int, p placed) string {
 
 const (
 	susText        = " 3 度の代わりに 4 度を鳴らす掛留（sus4）。長調とも短調とも決まらない、宙に浮いた響きになる。"
-	susResolveText = "次の和音で 4 度が 3 度へ下がって解決する。"
+	susResolveText = "次のコードで 4 度が 3 度へ下がって解決する。"
 	sus2Text       = " 3 度の代わりに 2 度を鳴らす（sus2）。長調とも短調とも決まらない、澄んで開いた響きになる。"
-	sus2ThirdText  = "次の和音で 2 度が 3 度へ上がり、長調か短調かが定まる。"
+	sus2ThirdText  = "次のコードで 2 度が 3 度へ上がり、長調か短調かが定まる。"
 	powerText      = " 3 度を抜き、根音と 5 度だけを鳴らすパワーコード。長調か短調かを決める 3 度がないので、開いた力強い響きになる（ロックのギターに多い）。"
 )
 
