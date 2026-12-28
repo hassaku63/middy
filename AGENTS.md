@@ -50,6 +50,7 @@
 | `backend/internal/ideas` | S2 のユースケース（会話 → LLM → intent → music） | システムプロンプトは `prompt.go` の `SystemPrompt()`（固定文 + パターンカタログ）。変更したら、`docs/dev/workflow.md` の 4.1 の表のラベルで実 API の評価を走らせる（ADR-0018、ADR-0038） |
 | `backend/internal/llm` | LLM 境界。`Client` interface、`fake`、`anthropic` アダプタ | プロバイダ依存はサブパッケージに閉じる |
 | `backend/internal/fixtures` | フロント照合用の正準 JSON の生成 | 表記を変えたら `make fixtures` を実行してコミット |
+| `backend/internal/wording`、`backend/cmd/wording` | PR で増えた画面の文を、用語の方針に照らして別のモデルに査読させる（ADR-0083） | 指摘は報告だけ。合否に使わない |
 | `frontend/src/app` | アプリシェル・ルーティング | |
 | `frontend/src/features/<name>` | 機能ごとの縦スライス（UI + hooks + 状態） | 機能間で直接 import しない。共有は `shared` へ（ESLint で強制）。`*.tsx` は API 呼び出しや `fetch` / `AudioContext` 等の副作用を持たず、hook に置く（ESLint で強制） |
 | `frontend/src/shared` | API クライアント、共通 UI、ユーティリティ | |
