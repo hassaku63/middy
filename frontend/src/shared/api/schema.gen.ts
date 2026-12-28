@@ -148,7 +148,7 @@ export interface components {
       /** @description スタイルの id（`GET /patterns` の styles）。鍵盤を既定とする型の音色をスタイルの楽器にし、タイムラインに記録する（BL-110）。型がスタイルに合うかは検査しない */
       style?: string;
       /**
-       * @description スタイルの規則の代わりに頼む色付け（ADR-0037）。none は足さない、9 は七の和音と長三和音に 9 度、9-13 はさらにドミナントセブンスに 13 度。足す音はエンジンが決める。省略時はスタイルの規則
+       * @description スタイルの規則の代わりに頼むテンション（ADR-0037）。none は足さない、9 は七の和音と長三和音に 9 度、9-13 はさらにドミナントセブンスに 13 度。足す音はエンジンが決める。省略時はスタイルの規則
        * @enum {string}
        */
       tensions?: 'none' | '9' | '9-13';
@@ -181,7 +181,7 @@ export interface components {
       program?: number;
       /** @description その楽器の名前 */
       instrument?: string;
-      /** @description スタイルのコードの色付け（BL-125、ADR-0012 の決定 4）。エンジンが足し、ローマ数字は 7 度まで */
+      /** @description スタイルのコードのテンション（BL-125、ADR-0012 の決定 4）。エンジンが足し、ローマ数字は 7 度まで */
       tensions?: {
         /** @description 長七・短七・ドミナントセブンスに 9 度 */
         ninths?: boolean;
@@ -320,7 +320,7 @@ export interface components {
        */
       style?: 'pop' | 'ballad' | 'rock' | 'jazz' | 'bossa' | 'celtic' | 'lofi' | 'blues';
       /**
-       * @description 候補がスタイルの規則の代わりに頼んだ色付け（ADR-0037）。`timeline.rhythm.tensions` に記録される。省略時はスタイルの規則
+       * @description 候補がスタイルの規則の代わりに頼んだテンション（ADR-0037）。`timeline.rhythm.tensions` に記録される。省略時はスタイルの規則
        * @enum {string}
        */
       tensions?: 'none' | '9' | '9-13';
@@ -534,7 +534,7 @@ export interface components {
       drumGrid?: components['schemas']['DrumGrid'];
       tensions?: components['schemas']['RhythmTensions'];
     };
-    /** @description 候補が頼んだ色付け（ADR-0037）。調を変えて作り直すときに送り返す */
+    /** @description 候補が頼んだテンション（ADR-0037）。調を変えて作り直すときに送り返す */
     RhythmTensions: {
       /** @enum {string} */
       id: 'none' | '9' | '9-13';

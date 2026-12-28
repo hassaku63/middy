@@ -285,7 +285,7 @@ func TestImagineRendersSixEight(t *testing.T) {
 		}
 	}
 	p := SystemPrompt()
-	for _, want := range []string{"6/8 で使える伴奏の型", "- rocking-6:", "- jig:", "付点 4 分"} {
+	for _, want := range []string{"6/8 で使える伴奏のパターン", "- rocking-6:", "- jig:", "付点 4 分"} {
 		if !strings.Contains(p, want) {
 			t.Errorf("prompt lacks %q", want)
 		}
@@ -314,7 +314,7 @@ func TestReasonSpeaksOnlyOfWhatSounds(t *testing.T) {
 // reads, spelled as the prompt says.
 func TestPromptAsksForClaimsTheChordsBearOut(t *testing.T) {
 	p := SystemPrompt()
-	for _, want := range []string{"この候補の和音の並びで確かめられることだけ", "すぐ次に来るときだけ", "その呼び名を決めている和音の並びを含むときだけ", "実際の差のとおりに"} {
+	for _, want := range []string{"この候補のコードの並びで確かめられることだけ", "すぐ次に来るときだけ", "その呼び名を決めているコードの並びを含むときだけ", "実際の差のとおりに"} {
 		if !strings.Contains(p, want) {
 			t.Errorf("prompt lacks %q", want)
 		}
