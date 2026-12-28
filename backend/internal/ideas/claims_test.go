@@ -162,6 +162,22 @@ func TestClaimsStillContradictedAfterTheRetryAreDropped(t *testing.T) {
 	}
 }
 
+// A retry that comes back unusable does not take the first answer's music
+// away: only its contradicted sentences go (ADR-0087).
+func TestAnUnusableRetryFallsBackToTheFirstAnswer(t *testing.T) {
+	text := marusa(t, "都会的な進行ですね。", "丸サ進行の形です。最後の subV7/vi が vi7 へ滑り込みます。")
+	res, err := New(fake.New(llm.Response{Text: text}, llm.Response{Text: "{}"})).Imagine(context.Background(), []Message{user("x")})
+	if err != nil {
+		t.Fatalf("Imagine: %v", err)
+	}
+	if got := res.Candidates[0].Reason; got != "丸サ進行の形です。" {
+		t.Errorf("reason = %q", got)
+	}
+	if !strings.Contains(res.Retry, "the retry failed") {
+		t.Errorf("retry = %q", res.Retry)
+	}
+}
+
 func TestLabelsInSkipsWordsAndKeepsNumerals(t *testing.T) {
 	var got []string
 	for _, m := range labelsIn("Vm7 と Ivy、IVmaj7→V7/vi→vi7、subV7/vi（Bb7）、bVII と V7sus4、Isus2") {
