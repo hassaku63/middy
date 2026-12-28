@@ -101,7 +101,7 @@ func (s *Service) Imagine(ctx context.Context, messages []Message) (Result, erro
 		return Result{}, err
 	}
 	res.Retry = retried + res.Retry
-	return res, nil
+	return asShown(res), nil
 }
 
 // retryReason names the first failure for Result.Retry.
