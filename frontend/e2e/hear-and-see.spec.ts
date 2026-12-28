@@ -111,16 +111,16 @@ test('play the same example in another style: the harmony stays, the groove chan
   await expect(result.getByLabel('リズム')).toContainText('スウィング');
 });
 
-test('hear the same example with other tensions: only the added notes change (#548)', async ({
+test('hear the same example as triads, sevenths and with tensions (#548, ADR-0080)', async ({
   page,
 }) => {
   await page.goto('/');
   const { result } = await openExample(page, '雨の日曜の午後', '窓辺の雨'); // A minor: i VI III VII
   const chords = result.getByRole('listbox', { name: 'コード' }).getByRole('option');
   const names = () => chords.evaluateAll((os) => os.map((o) => o.getAttribute('aria-label')));
-  const tensions = result.getByLabel('テンション');
-  // The example asked for none: the style's rule decides.
-  await expect(tensions).toHaveValue('style');
+  const tones = result.getByLabel('構成音');
+  // The example plays what was proposed, with the style's own tensions.
+  await expect(tones).toHaveValue('style');
   // Beside the conversation at 1280 px, the controls stay on one row with play.
   const [play, last] = await Promise.all([
     result.getByRole('button', { name: /再生|一時停止/ }).boundingBox(),
@@ -128,27 +128,43 @@ test('hear the same example with other tensions: only the added notes change (#5
   ]);
   if (!play || !last) throw new Error('no toolbar');
   expect(last.y).toBeLessThan(play.y + play.height);
-  await expect.poll(names).toEqual(['i Am', 'VI F', 'III C', 'VII G']);
+  const proposed = ['i Am', 'VI F', 'III C', 'VII G'];
+  await expect.poll(names).toEqual(proposed);
 
-  await tensions.selectOption('9');
-  await expect(tensions).toHaveValue('9');
+  // Sevenths: each chord takes the key's own seventh, and is explained as what sounds.
+  await tones.selectOption('sevenths');
+  await expect(tones).toHaveValue('sevenths');
   const note = result.locator('.tension-select').getByRole('status');
-  await expect(note).toContainText('9 度を足して');
-  // The numerals stay; the chord names show what sounds (the minor triad takes none).
-  await expect.poll(names).toEqual(['i Am', 'VI F(add9)', 'III C(add9)', 'VII G(add9)']);
+  await expect(note).toHaveText('7 度の音を足して、七の和音（セブンスコード）で鳴らしています。');
+  const sevenths = ['i7 Am7', 'VImaj7 Fmaj7', 'IIImaj7 Cmaj7', 'VII7 G7'];
+  await expect.poll(names).toEqual(sevenths);
   await expect(result.getByLabel('スタイル')).toHaveValue('pop'); // the groove stays
 
-  await tensions.selectOption('none');
-  await expect(note).toHaveText('テンションを足さずに鳴らしています。');
-  await expect.poll(names).toEqual(['i Am', 'VI F', 'III C', 'VII G']);
+  // Tensions go on top of the sevenths.
+  await tones.selectOption('9');
+  await expect(note).toContainText('9 度を足して');
+  await expect.poll(names).toEqual(sevenths.map((n) => `${n}(9)`));
 
-  // Another key keeps the choice; another style goes by its own rule again (ADR-0037).
-  await tensions.selectOption('9');
-  await expect(tensions).toHaveValue('9');
+  // Triads: nothing to take away from this proposal, and it says so.
+  await tones.selectOption('triads');
+  await expect(note).toHaveText('この例には、7 度の音を外せるコードがありません。');
+  await expect.poll(names).toEqual(proposed);
+
+  // Another key keeps the rung; another style goes back to the proposal (ADR-0037).
+  await tones.selectOption('sevenths');
+  await expect.poll(names).toEqual(sevenths);
   await result.getByLabel('キー').selectOption({ label: 'C minor' });
-  await expect.poll(names).toEqual(['i Cm', 'VI Ab(add9)', 'III Eb(add9)', 'VII Bb(add9)']);
-  await expect(tensions).toHaveValue('9');
+  await expect.poll(names).toEqual(['i7 Cm7', 'VImaj7 Abmaj7', 'IIImaj7 Ebmaj7', 'VII7 Bb7']);
+  await expect(tones).toHaveValue('sevenths');
   await result.getByLabel('スタイル').selectOption('rock');
   await expect(result.getByLabel('スタイル')).toHaveValue('rock');
-  await expect(tensions).toHaveValue('style');
+  await expect(tones).toHaveValue('style');
+  await expect.poll(names).toEqual(['i Cm', 'VI Ab', 'III Eb', 'VII Bb']);
+
+  // おまかせ gives the proposal back from any rung.
+  await tones.selectOption('9-13');
+  await expect(tones).toHaveValue('9-13');
+  await tones.selectOption('style');
+  await expect(tones).toHaveValue('style');
+  await expect.poll(names).toEqual(['i Cm', 'VI Ab', 'III Eb', 'VII Bb']);
 });

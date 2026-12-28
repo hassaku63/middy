@@ -1,15 +1,15 @@
 import { useCallback, useState } from 'react';
 import { createTimelineFromProgression, type Timeline } from '@/shared/api/client';
-import { tensionsRequest, type Tensions } from '@/shared/lib/rebuildRequest';
-import { tensionNote } from './tensionNote';
+import { tonesRequest, type ChordTones } from '@/shared/lib/rebuildRequest';
+import { tonesNote } from './tensionNote';
 
 export type TensionChange = {
   busy: boolean;
   error: string | null;
-  /** What the last change did; null until tensions are chosen. */
+  /** What the last change did; null until chord tones are chosen. */
   note: string | null;
-  /** Plays `timeline` with `tensions` (null: the style's rule); resolves to the new timeline, or null on failure. */
-  change: (timeline: Timeline, tensions: Tensions | null) => Promise<Timeline | null>;
+  /** Plays `timeline` with `tones` (null: as proposed); resolves to the new timeline, or null on failure. */
+  change: (timeline: Timeline, tones: ChordTones | null) => Promise<Timeline | null>;
   /** Forgets the note and the error, e.g. when another example opens. */
   clear: () => void;
 };
@@ -24,22 +24,22 @@ export function useTensionChange(): TensionChange {
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
 
-  const change = useCallback(async (timeline: Timeline, tensions: Tensions | null) => {
+  const change = useCallback(async (timeline: Timeline, tones: ChordTones | null) => {
     // Outside the try: a fault in our own request building is a bug, not a
     // failed change (conventions.md).
-    const request = tensionsRequest(timeline, tensions);
+    const request = tonesRequest(timeline, tones);
     setBusy(true);
     setError(null);
     let next: Timeline;
     try {
       next = await createTimelineFromProgression(request);
     } catch {
-      setError('テンションを変えられませんでした');
+      setError('構成音を変えられませんでした');
       return null;
     } finally {
       setBusy(false);
     }
-    setNote(tensionNote(tensions, next.rhythm));
+    setNote(tonesNote(tones, next));
     return next;
   }, []);
 

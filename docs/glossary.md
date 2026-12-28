@@ -34,6 +34,7 @@
 | ボイスリーディング (Voice leading) | コードが替わるとき、各声部をなるべく近い音へ動かすこと。middy は前のコードから動きが最小の転回形を選ぶ | `music.LeadVoicings` |
 | ウォーキング・ベース (Walking bass) | ベースが 4 分音符で歩き、コードの最後の拍で次のコードの根音へ半音で入る弾き方。ジャズの 4 ビート | `pattern.VoiceWalk`, `walkLine` |
 | テンション (Tension) | 七の和音の上に重ねる 9 度・11 度・13 度の音。middy ではスタイルが足し、調の音階にある音だけを使う。ローマ数字には書かない | `pattern.Tensions` |
+| 構成音 (Chord tones) | コードを作っている音。画面の「構成音」の選択は、同じ進行を三和音、セブンス（七の和音）、テンション付き（9 度、9・13 度）で鳴らし分ける（ADR-0080）。「おまかせ」は AI の提案どおり | `music.Restack`, `music.Stack`, `tonesRequest` |
 | 裏コード (Tritone substitution) | V7 の代わりに置く、根音が三全音離れたドミナントセブンス。3 度と 7 度が同じなので同じように解決し、根音が半音上から降りる。middy では `subV7/x` と書く（C major の `subV7/I` は D♭7） | `music.Step.Substitute` |
 | パッシング・ディミニッシュ (Passing diminished) | 半音ずつ上がるベースの途中に置く減七。次のコードの導音の上に積み、そこへ半音で解決する。middy では `vii°7/x` と書く（C major の I – `vii°7/ii` – ii は C – C#°7 – Dm） | `music.Step.LeadingTone` |
 | 掛留（sus4） (Suspension) | 3 度の代わりに 4 度を鳴らすコード。長調とも短調とも決まらない響きで、4 度が 3 度へ下がって解決することが多い。middy では `Vsus4`、`V7sus4` と書く | `music.Sus4` |

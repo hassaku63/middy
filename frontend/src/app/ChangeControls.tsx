@@ -2,6 +2,7 @@ import { KeySelect } from '@/features/key-change/KeySelect';
 import { StyleSelect } from '@/features/regroove/StyleSelect';
 import { TensionSelect } from '@/features/tensions/TensionSelect';
 import type { PatternsResponse, Timeline } from '@/shared/api/client';
+import { tonesOf } from '@/shared/lib/rebuildRequest';
 import type { useExampleChanges } from './useExampleChanges';
 
 type Props = {
@@ -35,7 +36,7 @@ export function ChangeControls({ timeline, styles, changes }: Props) {
         onChange={(id) => void changes.changeStyle(id)}
       />
       <TensionSelect
-        current={timeline.rhythm?.tensions?.id}
+        current={tonesOf(timeline)}
         busy={busy}
         error={tension.error}
         note={tension.note}
