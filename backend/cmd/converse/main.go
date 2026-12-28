@@ -13,9 +13,7 @@ package main
 
 import (
 	"bytes"
-	"compress/gzip"
 	"context"
-	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -244,27 +242,8 @@ func report(w io.Writer, paths []string) error {
 			b.WriteString("\n")
 		}
 	}
-	writeData(&b, paths, runs)
 	_, err = io.WriteString(w, b.String())
 	return err
-}
-
-// writeData is temporary: every answer, gzip+base64, to rebuild its sound.
-func writeData(b *strings.Builder, paths []string, runs [][]Turn) {
-	for i, turns := range runs {
-		var z bytes.Buffer
-		g := gzip.NewWriter(&z)
-		_ = json.NewEncoder(g).Encode(turns)
-		_ = g.Close()
-		data := base64.StdEncoding.EncodeToString(z.Bytes())
-		fmt.Fprintf(b, "\n<details><summary>data %s</summary>\n\n```\n", runName(paths, i))
-		for len(data) > 0 {
-			n := min(len(data), 400)
-			fmt.Fprintln(b, data[:n])
-			data = data[n:]
-		}
-		b.WriteString("```\n</details>\n")
-	}
 }
 
 // expectRows writes one row per expectation of each answered turn, and
