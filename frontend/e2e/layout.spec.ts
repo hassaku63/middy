@@ -49,6 +49,29 @@ test.describe('at 1280×800', () => {
 test.describe('at phone width', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
+  test("the image's field gives way to its buttons, whose words stay on one line", async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await openExample(page, '雨の日曜の午後', '窓辺の雨');
+    const field = page.getByLabel('イメージ', { exact: true });
+    const fieldBox = await field.boundingBox();
+    for (const name of ['送る', '新しい会話']) {
+      const button = page.getByRole('button', { name, exact: true });
+      const box = await button.boundingBox();
+      const fontSize = await button.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      // One line of text, however tall the row makes the button.
+      const text = await button.evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getBoundingClientRect().height;
+      });
+      expect(text, name).toBeLessThan(fontSize * 2);
+      expect((box?.x ?? 0) + (box?.width ?? 0), name).toBeLessThanOrEqual(390 - 16);
+    }
+    expect(fieldBox?.width ?? 0).toBeGreaterThanOrEqual(160); // still room to read what is typed
+  });
+
   test('the timeline scrolls at its own size, its labels held at the left', async ({ page }) => {
     await page.goto('/');
     const { result } = await openExample(page, '雨の日曜の午後', '窓辺の雨');
