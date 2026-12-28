@@ -166,7 +166,7 @@ export interface components {
       feels: components['schemas']['FeelInfo'][];
       styles: components['schemas']['Style'][];
     };
-    /** @description スタイル（BL-082）。合う伴奏・ドラム・フィールの一覧を持つ。ブロックの和音とドラムなしはどのスタイルでも使える */
+    /** @description スタイル（BL-082）。合う伴奏・ドラム・フィールの一覧を持つ。ブロックのコードとドラムなしはどのスタイルでも使える */
     Style: {
       /** @example celtic */
       id: string;
@@ -180,7 +180,7 @@ export interface components {
       program?: number;
       /** @description その楽器の名前 */
       instrument?: string;
-      /** @description スタイルの和音の色付け（BL-125、ADR-0012 の決定 4）。エンジンが足し、ローマ数字は 7 度まで */
+      /** @description スタイルのコードの色付け（BL-125、ADR-0012 の決定 4）。エンジンが足し、ローマ数字は 7 度まで */
       tensions?: {
         /** @description 長七・短七・ドミナントセブンスに 9 度 */
         ninths?: boolean;
@@ -244,7 +244,7 @@ export interface components {
     ProgressionLabel: {
       /**
        * @description ローマ数字のコード名。度数（I..VII）と、任意の七の和音指定（7, maj7, ø7, m7b5）。
-       *     大文字・小文字と七の和音の種類は、調から決まる和音と一致しなければならない
+       *     大文字・小文字と七の和音の種類は、調から決まるコードと一致しなければならない
        *     （D minor の IV は「iv として鳴る」として 400。ADR-0013）。例外は短調の大文字 V / V7 で、
        *     和声的短音階のドミナントになる。長調では同主短調からの借用（iv, ivm6, ♭VI, ♭VII など）、
        *     どの調でもセカンダリードミナント（V/x, V7/x）と裏コード（subV7/x）と導音の減七（vii°7/x）を書ける（`docs/architecture/domain-model.md`）
@@ -264,7 +264,7 @@ export interface components {
       push?: components['schemas']['Push'];
     };
     /**
-     * @description 押し（BL-085）。和音を拍の頭より 8 分（eighth）か 16 分（sixteenth）早く弾き、そのままつなぐ。最初の和音には付けられない。省略時は押さない
+     * @description 押し（BL-085）。コードを拍の頭より 8 分（eighth）か 16 分（sixteenth）早く弾き、そのままつなぐ。最初のコードには付けられない。省略時は押さない
      * @enum {string}
      */
     Push: 'eighth' | 'sixteenth';
@@ -288,13 +288,13 @@ export interface components {
       /** @description ローマ数字（`ProgressionLabel.numeral` と同じ語彙） */
       progression: string[];
       /**
-       * @description 和音の長さ（拍子の拍の数）。`beats` がないときは全部の和音がこの長さ。4/4 では 1・2・4・8、3/4 では 3・6、6/8 では 1・2・4
+       * @description コードの長さ（拍子の拍の数）。`beats` がないときは全部のコードがこの長さ。4/4 では 1・2・4・8、3/4 では 3・6、6/8 では 1・2・4
        * @enum {integer}
        */
       beatsPerChord: 1 | 2 | 3 | 4 | 6 | 8;
-      /** @description 利用者が長さを小節数で頼んだときの小節数（「12小節」なら 12）。和音の長さの合計がちょうどこの小節数になる（BL-305）。頼まれていなければ省略 */
+      /** @description 利用者が長さを小節数で頼んだときの小節数（「12小節」なら 12）。コードの長さの合計がちょうどこの小節数になる（BL-305）。頼まれていなければ省略 */
       bars?: number;
-      /** @description 和音ごとの長さ（拍子の拍の数。BL-109）。`progression` と同じ数。省略時は全部が `beatsPerChord` */
+      /** @description コードごとの長さ（拍子の拍の数。BL-109）。`progression` と同じ数。省略時は全部が `beatsPerChord` */
       beats?: (1 | 2 | 3 | 4 | 6 | 8)[];
       /** @description 聴きどころの短い解説（1〜2 文の日本語） */
       reason: string;
@@ -342,7 +342,7 @@ export interface components {
       mode: components['schemas']['Mode'];
     };
     /**
-     * @description min6 は短三和音に長 6 度を足した和音（長調で借用する ivm6）
+     * @description min6 は短三和音に長 6 度を足したコード（長調で借用する ivm6）
      * @enum {string}
      */
     ChordQuality:
@@ -399,21 +399,21 @@ export interface components {
        */
       romanNumeral: string;
       /**
-       * @description 調に合わせて綴った和音記号（B♭ major では `Bbmaj7`。`chord` から機械的に作ると `A#maj7` になる）。エンジンが付ける。以前に保存したタイムラインにはない
+       * @description 調に合わせて綴ったコード記号（B♭ major では `Bbmaj7`。`chord` から機械的に作ると `A#maj7` になる）。エンジンが付ける。以前に保存したタイムラインにはない
        * @example Bbmaj7
        * @example Gm7
        * @example A7
        * @example C/E
        */
       symbol?: string;
-      /** @description 分数コードのベース音（ADR-0020）。省略時は和音の根音がベース */
+      /** @description 分数コードのベース音（ADR-0020）。省略時はコードの根音がベース */
       bass?: components['schemas']['PitchClass'];
-      /** @description その和音で実際に鳴っているテンション（BL-307）。和音記号と分析は 7 度までのまま（ADR-0037）で、画面は `Fmaj7(9)` のように添えて書く。鳴っていなければ省略 */
+      /** @description そのコードで実際に鳴っているテンション（BL-307）。コード記号と分析は 7 度までのまま（ADR-0037）で、画面は `Fmaj7(9)` のように添えて書く。鳴っていなければ省略 */
       tensions?: ('9' | '13' | 'add9')[];
-      /** @description 押し（BL-085）。音は `start` より早く鳴るが、`start` は和音の属する拍のまま */
+      /** @description 押し（BL-085）。音は `start` より早く鳴るが、`start` はコードの属する拍のまま */
       push?: components['schemas']['Push'];
       /**
-       * @description 前の和音から、和音の音がどう続くか（ADR-0079）。エンジンが鳴らす転回形どうしを比べ、そのままの音、半音・全音で動く音、跳ぶ音、加わる音・なくなる音を、調のつづりの音名で述べる。決定論的に生成される。最初の和音では省略
+       * @description 前のコードから、コードの音がどう続くか（ADR-0079）。エンジンが鳴らす転回形どうしを比べ、そのままの音、半音・全音で動く音、跳ぶ音、加わる音・なくなる音を、調のつづりの音名で述べる。決定論的に生成される。最初のコードでは省略
        * @example D・F はそのまま。A は全音下の G へ、C は半音下の B へ。
        */
       lead?: string;
@@ -422,7 +422,7 @@ export interface components {
       /** @description 解説データ。分析前のタイムラインでは省略される */
       analysis?: components['schemas']['HarmonyAnalysis'];
     };
-    /** @description 和音の転回形の 1 音（ADR-0079）。2 つ目以降の和音では、前の和音のどの音から来たかを持つ。前の和音の音のうち、どの `from` にも出てこない音は、なくなった音 */
+    /** @description コードの転回形の 1 音（ADR-0079）。2 つ目以降のコードでは、前のコードのどの音から来たかを持つ。前のコードの音のうち、どの `from` にも出てこない音は、なくなった音 */
     VoicedTone: {
       pitch: components['schemas']['Pitch'];
       /**
@@ -432,10 +432,10 @@ export interface components {
        * @example C
        */
       name: string;
-      /** @description この声部が来た、前の和音の音。最初の和音と、加わった音では省略 */
+      /** @description この声部が来た、前のコードの音。最初のコードと、加わった音では省略 */
       from?: components['schemas']['Pitch'];
       /**
-       * @description 前の和音からの動き。kept はそのまま、semitone は半音、wholeTone は全音、leap は 3 半音以上、enters は加わった音。最初の和音では省略
+       * @description 前のコードからの動き。kept はそのまま、semitone は半音、wholeTone は全音、leap は 3 半音以上、enters は加わった音。最初のコードでは省略
        * @enum {string}
        */
       move?: 'kept' | 'semitone' | 'wholeTone' | 'leap' | 'enters';
@@ -449,13 +449,13 @@ export interface components {
        */
       function: 'T' | 'S' | 'D';
       /**
-       * @description フレーズの終わり（最後の和音か、4 小節の区切りで終わる和音）で、直前のコードからこのコードへの進行が作る終止。modal はドリアン・ミクソリディアンの VII → I。フレーズの途中や該当なしのときは省略
+       * @description フレーズの終わり（最後のコードか、4 小節の区切りで終わるコード）で、直前のコードからこのコードへの進行が作る終止。modal はドリアン・ミクソリディアンの VII → I。フレーズの途中や該当なしのときは省略
        * @enum {string}
        */
       cadence?: 'authentic' | 'plagal' | 'half' | 'deceptive' | 'modal';
-      /** @description 同主短調から借りた和音（長調の iv・ivm6・ii°・♭VI・♭VII）のとき true。省略時 false */
+      /** @description 同主短調から借りたコード（長調の iv・ivm6・ii°・♭VI・♭VII）のとき true。省略時 false */
       borrowed?: boolean;
-      /** @description セカンダリードミナント（V/x、V7/x）、裏コード（subV7/x）、導音の減七（vii°7/x）が向かう先の度数。それ以外の和音では省略 */
+      /** @description セカンダリードミナント（V/x、V7/x）、裏コード（subV7/x）、導音の減七（vii°7/x）が向かう先の度数。それ以外のコードでは省略 */
       appliedTo?: number;
       /** @description 裏コード（subV7/x、トライトーン代理。BL-128）のとき true。省略時 false */
       substitute?: boolean;
@@ -482,33 +482,33 @@ export interface components {
     };
     /** @description 例全体の解説（全体と流れ）。決定論的に生成される */
     Overview: {
-      /** @description モードとその性格、特徴音を含む和音や借用和音。UI にそのまま出せる日本語 */
+      /** @description モードとその性格、特徴音を含むコードや借用和音。UI にそのまま出せる日本語 */
       whole: string;
       /** @description 進行の長さ、始まり、終わりの終止、繰り返したときの戻り方。UI にそのまま出せる日本語 */
       flow: string;
       /** @description 調のモードのダイアトニックな三和音 7 つを、度数の順に（度数の地図。BL-099） */
       degrees: components['schemas']['DegreeChord'][];
     };
-    /** @description 度数の地図の 1 つの和音 */
+    /** @description 度数の地図の 1 つのコード */
     DegreeChord: {
       degree: number;
       /** @description このモードでの三和音のローマ数字（例 ドリアンの IV） */
       romanNumeral: string;
-      /** @description 調に合わせて綴った和音名（例 G） */
+      /** @description 調に合わせて綴ったコード名（例 G） */
       symbol: string;
       /**
        * @description トニック / サブドミナント / ドミナント（個別の解説と同じ割り当て）
        * @enum {string}
        */
       function: 'T' | 'S' | 'D';
-      /** @description 例がこの度数の和音を調の和音として鳴らすとき true（七の和音や短調の V を含む。借用和音とセカンダリードミナントは含まない）。省略時 false */
+      /** @description 例がこの度数のコードを調のコードとして鳴らすとき true（七の和音や短調の V を含む。借用和音とセカンダリードミナントは含まない）。省略時 false */
       used?: boolean;
-      /** @description この度数で鳴る和音のうち、構成音が調の音階から外れるもの（短調の和声的な V7 なら B7、長調のブルースの I7 なら C7）。調に合わせて綴った和音名。音階の中の七の和音や sus4 は含まない（#296）。省略時は空 */
+      /** @description この度数で鳴るコードのうち、構成音が調の音階から外れるもの（短調の和声的な V7 なら B7、長調のブルースの I7 なら C7）。調に合わせて綴ったコード名。音階の中の七の和音や sus4 は含まない（#296）。省略時は空 */
       altered?: string[];
       role?: components['schemas']['ModalRole'];
     };
     /**
-     * @description モード（dorian・mixolydian・phrygian）の和音の役割（#366、ADR-0047）。機能（T・S・D）が成り立たないモードで、和音が何をするかを言う。 tonic は主和音。characteristic は特徴音を含み、音階の三全音を含まない和音（ドリアンの IV・ii、ミクソリディアンの ♭VII・v、フリジアンの ♭II・♭vii）。 tritone は三全音の 2 音を含み、同じ音でできた長調へ引き寄せる和音。other はそれ以外。 長調と短調、借用和音とセカンダリードミナントでは省く
+     * @description モード（dorian・mixolydian・phrygian）のコードの役割（#366、ADR-0047）。機能（T・S・D）が成り立たないモードで、コードが何をするかを言う。 tonic は主和音。characteristic は特徴音を含み、音階の三全音を含まないコード（ドリアンの IV・ii、ミクソリディアンの ♭VII・v、フリジアンの ♭II・♭vii）。 tritone は三全音の 2 音を含み、同じ音でできた長調へ引き寄せるコード。other はそれ以外。 長調と短調、借用和音とセカンダリードミナントでは省く
      * @enum {string}
      */
     ModalRole: 'tonic' | 'characteristic' | 'tritone' | 'other';
@@ -553,9 +553,9 @@ export interface components {
     RhythmStyle: {
       id: string;
       name: string;
-      /** @description スタイルが和音に与えた楽器の名前。型が自分の楽器を持つときは省略 */
+      /** @description スタイルがコードに与えた楽器の名前。型が自分の楽器を持つときは省略 */
       instrument?: string;
-      /** @description スタイルが和音に足したテンションの説明（BL-125）。鳴ったときだけ */
+      /** @description スタイルがコードに足したテンションの説明（BL-125）。鳴ったときだけ */
       tensions?: string;
     };
     /** @description ストレートでないときのフィールの説明。決定論的に生成される */

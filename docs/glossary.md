@@ -18,35 +18,35 @@
 | 調 (Key) | 主音 + モード | `music.Key` |
 | モード（旋法, Mode） | 音階をどの音を中心に聞かせるかで区別したもの。長調はイオニアン、自然短音階はエオリアンで、どちらもモードの 1 つ。ドリアン（短調に似て 6 度が長い）とミクソリディアン（長調に似て 7 度が短い）がある（ADR-0015） | `music.Mode` |
 | スケール（音階, Scale） | 音を高さの順に並べた集合。長音階、自然短音階、和声的短音階、ペンタトニックなど。モードより広い言葉 | `Mode.Intervals` |
-| 度数 (Degree) | 音階上の位置。1 始まり。解説の文では、言い方で意味を分ける。音階の音は「音階の第 N 音」、その度数の上の和音は「N 度の和音」、和音の中の音は「和音の N 度（の音）」、主音からの音程は「主音から長 6 度」のように音程の名前で言う（#390） | `Key.Degree`, `Key.Diatonic` |
+| 度数 (Degree) | 音階上の位置。1 始まり。解説の文では、言い方で意味を分ける。音階の音は「音階の第 N 音」、その度数の上のコードは「N 度のコード」、コードの中の音は「コードの N 度（の音）」、主音からの音程は「主音から長 6 度」のように音程の名前で言う（#390） | `Key.Degree`, `Key.Diatonic` |
 | ダイアトニックコード | 調の音だけで作られるコード | `Key.Diatonic` |
 | ローマ数字 (Roman numeral) | 度数とコードの質をあらわす記法。I, ii, V7, vii° | `music.RomanNumeral` |
 | 和声機能 (Harmonic function) | T（トニック）/ S（サブドミナント）/ D（ドミナント） | `music.Function` |
-| 主音・主和音・トニック | 解説の文では役割で分ける。主音は調の中心の音（C major の C）、主和音はその上の和音（I・i）、トニック（T）は機能の名前（I と、その仲間の iii・vi）。一時的な中心や和音の動きの行き先は「主和音」と言う（#390） | `Key.Tonic`, `music.Tonic` |
-| 語の注 | 入門者が最初に出会う語には、出てくる文の中で短い注を付ける。導音（主音の半音下の音）、三全音（全音 3 つ分の音程。トライトーン）、ドミナントセブンス（V7 と同じ形の和音）、終止の四六（V の前に置く、I の第 2 転回形）。和音の転回形は「第 1 転回形」のように言い、通奏低音の数字（iv6）は使わない（#390） | `music.Analyze` |
-| 分数コード (Slash chord) | 和音の下に、根音以外の音をベースとして置いたもの。「C/E」。middy のラベルでは `/` のあとに調の度数を書く（`I/3`）（ADR-0020） | `music.Bass`, `HarmonyEvent.Bass` |
-| 転回形 (Inversion) | 和音の音（3 度・5 度・7 度）がベースにある形。第 1 転回形は 3 度、第 2 は 5 度、第 3 は 7 度がベース | `bassText` |
-| ペダル (Pedal) | 和音が変わってもベースが同じ音に留まること。和音にない音でも続く | `bassText` |
-| ライン・クリシェ (Line cliché) | 同じ和音を保ったまま、1 つの声部（middy ではベース）が半音ずつ動く書き方。Am → Am/G# → Am/G → Am/F# | `lineText` |
+| 主音・主和音・トニック | 解説の文では役割で分ける。主音は調の中心の音（C major の C）、主和音はその上のコード（I・i）、トニック（T）は機能の名前（I と、その仲間の iii・vi）。一時的な中心やコードの動きの行き先は「主和音」と言う（#390） | `Key.Tonic`, `music.Tonic` |
+| 語の注 | 入門者が最初に出会う語には、出てくる文の中で短い注を付ける。導音（主音の半音下の音）、三全音（全音 3 つ分の音程。トライトーン）、ドミナントセブンス（V7 と同じ形のコード）、終止の四六（V の前に置く、I の第 2 転回形）。コードの転回形は「第 1 転回形」のように言い、通奏低音の数字（iv6）は使わない（#390） | `music.Analyze` |
+| 分数コード (Slash chord) | コードの下に、根音以外の音をベースとして置いたもの。「C/E」。middy のラベルでは `/` のあとに調の度数を書く（`I/3`）（ADR-0020） | `music.Bass`, `HarmonyEvent.Bass` |
+| 転回形 (Inversion) | コードの音（3 度・5 度・7 度）がベースにある形。第 1 転回形は 3 度、第 2 は 5 度、第 3 は 7 度がベース | `bassText` |
+| ペダル (Pedal) | コードが変わってもベースが同じ音に留まること。コードにない音でも続く | `bassText` |
+| ライン・クリシェ (Line cliché) | 同じコードを保ったまま、1 つの声部（middy ではベース）が半音ずつ動く書き方。Am → Am/G# → Am/G → Am/F# | `lineText` |
 | バックビート (Backbeat) | 4/4 の 2・4 拍目に強いスネアを置くこと。ロックやポップの土台 | `pattern.backbeatText` |
 | ハーフタイム (Half time) | スネアを 3 拍目だけに置き、テンポの半分の速さで揺れて聞こえるようにすること | `pattern.backbeatText` |
 | スウィング比 (Swing ratio) | スウィングで組にした 2 音の長さの比。2 : 1 は 3 連符、3 : 1 は付点と短い音。遅いテンポほど深く、速いほど浅くなる傾向がある | `pattern.Swing`, `DefaultSwingRatio` |
-| ボイスリーディング (Voice leading) | 和音が替わるとき、各声部をなるべく近い音へ動かすこと。middy は前の和音から動きが最小の転回形を選ぶ | `music.LeadVoicings` |
-| ウォーキング・ベース (Walking bass) | ベースが 4 分音符で歩き、和音の最後の拍で次の和音の根音へ半音で入る弾き方。ジャズの 4 ビート | `pattern.VoiceWalk`, `walkLine` |
+| ボイスリーディング (Voice leading) | コードが替わるとき、各声部をなるべく近い音へ動かすこと。middy は前のコードから動きが最小の転回形を選ぶ | `music.LeadVoicings` |
+| ウォーキング・ベース (Walking bass) | ベースが 4 分音符で歩き、コードの最後の拍で次のコードの根音へ半音で入る弾き方。ジャズの 4 ビート | `pattern.VoiceWalk`, `walkLine` |
 | テンション (Tension) | 七の和音の上に重ねる 9 度・11 度・13 度の音。middy ではスタイルが足し、調の音階にある音だけを使う。ローマ数字には書かない | `pattern.Tensions` |
 | 裏コード (Tritone substitution) | V7 の代わりに置く、根音が三全音離れたドミナントセブンス。3 度と 7 度が同じなので同じように解決し、根音が半音上から降りる。middy では `subV7/x` と書く（C major の `subV7/I` は D♭7） | `music.Step.Substitute` |
-| パッシング・ディミニッシュ (Passing diminished) | 半音ずつ上がるベースの途中に置く減七。次の和音の導音の上に積み、そこへ半音で解決する。middy では `vii°7/x` と書く（C major の I – `vii°7/ii` – ii は C – C#°7 – Dm） | `music.Step.LeadingTone` |
-| 掛留（sus4） (Suspension) | 3 度の代わりに 4 度を鳴らす和音。長調とも短調とも決まらない響きで、4 度が 3 度へ下がって解決することが多い。middy では `Vsus4`、`V7sus4` と書く | `music.Sus4` |
-| sus2 | 3 度の代わりに 2 度を鳴らす和音。長調とも短調とも決まらない、澄んで開いた響き。sus4 と違い、解決を求めない。middy では `Isus2` と書き、テンションは足さない | `music.Sus2` |
-| パワーコード (Power chord) | 3 度を抜き、根音と 5 度だけを鳴らす和音。ロックのギターに多い。middy では `I5`、`bVII5` と書く | `music.Power` |
+| パッシング・ディミニッシュ (Passing diminished) | 半音ずつ上がるベースの途中に置く減七。次のコードの導音の上に積み、そこへ半音で解決する。middy では `vii°7/x` と書く（C major の I – `vii°7/ii` – ii は C – C#°7 – Dm） | `music.Step.LeadingTone` |
+| 掛留（sus4） (Suspension) | 3 度の代わりに 4 度を鳴らすコード。長調とも短調とも決まらない響きで、4 度が 3 度へ下がって解決することが多い。middy では `Vsus4`、`V7sus4` と書く | `music.Sus4` |
+| sus2 | 3 度の代わりに 2 度を鳴らすコード。長調とも短調とも決まらない、澄んで開いた響き。sus4 と違い、解決を求めない。middy では `Isus2` と書き、テンションは足さない | `music.Sus2` |
+| パワーコード (Power chord) | 3 度を抜き、根音と 5 度だけを鳴らすコード。ロックのギターに多い。middy では `I5`、`bVII5` と書く | `music.Power` |
 | フィル (Fill) | フレーズの終わりで、ドラムがいつもの型を崩して次へつなぐ短い連打。middy は 4 小節ごとに入れる | `pattern.fillHits` |
-| アンティシペーション (Anticipation, push) | 和音を拍の頭より 8 分か 16 分早く弾き、そのまま次の小節へつなぐこと。和音は元の拍に属したまま、音だけが前に出る。バンドでは「食う」とも言い、英語の編曲では push とも言う。コードの名前は `Push` | `music.Push`, `PushNotes`, `HarmonyEvent.Push` |
+| アンティシペーション (Anticipation, push) | コードを拍の頭より 8 分か 16 分早く弾き、そのまま次の小節へつなぐこと。コードは元の拍に属したまま、音だけが前に出る。バンドでは「食う」とも言い、英語の編曲では push とも言う。コードの名前は `Push` | `music.Push`, `PushNotes`, `HarmonyEvent.Push` |
 | シンコペーション (Syncopation) | 拍の裏で鳴った音のあと、次の拍の頭が鳴らないこと。音が拍をまたいで前に押し出される（Longuet-Higgins & Lee） | `pattern.classify`, `RhythmPart.Syncopated` |
-| 代理コード (Substitute chord) | 同じ機能を持ち、代わりに置ける和音。トニックの代理コードは iii と vi で、I と 2 つの音を共有する | `tonicSubstituteText` |
-| 借用和音 (Borrowed chord, modal interchange) | 同主調（同じ主音の長調・短調）から借りてくる和音。長調の iv、♭VII など（BL-094） | `music.Step.Borrowed`, `Analysis.Borrowed` |
-| 特性音 (Characteristic note) | モードの響きを決める音。ドリアンは主音から長 6 度、ミクソリディアンは短 7 度、フリジアンは短 2 度。特性音を含み、三全音を含まない和音が、そのモードらしさをはっきりさせる（ADR-0047） | `music.RoleCharacteristic` |
+| 代理コード (Substitute chord) | 同じ機能を持ち、代わりに置けるコード。トニックの代理コードは iii と vi で、I と 2 つの音を共有する | `tonicSubstituteText` |
+| 借用和音 (Borrowed chord, modal interchange) | 同主調（同じ主音の長調・短調）から借りてくるコード。長調の iv、♭VII など（BL-094） | `music.Step.Borrowed`, `Analysis.Borrowed` |
+| 特性音 (Characteristic note) | モードの響きを決める音。ドリアンは主音から長 6 度、ミクソリディアンは短 7 度、フリジアンは短 2 度。特性音を含み、三全音を含まないコードが、そのモードらしさをはっきりさせる（ADR-0047） | `music.RoleCharacteristic` |
 | カデンツ (Kadenz) | 機能の基本の進み方。T → D → T、T → S → D → T、T → S → T。画面のダイアトニックコードの図は、この順に列を並べる | `shared/ui/DegreeMap.tsx` |
-| 共通音・順次進行・跳躍 | ボイスリーディングの動きの種類（ADR-0079）。共通音は前の和音からそのまま残る音、順次進行は半音か全音の動き、跳躍は 3 半音以上の動き | `music.MoveKind` |
+| 共通音・順次進行・跳躍 | ボイスリーディングの動きの種類（ADR-0079）。共通音は前のコードからそのまま残る音、順次進行は半音か全音の動き、跳躍は 3 半音以上の動き | `music.MoveKind` |
 | スタイル (Style) | 曲の種類（ポップ、バラード、ロック、ジャズ、ボサノバ、ケルト）。合う伴奏・ドラム・フィールを束ねる（ADR-0012） | `pattern.Style`, `intent.Candidate.Style` |
 | 終止 (Cadence) | 隣接する 2 コードの進行の分類。正格・変格・半・偽・モーダル | `music.Cadence` |
 | 解説 (Explanation) | タイムラインの成り立ちを説明するデータ。度数・機能・終止・文章 | `music.Analysis`（表示は `features/explanation`） |
@@ -58,7 +58,8 @@
 
 - 音楽の用語は、言い換えを作らない。「ボイスリーディング」「テンション」「パターン」「共通音」のように、ふつうに使われている呼び名で書く。
 - 入門者が最初に出会う語には、出てくる文の中で短い注を付ける（上の表の「語の注」）。注は用語の後ろに添える: 「共通音（そのままの音）」。
-- 操作の語は、よくある UI の語にする（インストール、新しい会話）。
+- 操作の語は、よくある UI の語にする（インストール、新しい会話、保存）。
+- 「和音」は「コード」と書く。熟語は残す: 主和音、三和音（長三和音・短三和音など）、七の和音、借用和音、ナポリの和音。
 - 新しい文言を足すときは、まず元の用語があるかを調べる。一般の語を当てるのは、決まった呼び名がないときだけにし、そのときは中身で言う（「キーとスケール」「進行の流れ」）。
 
 ## 画面の部品
@@ -89,7 +90,7 @@
 | 帯の枠 | 表示範囲、ビューの枠 | — | `.timeline__highlight` |
 | ルーラー | 小節番号 | — | `frontend/src/features/timeline/TimelineRuler.tsx` |
 | コードトラック | コード列、コードレーン、上部のコード表示 | 「コード」 | `frontend/src/features/timeline/ChordLane.tsx` |
-| 和音のブロック | — | 「V7 B7」の形 | `frontend/src/features/timeline/ChordLane.tsx` の `.timeline__chord` |
+| コードのブロック | — | 「V7 B7」の形 | `frontend/src/features/timeline/ChordLane.tsx` の `.timeline__chord` |
 | トラックヘッダー | 行名の列、音名の列、鍵盤 | — | `frontend/src/features/timeline/TimelineLabels.tsx` |
 | ノートエリア | 譜面、音符の画面 | — | ピアノロールとドラムトラック |
 | ピアノロール | — | 支援技術から隠す | `frontend/src/features/timeline/PianoRoll.tsx` |
@@ -97,6 +98,6 @@
 | プレイヘッド | 再生位置の線、ヘッド | — | `frontend/src/features/timeline/TimelineView.tsx` の `.timeline__playhead`。指でつかむ帯は `frontend/src/features/timeline/useHeadGrip.ts` |
 | 再生位置 | — | — | 時刻そのもの（`positionTick`）。線はプレイヘッド、「3.1」は位置の表示 |
 | 「再生位置へ戻る」 | — | 「再生位置へ戻る」 | `frontend/src/features/timeline/TimelineOverview.tsx`（ADR-0068） |
-| 解説の枠 | コードの解説、1 和音の解説 | 「コードの解説」 | `frontend/src/features/explanation/ChordFrame.tsx` |
+| 解説の枠 | コードの解説、1 コードの解説 | 「コードの解説」 | `frontend/src/features/explanation/ChordFrame.tsx` |
 | 度数の地図 | 地図、ダイアトニックコードの図 | 「ダイアトニックコード」 | `frontend/src/shared/ui/DegreeMap.tsx` |
 | 解説のパネル | 全体の解説 | 「解説」 | `frontend/src/features/explanation/ExplanationPanel.tsx` |

@@ -35,7 +35,7 @@ func TestBassTextReview(t *testing.T) {
 		return out
 	}
 	root := explain("IV", "I/1", "V")[1]
-	if strings.Contains(root, "和音にない音") {
+	if strings.Contains(root, "コードにない音") {
 		t.Errorf("C under C is the chord's root: %s", root)
 	}
 	sixth := explain("I", "ivm6/2", "V")[1]

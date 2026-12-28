@@ -137,7 +137,7 @@ func characteristicSentence(tl Timeline) string {
 	ref := Key{Tonic: k.Tonic, Mode: reference[k.Mode]}
 	used := distinct(tl, func(h HarmonyEvent) bool { _, ok := characteristicTone(k, h.Chord); return ok })
 	if len(used) == 0 {
-		return fmt.Sprintf("この例の和音は特性音（%s）を含まないので、響きは%sとほとんど変わらない。",
+		return fmt.Sprintf("この例のコードは特性音（%s）を含まないので、響きは%sとほとんど変わらない。",
 			k.PitchClassName(tone), modeName[ref.Mode])
 	}
 	var instead []string
@@ -167,7 +167,7 @@ func characteristicSentence(tl Timeline) string {
 func flow(tl Timeline) string {
 	h := tl.Harmony
 	first, last := h[0], h[len(h)-1]
-	s := meterText[tl.TimeSignature] + fmt.Sprintf("%d 個の和音で %s 小節。", len(h), bars(tl))
+	s := meterText[tl.TimeSignature] + fmt.Sprintf("%d 個のコードで %s 小節。", len(h), bars(tl))
 	if len(h) == 1 {
 		return s
 	}

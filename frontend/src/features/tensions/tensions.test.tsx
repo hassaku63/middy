@@ -26,7 +26,7 @@ describe('tensionNote (#548)', () => {
   });
 
   it('says so when no chord takes a tension, rather than look like a failure', () => {
-    expect(tensionNote('9-13', { tensions: { id: '9-13' } })).toMatch(/付く和音がありません/);
+    expect(tensionNote('9-13', { tensions: { id: '9-13' } })).toMatch(/付くコードがありません/);
   });
 
   it("says none were added, or what the style's rule did", () => {

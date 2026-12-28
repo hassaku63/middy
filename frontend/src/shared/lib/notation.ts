@@ -96,8 +96,8 @@ export function isFunctional(mode: Key['mode']): boolean {
  */
 export const ROLE_NAME: Record<Exclude<ModalRole, 'other'>, string> = {
   tonic: '主和音',
-  characteristic: '特性音を含む和音',
-  tritone: '三全音の和音',
+  characteristic: '特性音を含むコード',
+  tritone: '三全音のコード',
 };
 
 /** The role's name, or '' for a chord with no named role. */

@@ -222,7 +222,7 @@ func apply(tl music.Timeline, acc Accompaniment, dr *Drums, tensions *Tensions) 
 
 // shortChordText says that a chord shorter than the pattern was struck
 // whole (strikeIfShort).
-const shortChordText = "パターンより短い和音は、頭でまとめて鳴らして、和音の音がすべて聞こえるようにしている。"
+const shortChordText = "パターンより短いコードは、頭でまとめて鳴らして、コードの音がすべて聞こえるようにしている。"
 
 // chordTrack realises the accompaniment over every harmony event.
 func chordTrack(tl music.Timeline, acc Accompaniment, tensions *Tensions) (track music.Track, short bool) {
@@ -337,7 +337,7 @@ func seventhText(harmony []music.HarmonyEvent, acc Accompaniment) string {
 	if !arpeggiated(acc) || !slices.ContainsFunc(harmony, func(h music.HarmonyEvent) bool { return len(h.Chord.PitchClasses()) >= 4 }) {
 		return ""
 	}
-	return "七の和音では、オクターブの代わりに 7 度を弾いて、和音の 4 つの音をすべて鳴らす。"
+	return "七の和音では、オクターブの代わりに 7 度を弾いて、コードの 4 つの音をすべて鳴らす。"
 }
 
 // arpeggioTop is what an arpeggio plays at its octave over the chord. A

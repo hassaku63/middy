@@ -107,7 +107,7 @@ describe('OverviewNotes inside the panel', () => {
       ...timeline,
       overview: {
         whole: 'C major（長調）。明るく安定して聞こえる。',
-        flow: '2 個の和音で 2 小節。最後は V7 から I への正格終止で閉じる。',
+        flow: '2 個のコードで 2 小節。最後は V7 から I への正格終止で閉じる。',
         degrees: [],
       },
     };
@@ -116,7 +116,7 @@ describe('OverviewNotes inside the panel', () => {
     );
     const overview = screen.getByLabelText('概要');
     expect(overview).toHaveTextContent('キーとスケールC major（長調）');
-    expect(overview).toHaveTextContent('進行の流れ2 個の和音で 2 小節');
+    expect(overview).toHaveTextContent('進行の流れ2 個のコードで 2 小節');
     rerender(
       <ExplanationPanel timeline={withOverview} positionTick={2000} selectedHarmony={null} />,
     );
@@ -128,7 +128,7 @@ describe('OverviewNotes inside the panel', () => {
       ...timeline,
       overview: {
         whole: 'C major（長調）。',
-        flow: '2 個の和音で 2 小節。',
+        flow: '2 個のコードで 2 小節。',
         degrees: [
           { degree: 1, romanNumeral: 'I', symbol: 'C', function: 'T', used: true },
           { degree: 5, romanNumeral: 'V', symbol: 'G', function: 'D', used: true },
@@ -202,7 +202,9 @@ describe('RhythmNotes style (BL-110)', () => {
       rhythm: { style: { id: 'celtic', name: 'ケルト', instrument: 'ハープ' } },
     };
     render(<ExplanationPanel timeline={styled} positionTick={0} selectedHarmony={null} />);
-    expect(screen.getByText('ケルトのスタイルなので、和音はハープで鳴らす。')).toBeInTheDocument();
+    expect(
+      screen.getByText('ケルトのスタイルなので、コードはハープで鳴らす。'),
+    ).toBeInTheDocument();
   });
 });
 

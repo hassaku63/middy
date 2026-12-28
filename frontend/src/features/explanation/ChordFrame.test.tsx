@@ -210,7 +210,7 @@ const dorianTimeline = {
         degree: 4,
         function: 'S',
         role: 'characteristic',
-        explanation: 'ドリアンの 4 度の和音。',
+        explanation: 'ドリアンの 4 度のコード。',
       },
     },
     {
@@ -218,7 +218,12 @@ const dorianTimeline = {
       duration: 1920,
       chord: { root: 5, quality: 'maj' },
       romanNumeral: 'III',
-      analysis: { degree: 3, function: 'T', role: 'other', explanation: 'ドリアンの 3 度の和音。' },
+      analysis: {
+        degree: 3,
+        function: 'T',
+        role: 'other',
+        explanation: 'ドリアンの 3 度のコード。',
+      },
     },
   ],
   overview: { whole: '', flow: '', degrees: dDorian },
@@ -235,7 +240,7 @@ describe('ChordFrame in a mode (#366, ADR-0048)', () => {
       />,
     );
     const frame = screen.getByRole('region', { name: 'コードの解説' });
-    const map = within(frame).getByRole('group', { name: 'ダイアトニックコード（和音の役割）' });
+    const map = within(frame).getByRole('group', { name: 'ダイアトニックコード（コードの役割）' });
     const group = (name: string) =>
       within(within(map).getByRole('list', { name }))
         .getAllByRole('listitem')
@@ -244,20 +249,23 @@ describe('ChordFrame in a mode (#366, ADR-0048)', () => {
       within(map)
         .getAllByRole('list')
         .map((l) => l.getAttribute('aria-label')),
-    ).toEqual(['主和音', '特性音を含む和音', 'そのほかの和音', '三全音の和音']);
+    ).toEqual(['主和音', '特性音を含むコード', 'そのほかのコード', '三全音のコード']);
     expect(group('主和音')).toEqual(['iDm']);
-    expect(group('特性音を含む和音')).toEqual(['iiEm', 'IVG']);
-    expect(group('そのほかの和音')).toEqual(['IIIF', 'vAm', 'VIIC']);
-    expect(group('三全音の和音')).toEqual(['vi°Bdim']);
-    expect(within(map).getByLabelText('IV（G）、特性音を含む和音、この例で使う')).toHaveAttribute(
+    expect(group('特性音を含むコード')).toEqual(['iiEm', 'IVG']);
+    expect(group('そのほかのコード')).toEqual(['IIIF', 'vAm', 'VIIC']);
+    expect(group('三全音のコード')).toEqual(['vi°Bdim']);
+    expect(within(map).getByLabelText('IV（G）、特性音を含むコード、この例で使う')).toHaveAttribute(
       'aria-current',
       'true',
     );
     // The badge and the live line say the role, not a function.
     expect(
-      within(frame).getByText('特性音を含む和音', { selector: '.explanation__role' }),
+      within(frame).getByText('特性音を含むコード', { selector: '.explanation__role' }),
     ).toBeVisible();
-    expect(within(frame).getByText('IV G 特性音を含む和音')).toHaveAttribute('aria-live', 'polite');
+    expect(within(frame).getByText('IV G 特性音を含むコード')).toHaveAttribute(
+      'aria-live',
+      'polite',
+    );
     expect(within(frame).queryByText(/サブドミナント/)).toBeNull();
   });
 

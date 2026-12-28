@@ -136,7 +136,7 @@ func TestOpenChordSlashBasses(t *testing.T) {
 		{"Isus4/4", "3 度の代わりに鳴らす 4 度の F がベース", "転回形"},
 		{"I5/5", "5 度の G がベース（第 2 転回形）", "3 度の G"},
 		{"V7sus4/4", "7 度の F がベース（第 3 転回形）", "3 度の F"},
-		{"Isus4/2", "ベースの D はこの和音にない音", "転回形"},
+		{"Isus4/2", "ベースの D はこのコードにない音", "転回形"},
 	}
 	for _, tt := range tests {
 		e := analysedLabels(t, Key{C, Major}, "I", tt.label, "I").Harmony[1].Analysis.Explanation

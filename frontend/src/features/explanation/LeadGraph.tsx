@@ -38,7 +38,7 @@ export function LeadGraph({ harmony, current }: Props) {
       ref={box}
       className="lead-graph"
       role="img"
-      aria-label="和音ごとのボイスリーディングの図。内容は下の文と同じ。"
+      aria-label="コードごとのボイスリーディングの図。内容は下の文と同じ。"
       tabIndex={0}
     >
       <svg

@@ -78,7 +78,7 @@ func TestModalRolesInTheAnalysis(t *testing.T) {
 
 	mixo := analyze(Key{G, Mixolydian}, "I", "VII", "v", "I")
 	vii, v := mixo.Harmony[1].Analysis, mixo.Harmony[2].Analysis
-	if vii.Role != RoleCharacteristic || !strings.Contains(vii.Explanation, "特性音を含み、三全音を含まない和音") ||
+	if vii.Role != RoleCharacteristic || !strings.Contains(vii.Explanation, "特性音を含み、三全音を含まないコード") ||
 		!strings.Contains(vii.Explanation, "特性音が根音にあるので、主和音へ戻る終わり方によく使われる") {
 		t.Errorf("♭VII carries the minor seventh as its root: %+v", vii)
 	}
@@ -112,12 +112,12 @@ func TestModalRolesInTheAnalysis(t *testing.T) {
 	// degree map keeps the triad's role.
 	vamp := analyze(Key{D, Dorian}, "i7", "IV7", "IV", "i7")
 	iv7, iv := vamp.Harmony[1].Analysis, vamp.Harmony[2].Analysis
-	want = "和音に 7 度の音を足すと三全音（全音 3 つ分離れた F と B）ができるので、同じ音でできた C major に引き寄せられやすく、ドリアンの中心がぼやける。三和音の IV（G）のほうがドリアンらしく聞こえる。"
+	want = "コードに 7 度の音を足すと三全音（全音 3 つ分離れた F と B）ができるので、同じ音でできた C major に引き寄せられやすく、ドリアンの中心がぼやける。三和音の IV（G）のほうがドリアンらしく聞こえる。"
 	if iv7.Role != RoleTritone || !strings.Contains(iv7.Explanation, want) ||
 		strings.Contains(iv7.Explanation, "三全音を含まない") || strings.Contains(iv7.Explanation, "明るく聞こえる理由") {
 		t.Errorf("IV7 adds the tritone:\n%s", iv7.Explanation)
 	}
-	if iv.Role != RoleCharacteristic || !strings.Contains(iv.Explanation, "特性音を含み、三全音を含まない和音") {
+	if iv.Role != RoleCharacteristic || !strings.Contains(iv.Explanation, "特性音を含み、三全音を含まないコード") {
 		t.Errorf("the triad IV stays characteristic: %+v", iv)
 	}
 	for _, d := range vamp.Overview.Degrees {

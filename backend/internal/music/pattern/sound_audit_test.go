@@ -133,14 +133,14 @@ func TestShortChordsSound(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if e := out.Rhythm.Accompaniment.Explanation; !strings.Contains(e, "パターンより短い和音") {
+	if e := out.Rhythm.Accompaniment.Explanation; !strings.Contains(e, "パターンより短いコード") {
 		t.Errorf("the notes do not say the short chords were struck: %s", e)
 	}
 	full, err := Render(soundAuditTimeline(t, 4, "Imaj7", "V7"), Choice{Accompaniment: "ballad"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if e := full.Rhythm.Accompaniment.Explanation; strings.Contains(e, "パターンより短い和音") {
+	if e := full.Rhythm.Accompaniment.Explanation; strings.Contains(e, "パターンより短いコード") {
 		t.Errorf("whole-bar chords are said to be short: %s", e)
 	}
 }

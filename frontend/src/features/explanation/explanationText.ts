@@ -9,7 +9,7 @@ export function colourNotes(rhythm: Rhythm): string[] {
   const style = rhythm.style;
   const out: string[] = [];
   if (style?.instrument)
-    out.push(`${style.name}のスタイルなので、和音は${style.instrument}で鳴らす。`);
+    out.push(`${style.name}のスタイルなので、コードは${style.instrument}で鳴らす。`);
   if (style?.tensions) out.push(style.tensions);
   if (rhythm.tensions?.explanation) out.push(rhythm.tensions.explanation);
   return out;

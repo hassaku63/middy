@@ -89,9 +89,9 @@ func bassName(key Key, h HarmonyEvent) string {
 var inversionName = [4]string{"", "3 度", "5 度", "7 度"}
 var inversionText = [4]string{
 	"",
-	"第 1 転回形）なので、基本形より軽く、次の和音へ流れやすい。",
-	"第 2 転回形）。響きが浮いて不安定で、次の和音へ進む力が強い。",
-	"第 3 転回形）。和音の 7 度の音が下にあり、次の和音で 1 つ下へ解決したがる。",
+	"第 1 転回形）なので、基本形より軽く、次のコードへ流れやすい。",
+	"第 2 転回形）。響きが浮いて不安定で、次のコードへ進む力が強い。",
+	"第 3 転回形）。コードの 7 度の音が下にあり、次のコードで 1 つ下へ解決したがる。",
 }
 
 // bassText explains a slash chord's bass (BL-114): a chord tone is an
@@ -110,11 +110,11 @@ func bassText(key Key, harmony []HarmonyEvent, i int) string {
 	}
 	switch {
 	case pedal:
-		return fmt.Sprintf(" ベースの %s はこの和音にない音で、隣の和音から同じベースが続くペダル。ベースは留まり、和音だけが上で動く。", name)
+		return fmt.Sprintf(" ベースの %s はこのコードにない音で、隣のコードから同じベースが続くペダル。ベースは留まり、コードだけが上で動く。", name)
 	case prev != nil && next != nil && between(*prev, *h.Bass, *next):
-		return fmt.Sprintf(" ベースの %s はこの和音にない音で、前後のベースのあいだを順につなぐ経過音。", name)
+		return fmt.Sprintf(" ベースの %s はこのコードにない音で、前後のベースのあいだを順につなぐ経過音。", name)
 	}
-	return fmt.Sprintf(" ベースの %s はこの和音にない音で、和音に緊張を加える。", name)
+	return fmt.Sprintf(" ベースの %s はこのコードにない音で、コードに緊張を加える。", name)
 }
 
 // chordToneBassText explains a bass that is one of the chord's own notes:
@@ -124,21 +124,21 @@ func chordToneBassText(h HarmonyEvent, name string, pedal bool) string {
 	idx := inversionIndex(h)
 	switch {
 	case idx == 3 && h.Chord.Quality == MinorSixth:
-		s := fmt.Sprintf(" 根音ではなく、足した 6 度の %s がベース。6 度が下に来ると、和音の重心が下がって陰りが深まる。", name)
+		s := fmt.Sprintf(" 根音ではなく、足した 6 度の %s がベース。6 度が下に来ると、コードの重心が下がって陰りが深まる。", name)
 		if pedal {
-			s += "隣の和音と同じベースが続くので、ペダルとしても働く。"
+			s += "隣のコードと同じベースが続くので、ペダルとしても働く。"
 		}
 		return s
 	case idx == suspendedBass:
 		s := fmt.Sprintf(" 根音ではなく、3 度の代わりに鳴らす %d 度の %s がベース。", suspendedStep(h.Chord), name)
 		if pedal {
-			s += "隣の和音と同じベースが続くので、ペダルとしても働く。"
+			s += "隣のコードと同じベースが続くので、ペダルとしても働く。"
 		}
 		return s
 	case idx > 0:
 		s := fmt.Sprintf(" 根音ではなく %sの %s がベース（%s", inversionName[idx], name, inversionText[idx])
 		if pedal { // e.g. I – IV/1 – I, the pedal six-four
-			s += "隣の和音と同じベースが続くので、ペダルとしても働き、ベースは留まって和音だけが上で動く。"
+			s += "隣のコードと同じベースが続くので、ペダルとしても働き、ベースは留まってコードだけが上で動く。"
 		}
 		return s
 	}
@@ -291,7 +291,7 @@ func describeLine(key Key, run []HarmonyEvent) string {
 		chord, _, _ := strings.Cut(run[0].Symbol, "/")
 		return fmt.Sprintf("%s のまま、ベースが %s と半音ずつ%s（ライン・クリシェ）。", chord, strings.Join(names, " → "), way)
 	}
-	return fmt.Sprintf("ベースが %s と順に%s。和音どうしが滑らかにつながる。", strings.Join(names, " → "), way)
+	return fmt.Sprintf("ベースが %s と順に%s。コードどうしが滑らかにつながる。", strings.Join(names, " → "), way)
 }
 
 func hasSlash(harmony []HarmonyEvent) bool {
