@@ -87,6 +87,7 @@
 | [0081](0081-eval-signs-in-with-job-identity.md) | CI の評価は API キーを持たず、GitHub Actions のジョブの身元で Claude API に入る（Workload Identity Federation）。Console のルールは、このリポジトリの `eval` 環境のジョブだけを信頼する | Accepted |
 | [0082](0082-chord-tones-survive-a-style-change.md) | スタイルを選び直しても、選んだ構成音（三和音〜9・13 度）は残す。「おまかせ」のときだけ、新しいスタイルのテンションの決まりに従う | Accepted |
 | [0083](0083-no-invented-terms.md) | 勝手な訳語・独自の用語は、`AGENTS.md` の原則と、文脈を読む別のモデルの査読で防ぐ。語の一覧との照合で検査を落とすことはしない | Accepted |
+| [0084](0084-no-glossary-file.md) | 用語集の文書は置かない。用語の原則は `AGENTS.md`、解説の文の使い分けは `conventions.md`、画面の部品の呼び名は `experience.md` | Accepted |
 
 ## いつ ADR を書くか
 
