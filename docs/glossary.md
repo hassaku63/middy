@@ -40,8 +40,13 @@
 | sus2 | 3 度の代わりに 2 度を鳴らす和音。長調とも短調とも決まらない、澄んで開いた響き。sus4 と違い、解決を求めない。middy では `Isus2` と書き、テンションは足さない | `music.Sus2` |
 | パワーコード (Power chord) | 3 度を抜き、根音と 5 度だけを鳴らす和音。ロックのギターに多い。middy では `I5`、`bVII5` と書く | `music.Power` |
 | フィル (Fill) | フレーズの終わりで、ドラムがいつもの型を崩して次へつなぐ短い連打。middy は 4 小節ごとに入れる | `pattern.fillHits` |
-| 押し (Push, anticipation) | 和音を拍の頭より 8 分か 16 分早く弾き、そのまま次の小節へつなぐこと。和音は元の拍に属したまま、音だけが前に出る | `music.Push`, `PushNotes`, `HarmonyEvent.Push` |
+| アンティシペーション (Anticipation, push) | 和音を拍の頭より 8 分か 16 分早く弾き、そのまま次の小節へつなぐこと。和音は元の拍に属したまま、音だけが前に出る。バンドでは「食う」とも言い、英語の編曲では push とも言う。コードの名前は `Push` | `music.Push`, `PushNotes`, `HarmonyEvent.Push` |
 | シンコペーション (Syncopation) | 拍の裏で鳴った音のあと、次の拍の頭が鳴らないこと。音が拍をまたいで前に押し出される（Longuet-Higgins & Lee） | `pattern.classify`, `RhythmPart.Syncopated` |
+| 代理コード (Substitute chord) | 同じ機能を持ち、代わりに置ける和音。トニックの代理コードは iii と vi で、I と 2 つの音を共有する | `tonicSubstituteText` |
+| 借用和音 (Borrowed chord, modal interchange) | 同主調（同じ主音の長調・短調）から借りてくる和音。長調の iv、♭VII など（BL-094） | `music.Step.Borrowed`, `Analysis.Borrowed` |
+| 特性音 (Characteristic note) | モードの響きを決める音。ドリアンは主音から長 6 度、ミクソリディアンは短 7 度、フリジアンは短 2 度。特性音を含み、三全音を含まない和音が、そのモードらしさをはっきりさせる（ADR-0047） | `music.RoleCharacteristic` |
+| カデンツ (Kadenz) | 機能の基本の進み方。T → D → T、T → S → D → T、T → S → T。画面のダイアトニックコードの図は、この順に列を並べる | `shared/ui/DegreeMap.tsx` |
+| 共通音・順次進行・跳躍 | ボイスリーディングの動きの種類（ADR-0079）。共通音は前の和音からそのまま残る音、順次進行は半音か全音の動き、跳躍は 3 半音以上の動き | `music.MoveKind` |
 | スタイル (Style) | 曲の種類（ポップ、バラード、ロック、ジャズ、ボサノバ、ケルト）。合う伴奏・ドラム・ノリを束ねる（ADR-0012） | `pattern.Style`, `intent.Candidate.Style` |
 | 終止 (Cadence) | 隣接する 2 コードの進行の分類。正格・変格・半・偽・モーダル | `music.Cadence` |
 | 解説 (Explanation) | タイムラインの成り立ちを説明するデータ。度数・機能・終止・文章 | `music.Analysis`（表示は `features/explanation`） |

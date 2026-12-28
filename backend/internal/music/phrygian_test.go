@@ -59,7 +59,7 @@ func TestPhrygianExplainsTheSecond(t *testing.T) {
 		t.Fatal(err)
 	}
 	ii := tl.Harmony[1].Analysis.Explanation
-	for _, want := range []string{"フリジアンの特徴音（主音から短 2 度の F）", "主音の半音上の長三和音（♭II）", "フリジアンらしい終わり方", "と呼ぶのは短調の iv の第 1 転回形 → V"} {
+	for _, want := range []string{"フリジアンの特性音（モードの響きを決める音。主音から短 2 度の F）", "主音の半音上の長三和音（♭II）", "フリジアンらしい終わり方", "と呼ぶのは短調の iv の第 1 転回形 → V"} {
 		if !strings.Contains(ii, want) {
 			t.Errorf("II lacks %q: %s", want, ii)
 		}
@@ -67,7 +67,7 @@ func TestPhrygianExplainsTheSecond(t *testing.T) {
 	if strings.Contains(tl.Harmony[2].Analysis.Explanation, "フリジアンらしい終わり方") {
 		t.Errorf("III is not the phrygian second: %s", tl.Harmony[2].Analysis.Explanation)
 	}
-	if strings.Contains(tl.Harmony[0].Analysis.Explanation, "特徴音") {
+	if strings.Contains(tl.Harmony[0].Analysis.Explanation, "特性音") {
 		t.Errorf("i (E G B) has no F: %s", tl.Harmony[0].Analysis.Explanation)
 	}
 	if w := tl.Overview.Whole; !strings.Contains(w, "E phrygian") || !strings.Contains(w, "音階の第 2 音が半音低い") {

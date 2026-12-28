@@ -85,14 +85,14 @@ func TestModalAnalysisNamesTheCharacteristicToneAndCadence(t *testing.T) {
 		t.Fatal(err)
 	}
 	vii := tl.Harmony[1].Analysis
-	if !strings.Contains(vii.Explanation, "ミクソリディアンの特徴音（主音から短 7 度の F）") {
+	if !strings.Contains(vii.Explanation, "ミクソリディアンの特性音（モードの響きを決める音。主音から短 7 度の F）") {
 		t.Errorf("VII must be explained by the characteristic tone: %s", vii.Explanation)
 	}
 	if tl.Harmony[0].Analysis.Explanation != tl.Harmony[3].Analysis.Explanation &&
 		!strings.Contains(tl.Harmony[3].Analysis.Explanation, "主和音") {
 		t.Errorf("I is still the tonic: %s", tl.Harmony[3].Analysis.Explanation)
 	}
-	if strings.Contains(tl.Harmony[0].Analysis.Explanation, "特徴音") {
+	if strings.Contains(tl.Harmony[0].Analysis.Explanation, "特性音") {
 		t.Errorf("I (G B D) has no F and must not claim the characteristic tone: %s", tl.Harmony[0].Analysis.Explanation)
 	}
 	// VII -> I is the modal cadence; in the major key it would be vii° -> I with no cadence label.
@@ -127,7 +127,7 @@ func TestModalExplanationsDoNotSpeakOfFunctions(t *testing.T) {
 	}{
 		{Key{D, Dorian}, []string{"i", "IV", "i", "VII"}, []string{
 			"i（Dm）はドリアンの主和音。調の中心で、落ち着いて聞こえる。",
-			"IV（G）はドリアンの 4 度の和音。 この和音はドリアンの特徴音（主音から長 6 度の B）を含む。",
+			"IV（G）はドリアンの 4 度の和音。 この和音はドリアンの特性音（モードの響きを決める音。主音から長 6 度の B）を含む。",
 			"",
 			"VII（C）はドリアンの 7 度の和音。",
 		}},

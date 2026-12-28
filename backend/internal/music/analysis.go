@@ -554,9 +554,9 @@ var cadenceText = map[Cadence]string{
 // characteristicText explains why a chord carrying the mode's
 // characteristic tone sounds the way it does. %s is the tone's name.
 var characteristicText = map[Mode]string{
-	Dorian:     "この和音はドリアンの特徴音（主音から長 6 度の %s）を含む。短調に似た響きの中で明るく聞こえる理由。",
-	Mixolydian: "この和音はミクソリディアンの特徴音（主音から短 7 度の %s）を含む。導音がないので、長調より開放的に聞こえる理由。",
-	Phrygian:   "この和音はフリジアンの特徴音（主音から短 2 度の %s）を含む。主音のすぐ上に半音があるので、短調よりさらに暗く、張りつめて聞こえる理由。",
+	Dorian:     "この和音はドリアンの特性音（モードの響きを決める音。主音から長 6 度の %s）を含む。短調に似た響きの中で明るく聞こえる理由。",
+	Mixolydian: "この和音はミクソリディアンの特性音（モードの響きを決める音。主音から短 7 度の %s）を含む。導音がないので、長調より開放的に聞こえる理由。",
+	Phrygian:   "この和音はフリジアンの特性音（モードの響きを決める音。主音から短 2 度の %s）を含む。主音のすぐ上に半音があるので、短調よりさらに暗く、張りつめて聞こえる理由。",
 }
 
 // phrygianSecondText is said of phrygian's major chord on the second
@@ -573,8 +573,8 @@ func isPhrygianSecond(key Key, c Chord) bool {
 const harmonicMinorText = "短調の V を長三和音にするのは和声的短音階（音階の第 7 音を半音上げる）の形で、導音（主音の半音下の音）が主和音へ強く引き寄せる。"
 
 const (
-	borrowedText      = "同主短調（%s）から借りた和音。長調の中に短調の陰りを一瞬差す。"
-	minorBorrowedText = "同主長調（%s）から借りた和音。短調の中に一瞬明るさを差す。"
+	borrowedText      = "同主短調（%s）からの借用和音（モーダルインターチェンジ）。長調の中に短調の陰りを一瞬差す。"
+	minorBorrowedText = "同主長調（%s）からの借用和音（モーダルインターチェンジ）。短調の中に一瞬明るさを差す。"
 	picardyText       = "曲の終わりに置けば、短調を長三和音で閉じる「ピカルディの 3 度」になる。"
 	neapolitanText    = "ナポリの和音（♭II）。主音の半音上の長三和音で、強い陰りを作り、V へ向かう前によく置かれる。"
 )
@@ -609,13 +609,13 @@ func symbolOf(key Key, h HarmonyEvent) string {
 const (
 	modalTonicText = "%sの主和音。調の中心で、落ち着いて聞こえる。"
 	// tonicSubstituteText: iii and vi in major, III and VI in minor.
-	tonicSubstituteText = "トニック（T）の仲間。%s と 2 つの音を共有する代わりの和音で、%s ほどは落ち着かず、響きの色を変える。"
+	tonicSubstituteText = "トニック（T）の代理コード。%s と 2 つの音を共有するので代わりに置ける和音で、%s ほどは落ち着かず、響きの色を変える。"
 	// borrowedTonicText: major's ♭III, a tonic of the parallel minor.
-	borrowedTonicText = "同主短調ではトニック（T）の仲間（短調の i と 2 つの音を共有する）。"
+	borrowedTonicText = "同主短調ではトニック（T）の代理コード（短調の i と 2 つの音を共有する）。"
 	// The same for a power or sus chord, which shares fewer notes: the
 	// degree is the tonic's kin, the count is the triad's (#378).
-	openTonicSubstituteText = "トニック（T）の仲間の度数。三和音なら %s と 2 つの音を共有する代わりの和音で、%s ほどは落ち着かず、響きの色を変える。"
-	openBorrowedTonicText   = "同主短調ではトニック（T）の仲間の度数（三和音なら短調の i と 2 つの音を共有する）。"
+	openTonicSubstituteText = "トニック（T）の代理コードの度数。三和音なら %s と 2 つの音を共有するので代わりに置ける和音で、%s ほどは落ち着かず、響きの色を変える。"
+	openBorrowedTonicText   = "同主短調ではトニック（T）の代理コードの度数（三和音なら短調の i と 2 つの音を共有する）。"
 	// naturalMinorDominantText: minor's v has no leading tone (#371).
 	naturalMinorDominantText = "ただし導音（主音の半音下の音）を持たないので、V（長三和音）ほど強くは i へ引き寄せない。"
 	modalDegreeText          = "%sの %d 度の和音。"

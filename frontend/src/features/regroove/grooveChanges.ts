@@ -8,7 +8,7 @@ const PARTS: Part[] = [
   { label: 'ドラム', name: (r) => r?.drums?.name ?? 'なし' },
   { label: 'ノリ', name: (r) => r?.feel?.name ?? 'ストレート' },
   // A style may voice the chords on its own instrument (BL-110).
-  { label: '楽器', name: (r) => r?.style?.instrument ?? '型の楽器' },
+  { label: '楽器', name: (r) => r?.style?.instrument ?? 'パターンの楽器' },
 ];
 
 /**

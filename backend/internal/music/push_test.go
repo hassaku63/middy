@@ -44,11 +44,11 @@ func TestPushedChordsArriveEarly(t *testing.T) {
 		t.Fatal(err)
 	}
 	for i, want := range map[int]string{1: "8 分音符ひとつ早く（2 拍目の裏で）入る", 2: "16 分音符ひとつ早く入る"} {
-		if got := an.Harmony[i].Analysis.Explanation; !strings.Contains(got, want) || !strings.Contains(got, "押し") {
+		if got := an.Harmony[i].Analysis.Explanation; !strings.Contains(got, want) || !strings.Contains(got, "アンティシペーション") {
 			t.Errorf("chord %d: want %q, got %q", i, want, got)
 		}
 	}
-	if got := an.Harmony[0].Analysis.Explanation; strings.Contains(got, "押し") {
+	if got := an.Harmony[0].Analysis.Explanation; strings.Contains(got, "アンティシペーション") {
 		t.Errorf("an unpushed chord says nothing of pushes: %q", got)
 	}
 }

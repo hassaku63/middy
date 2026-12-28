@@ -215,7 +215,7 @@ func finerText(finer bool, harmony []music.HarmonyEvent) string {
 		s += "16 分の音も 8 分の組と一緒に伸び縮みするので、前の 2 つが長く、後の 2 つが短くなる。"
 	}
 	if slices.ContainsFunc(harmony, func(h music.HarmonyEvent) bool { return h.Push == music.PushSixteenth }) {
-		s += "16 分の押しも縮んだ側に入るので、拍のすぐ手前で鳴る。"
+		s += "16 分のアンティシペーションも縮んだ側に入るので、拍のすぐ手前で鳴る。"
 	}
 	return s
 }
@@ -363,7 +363,7 @@ func withTensions(tl music.Timeline, id string, t *Tensions) music.Timeline {
 	}
 	rt := &music.RhythmTensions{ID: id}
 	if added := soundedTensions(tl, t); added != "" {
-		rt.Explanation = "この例の色付けとして、" + added + "（調の音階にある音だけ）。ローマ数字と分析は 7 度までのまま。"
+		rt.Explanation = "この例のテンションとして、" + added + "（調の音階にある音だけ）。ローマ数字と分析は 7 度までのまま。"
 	}
 	rhythm := *tl.Rhythm
 	rhythm.Tensions = rt

@@ -30,7 +30,7 @@ export function useRegroove(): Regroove {
     setError(null);
     const groove = grooveFor(style, timeline);
     if (!groove) {
-      setError(`${style.name}はこの拍子の型を持っていません`);
+      setError(`${style.name}はこの拍子のパターンを持っていません`);
       return null;
     }
     // Only the API call is in the try: a fault in our own request building

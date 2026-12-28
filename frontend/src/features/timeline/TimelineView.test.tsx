@@ -211,9 +211,9 @@ describe('TimelineView', () => {
     expect(tabEnd).toBeCloseTo(Number(block?.getAttribute('x')));
     expect(tabX).toBeLessThan(tabEnd);
     // The tab is drawn only; the option's name says what it shows.
-    expect(screen.getByRole('option', { name: /押し/ })).toHaveAttribute(
+    expect(screen.getByRole('option', { name: /アンティシペーション/ })).toHaveAttribute(
       'aria-label',
-      'V G、8 分音符ひとつ早く入る（押し）',
+      'V G、8 分音符ひとつ早く入る（アンティシペーション）',
     );
   });
 

@@ -23,7 +23,7 @@ func TestGridNamesItsNearestPattern(t *testing.T) {
 	moved := explain(music.FourFour, grid(2, map[string]string{
 		"kick": "x... .x..", "snare": "..x. ..x.", "hat": "xxxx xxxx",
 	}))
-	for _, want := range []string{"いちばん近いカタログの型は「8 ビート」", "キックを 3 拍目の裏に足し", "キックを 3 拍目から抜いた"} {
+	for _, want := range []string{"いちばん近いカタログのパターンは「8 ビート」", "キックを 3 拍目の裏に足し", "キックを 3 拍目から抜いた"} {
 		if !strings.Contains(moved, want) {
 			t.Errorf("want %q in %s", want, moved)
 		}

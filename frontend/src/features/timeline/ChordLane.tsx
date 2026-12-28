@@ -31,8 +31,8 @@ type Props = {
  * comes in, in the words of the explanation.
  */
 function pushName(h: HarmonyEvent): string {
-  if (h.push === 'eighth') return '、8 分音符ひとつ早く入る（押し）';
-  if (h.push === 'sixteenth') return '、16 分音符ひとつ早く入る（押し）';
+  if (h.push === 'eighth') return '、8 分音符ひとつ早く入る（アンティシペーション）';
+  if (h.push === 'sixteenth') return '、16 分音符ひとつ早く入る（アンティシペーション）';
   return '';
 }
 

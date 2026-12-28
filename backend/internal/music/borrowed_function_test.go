@@ -44,7 +44,7 @@ func TestBorrowedFunctions(t *testing.T) {
 		{"♭VII before IV is subdominant", []string{"I", "bVII", "IV", "I"}, 1, Subdominant,
 			[]string{"サブドミナント（S）", "次の IV へ進み"}, []string{"ドミナント（D）"}},
 		{"♭III5 is the parallel minor's tonic side", []string{"I", "bIII5", "IV", "I"}, 1, Tonic,
-			[]string{"同主短調ではトニック（T）の仲間"}, []string{"調の中心", "I と 2 つの音を共有"}},
+			[]string{"同主短調ではトニック（T）の代理コード"}, []string{"調の中心", "I と 2 つの音を共有"}},
 		{"iv stays subdominant", []string{"I", "iv", "I"}, 1, Subdominant,
 			[]string{"サブドミナント（S）"}, []string{"サブドミナント・マイナーの仲間"}},
 	}

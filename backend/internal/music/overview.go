@@ -113,7 +113,7 @@ func whole(tl Timeline) string {
 		s += characteristicSentence(tl)
 	case k.Mode == Major:
 		if used := distinct(tl, func(h HarmonyEvent) bool { return h.Analysis != nil && h.Analysis.Borrowed }); len(used) > 0 {
-			s += fmt.Sprintf("この例では %sが同主短調（%s）から借りた和音で、明るさの中に陰りを差す。",
+			s += fmt.Sprintf("この例では %sが同主短調（%s）からの借用和音で、明るさの中に陰りを差す。",
 				joinChords(k, used), Key{Tonic: k.Tonic, Mode: Minor})
 		}
 	case k.Mode == Minor:
@@ -121,7 +121,7 @@ func whole(tl Timeline) string {
 			s += fmt.Sprintf("%sは和声的短音階の形で、導音（主音の半音下の音）が主和音へ強く引き寄せる。", joinChords(k, used))
 		}
 		if used := distinct(tl, func(h HarmonyEvent) bool { return h.Analysis != nil && h.Analysis.Borrowed }); len(used) > 0 {
-			s += fmt.Sprintf("この例では %sが短調の外から借りた和音（同主長調の I・IV、ナポリの ♭II）。", joinChords(k, used))
+			s += fmt.Sprintf("この例では %sが短調の外からの借用和音（同主長調の I・IV、ナポリの ♭II）。", joinChords(k, used))
 		}
 	}
 	return s
@@ -137,7 +137,7 @@ func characteristicSentence(tl Timeline) string {
 	ref := Key{Tonic: k.Tonic, Mode: reference[k.Mode]}
 	used := distinct(tl, func(h HarmonyEvent) bool { _, ok := characteristicTone(k, h.Chord); return ok })
 	if len(used) == 0 {
-		return fmt.Sprintf("この例の和音は特徴音（%s）を含まないので、響きは%sとほとんど変わらない。",
+		return fmt.Sprintf("この例の和音は特性音（%s）を含まないので、響きは%sとほとんど変わらない。",
 			k.PitchClassName(tone), modeName[ref.Mode])
 	}
 	var instead []string
@@ -155,7 +155,7 @@ func characteristicSentence(tl Timeline) string {
 		}
 		instead = append(instead, fmt.Sprintf("%s（%s）", rn, ref.ChordSymbol(c)))
 	}
-	s := fmt.Sprintf("この例では %sが特徴音 %s を含む。", joinChords(k, used), k.PitchClassName(tone))
+	s := fmt.Sprintf("この例では %sが特性音 %s を含む。", joinChords(k, used), k.PitchClassName(tone))
 	if len(instead) == 1 {
 		s += fmt.Sprintf("%sなら、ここは %sになる。", modeName[ref.Mode], instead[0])
 	} else if len(instead) > 1 {
